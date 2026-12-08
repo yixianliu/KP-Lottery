@@ -1,0 +1,1527 @@
+/* ============================================================
+   福多多前台 · PC 小屏自适应收口层 fd-pc-small.css | 2026-11-21b
+   ------------------------------------------------------------
+   背景：PC 站为「移动优先 640px 居中网格」（style.css html{max-width:640px}），
+        >=1024px 由 fd-desktop / fd-header-refine / fd-color-red 接管宽屏样式；
+        但 641-1023px 的 PC 小屏（含平板）仍被 640px 根锁压成窄列，且没有
+        福彩品牌红令牌，视觉与独立移动站 /m（fd-mobile.css）严重不一致。
+   目标：仅对 PC 布局的小屏视口做响应式收口，使配色、容器栅格、顶部品牌条、
+        底部 Dock 与手机站同一设计语言；>=1024px 完全不生效。
+   铁律：1) 本文件只由 PC 布局 app/front/view/layout/header.html 加载；
+        /m 手机站（view/mobile/** + fd-mobile.css）不引用、不改动，
+        选择器统一带 :not([data-fd-mobile]) 做双保险；
+        2) 只改「容器宽度 / 栅格 / 间距 / 令牌」，不改 DOM、不改交互脚本、
+        不改业务数据；3) 令牌值与 fd-mobile.css 的 --fd-ref-* 同值。
+   ============================================================ */
+
+/* ---------- 1. 品牌令牌：PC 小屏与手机站同色（<=1023px） ---------- */
+@media (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) {
+        --fd-ref-primary: #c8102e;
+        --fd-ref-bar-bg: linear-gradient(180deg, #d2122e 0%, #b80d26 100%);
+        --fd-ref-active: #8f0a1d;
+        --fd-ref-hover: #e01f3a;
+        --fd-ref-soft: #fff0f2;
+        --fd-ref-line: #f3c9d0;
+        --fd-ref-bar-hi: #e02642;
+        --fd-ref-bar-lo: #a30d24;
+        --fd-ref-ink: #333333;
+        --fd-ref-muted: #666666;
+        --fd-accent: var(--fd-ref-primary);
+        --fd-accent-ink: var(--fd-ref-active);
+        --fd-accent-soft: var(--fd-ref-soft);
+        --fu-accent: var(--fd-ref-primary);
+        --fu-accent-ink: var(--fd-ref-active);
+        --fu-accent-soft: var(--fd-ref-soft);
+        --fu-accent-grad: linear-gradient(135deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+        --fc-primary: var(--fd-ref-primary);
+        --fc-panel: #fff;
+        --fc-line: #eceef1;
+        --fc-text-strong: #1f2329;
+        --fc-muted: #909399;
+    }
+
+    html[data-fd-tpl]:not([data-fd-mobile]) body {
+        background: #f4f5f7;
+        color: var(--fd-ref-ink);
+    }
+
+    /* 顶部品牌条：与手机站 .m-header 同高（52px），随页面滚动、不吸顶 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header {
+        position: relative;
+        top: auto;
+        z-index: auto;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        float: none;
+        width: 100%;
+        max-width: none;
+        min-height: 52px;
+        margin: 0;
+        padding: 0 12px;
+        background: #fff;
+        text-align: left;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, .05);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo-img,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand-logo {
+        width: auto;
+        max-width: 160px;
+        height: auto;
+        max-height: 30px;
+        object-fit: contain;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo-text,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand-name {
+        color: #222;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* 底部 Dock：小屏常驻，选中态与手机站同源品牌红 */
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav {
+        display: block;
+        max-width: none;
+        background: #fff;
+        border-top: 1px solid #ebedf0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a.is-on,
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a.is-on i {
+        color: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body {
+        padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ---------- 2. 解除 640px 根锁 + 统一内容网格（641-1023px） ---------- */
+@media (min-width: 641px) and (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) {
+        max-width: none;
+    }
+
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-page,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .footer {
+        box-sizing: border-box;
+        width: calc(100% - 40px);
+        max-width: 960px;
+        margin-left: auto;
+        margin-right: auto;
+        float: none;
+        min-width: 0;
+    }
+
+    /* 宽网格下的通用防溢出护栏（与 fd-desktop.css 宽屏档同口径） */
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-page,
+    html[data-fd-tpl]:not([data-fd-mobile]) .footer,
+    html[data-fd-tpl]:not([data-fd-mobile]) .index-nav {
+        overflow-x: clip;
+    }
+}
+
+/* ---------- 3. 平板双列内容栅格（768-1023px） ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-box-grid,
+    html[data-fd-tpl]:not([data-fd-mobile]) .tools-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- 4. 手机宽度：单列内容 + 窄栅格护栏（<=767px） ---------- */
+@media (max-width: 767px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-box-grid,
+    html[data-fd-tpl]:not([data-fd-mobile]) .tools-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .index-nav,
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-page,
+    html[data-fd-tpl]:not([data-fd-mobile]) .footer {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* ---------- 5. 360px 主流小屏护栏 ---------- */
+@media (max-width: 360px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header {
+        min-height: 48px;
+        padding: 0 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .index-nav-toggle-text {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a {
+        font-size: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a i {
+        font-size: 18px;
+    }
+}
+
+/* ============================================================
+   PC 小屏 1:1 复刻手机站视觉收口层 | 2026-11-20b
+   ------------------------------------------------------------
+   目标：PC 站在 <=1023px 视口下，六类目标页面（顶部、导航菜单、
+        文章列表、文章详情、走势图列表、走势图详情）的视觉语言与
+        独立手机站 fd-mobile.css 完全一致：品牌红渐变小高顶栏、
+        居中标题、直角红色整条导航、白色胶囊快捷条、白底卡片内容、
+        红色竖条板块标题、行式列表与灰阶分页、独立表格卡、底部 Dock。
+   铁律：1) 全部选择器带 :not([data-fd-mobile])，手机站零命中；
+        2) 只覆盖表现层，不改 DOM、不改脚本、不改业务数据；
+        3) 令牌一律取第一组已与 fd-mobile.css 对齐的 --fd-ref-*；
+        4) 走势图表格内部沿用 zchart 复刻层既有精确契约，本层只收口
+           外框与控制栏，避免破坏对标站逐列 1:1 结果；
+        5) .article .content 的 overflow:hidden 折叠契约保持不变。
+   ============================================================ */
+
+/* ---------- 6. 顶部板块：1:1 手机站顶栏（红渐变 54px + 居中标题 + 汉堡，不吸顶） ---------- */
+@media (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header {
+        position: relative;
+        top: auto;
+        z-index: auto;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        float: none;
+        width: 100%;
+        max-width: none;
+        height: 54px;
+        min-height: 54px;
+        min-width: 0;
+        margin: 0;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 0;
+        background: linear-gradient(180deg, #d2122e 0%, var(--fd-ref-primary) 100%);
+        line-height: 1.3;
+        overflow: visible;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 12px rgba(120, 20, 40, .09);
+        color: #fff;
+        text-align: left;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand {
+        position: relative;
+        z-index: 1;
+        flex: 0 1 auto;
+        display: inline-flex;
+        align-items: center;
+        height: auto;
+        max-width: 32vw;
+        margin: 0;
+        overflow: hidden;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: .3px;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo-img,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand-logo {
+        width: auto;
+        max-width: 160px;
+        max-height: 32px;
+        padding: 2px 5px;
+        border-radius: 0;
+        background: rgba(255, 255, 255, .94);
+        object-fit: contain;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-logo-text,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-header-brand-name {
+        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+    }
+    /* 手机站居中标题位：PC 口号元素在小屏转为白色居中标题，三者互不遮挡 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .fd-pc-slogan,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-pc-slogan {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: 54px;
+        margin: 0;
+        padding: 0 66px;
+        overflow: hidden;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .fd-pc-header-art,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-pc-header-art {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-nav-toggle {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 1;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 38px;
+        height: 38px;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .38);
+        border-radius: 0;
+        background: rgba(255, 255, 255, .16);
+        box-shadow: none;
+        color: #fff;
+        font-size: 0;
+        transform: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-nav-toggle-bars {
+        gap: 4px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-nav-toggle[aria-expanded="true"] {
+        border-color: rgba(255, 255, 255, .6);
+        background: rgba(255, 255, 255, .28);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-nav-toggle-bars i {
+        background: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .index-nav-toggle-text {
+        display: none;
+    }
+
+    /* 顶部下拉面板：与手机站尖角气泡同形同色 */
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-panel {
+        top: 58px;
+        right: 12px;
+        left: auto;
+        width: min(260px, 80vw);
+        max-height: min(72vh, 540px);
+        overflow-y: auto;
+        border-radius: 12px;
+        background: var(--fd-ref-bar-bg);
+        box-shadow: 0 14px 34px rgba(80, 10, 25, .3);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-panel::before {
+        position: absolute;
+        top: -8px;
+        right: 20px;
+        width: 0;
+        height: 0;
+        border-right: 8px solid transparent;
+        border-bottom: 9px solid var(--fd-ref-bar-bg);
+        border-left: 8px solid transparent;
+        content: "";
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-head {
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, .16);
+        background: rgba(255, 255, 255, .08);
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-close {
+        background: rgba(255, 255, 255, .18);
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list a {
+        display: block;
+        padding: 11px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+        color: rgba(255, 255, 255, .92);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 44px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list a:last-child {
+        border-bottom: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list a.is-on {
+        background: rgba(255, 255, 255, .14);
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list a.fd-nav-drawer-home:not(.is-on) {
+        background: transparent;
+        color: rgba(255, 255, 255, .92);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-group-title {
+        padding: 10px 16px 4px;
+        color: rgba(255, 255, 255, .6);
+        font-size: 12px;
+    }
+
+    /* ---------- 7. 导航菜单板块：1:1 红色整条 + 纯白文字 + 分隔线 + 下划线选中（唯一吸顶，贴视口顶部） ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0 12px;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+        border-bottom: 0;
+        border-radius: 0;
+        background: var(--fd-ref-primary);
+        box-shadow: 0 8px 20px rgba(120, 10, 30, .22);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        /* 2026-11-23b：与独立手机站 .m-nav 同款惯性滚动（iOS 真机关键），
+           并阻止横滑到端点时把滚动穿透给页面；触摸手势仍保留纵向 pan-y。 */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        -webkit-tap-highlight-color: transparent;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav::-webkit-scrollbar {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav > ul {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 0;
+        width: max-content;
+        min-width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item {
+        position: relative;
+        flex: none;
+        float: none;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item > a {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+        flex: none;
+        height: auto;
+        padding: 11px 13px;
+        border: 0;
+        border-right: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, .82);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-align: left;
+        text-decoration: none;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item:last-child > a {
+        border-right: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item > a i.iconfont {
+        display: inline;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: inherit;
+        font-size: 14px;
+        line-height: 1;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item > a.active,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item > a.is-on {
+        background: transparent;
+        box-shadow: inset 0 -2px 0 #fff;
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-sub {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 28;
+        min-width: 180px;
+        margin: 0;
+        padding: 6px 0;
+        border: 1px solid var(--fd-ref-line);
+        border-radius: 0 0 8px 8px;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(90, 16, 32, .18);
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-sub li a {
+        display: block;
+        padding: 9px 14px;
+        border: 0;
+        border-bottom: 1px solid #f2f3f5;
+        background: #fff;
+        color: #333;
+        font-size: 13px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-sub li a.active {
+        background: var(--fd-ref-soft);
+        color: var(--fd-ref-primary);
+        font-weight: 600;
+    }
+    /* 手机站无面包屑：小屏收进导航后不再单列占位（面包屑已下移为 body 直接子节点） */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-breadcrumb {
+        display: none;
+    }
+
+    /* ---------- 8. 快捷条板块：1:1 白底软红胶囊条 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 7px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--fd-ref-line);
+        border-radius: 0;
+        background: linear-gradient(180deg, var(--fd-ref-soft), #fff);
+        box-shadow: none;
+        overflow: hidden;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-label {
+        display: none !important;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-scroll {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        list-style: none;
+        scrollbar-width: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-scroll::-webkit-scrollbar {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-scroll a,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-chip {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-sizing: border-box;
+        height: auto;
+        padding: 4px 11px;
+        border: 1px solid var(--fd-ref-line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--fd-ref-muted);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-scroll a.on,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-quickbar-scroll a.is-on,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-chip.is-on,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-quickbar .fd-chip.on {
+        border-color: var(--fd-ref-primary);
+        background: var(--fd-ref-primary);
+        box-shadow: none;
+        color: #fff !important;
+        font-weight: 600;
+    }
+
+    /* ---------- 9. 底部 Dock：1:1 手机站 fixed 五宫格 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0 0 env(safe-area-inset-bottom, 0px);
+        border: 0;
+        border-top: 1px solid #e9ebee;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav ul {
+        display: flex;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li {
+        flex: 1;
+        float: none;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 7px 0 6px;
+        border: 0;
+        background: transparent;
+        color: #7a808b;
+        font-size: 11px;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a.is-on {
+        color: var(--fd-ref-primary);
+        font-weight: 600;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-bottom-nav li a i {
+        color: inherit;
+        font-size: 19px;
+        font-style: normal;
+    }
+
+    /* ---------- 10. 文章列表页：1:1 行式列表 + 热点阅读卡 + 灰阶分页 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin: 0 0 12px;
+        padding: 14px;
+        border: 1px solid #eceef1;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-box-title,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box .list-box-title {
+        display: block;
+        margin: 0 0 10px;
+        padding: 0 0 0 8px;
+        border: 0;
+        border-left: 3px solid var(--fd-ref-primary);
+        background: transparent;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-title > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #1f2329;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-title > span::before {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0;
+        padding: 9px 0;
+        border: 0;
+        border-bottom: 1px dashed #eef0f2;
+        border-radius: 0;
+        background: transparent;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li:last-child {
+        border-bottom: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li a {
+        display: block;
+        flex: 1 1 auto;
+        min-width: 0;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li .item {
+        min-width: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li .item h2 {
+        height: auto;
+        margin: 0;
+        overflow: hidden;
+        color: #1f2329;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.6;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-news .list-news-ul li .item p {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .page-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px 0;
+        white-space: normal;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .page-list a,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .page-list b {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        margin: 0;
+        padding: 6px 14px;
+        border: 1px solid #dcdfe6;
+        border-radius: 6px;
+        background: #fff;
+        color: var(--fd-ref-primary);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .page-list b {
+        border-color: var(--fd-ref-primary);
+        background: var(--fd-ref-primary);
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin: 12px 0 0;
+        padding: 12px;
+        border: 1px solid #eceef1;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul li,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+        padding: 6px 2px;
+        border: 0;
+        border-bottom: 1px dashed #eef0f2;
+        border-radius: 0;
+        background: transparent;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul li:last-child,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul li:last-child {
+        border-bottom: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul li em {
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        margin: 0;
+        border-radius: 6px;
+        background: #f5f7fa;
+        color: #909399;
+        font-size: 12px;
+        font-style: normal;
+        line-height: 22px;
+        text-align: center;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul li:nth-child(-n+3) em {
+        background: #f5f7fa;
+        color: #909399;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .click-ul li a,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul li a {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        color: #1f2329;
+        font-size: 14px;
+        text-decoration: none;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    /* 频道页行式列表：标题在左自适应收缩、日期在右定宽（手机站 m-list 同口径） */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul li a {
+        order: -1;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-ul li span {
+        order: 1;
+        flex: none;
+        color: #a0a4ac;
+        font-size: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .list-box-more-text {
+        display: inline-block;
+        margin-top: 8px;
+        color: var(--fd-ref-primary);
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    /* ---------- 11. 文章详情页：1:1 白卡 + 20px 标题 + 灰底标签 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 14px;
+        border: 1px solid #eceef1;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .title {
+        margin: 0 0 8px;
+        padding: 0;
+        border: 0;
+        color: #1f2329;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1.45;
+        text-align: left;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .title::before {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        float: none;
+        margin: 0 0 12px;
+        padding: 0;
+        border: 0;
+        text-align: left;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .info span {
+        color: #909399;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .info a {
+        color: #909399;
+        font-weight: 400;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .info code {
+        color: #909399;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .content {
+        padding: 0;
+        color: #1f2329;
+        font-size: 15px;
+        letter-spacing: 0;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article .article-tag {
+        margin: 12px 0;
+        padding: 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #f7f8fa;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-tag a {
+        display: inline-flex;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #fff;
+        color: #5a6270;
+        font-size: 12px;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .entry-copyright {
+        padding: 10px;
+        border-radius: 8px;
+        background: #f7f8fa;
+        color: #909399;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 12px 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #eceef1;
+        border-radius: 8px;
+        background: #fff;
+        color: #1f2329;
+        font-size: 13px;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a .article-nav-label {
+        flex: 0 0 auto;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a .article-nav-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a::before,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a::after {
+        display: none;
+    }
+
+    /* ---------- 12. 走势图列表页：1:1 白卡 + 红色竖条分组 + 灰底芯片 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 14px;
+        border: 1px solid #eceef1;
+        border-radius: 12px;
+        background: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-head {
+        display: block;
+        margin: 0 0 12px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-title {
+        display: block;
+        margin: 0 0 6px;
+        color: #1f2329;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-title::before {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-desc {
+        margin: 0;
+        color: #909399;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-head-tools,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-feature-grid {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-index-group {
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-group-title {
+        display: block;
+        margin: 0 0 10px;
+        padding: 0 0 0 8px;
+        border: 0;
+        border-left: 3px solid var(--fd-ref-primary);
+        background: transparent;
+        box-shadow: none;
+        color: #1f2329;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-group-bar,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-group-arrow {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-link-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #f5f7fa;
+        color: #5a6270;
+        font-size: 12px;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-index-tip {
+        margin: 12px 0 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #f7f8fa;
+        color: #909399;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* ---------- 13. 走势图详情页：1:1 白卡标题 + 胶囊工具栏 + 独立表格卡 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 14px;
+        border: 1px solid #eceef1;
+        border-radius: 12px;
+        background: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-head {
+        display: block;
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-title {
+        display: block;
+        margin: 0 0 6px;
+        color: #1f2329;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-desc {
+        margin: 0;
+        color: #909399;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-head-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: auto;
+        margin-top: 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-tool,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-live {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 11px;
+        border: 1px solid var(--fd-ref-line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--fd-ref-muted);
+        font-size: 12px;
+        line-height: 1.4;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-ctrl {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-ctrl-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-ctrl-label {
+        color: var(--fd-ref-muted);
+        font-size: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-seg {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-seg button {
+        flex: none;
+        padding: 5px 11px;
+        border: 1px solid var(--fd-ref-line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--fd-ref-muted);
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-seg button.on {
+        border-color: var(--fd-ref-primary);
+        background: var(--fd-ref-primary);
+        color: #fff;
+        font-weight: 600;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-scroll {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 1px solid #e5e5e5;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
+        overflow-x: auto;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-table-wrap {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+    /* 手机站已移除折线板块：连线层在小屏不渲染，表格仍是唯一数据视图 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-line-layer,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-line-svg {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-help {
+        margin: 10px 0 0;
+        padding: 12px;
+        border: 1px solid var(--fd-ref-line);
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: none;
+    }
+}
+
+/* ---------- 14. 平板档（768-1023px）：跟随手机站双列舒展 ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-page {
+        box-sizing: border-box;
+        padding: 16px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-link-grid,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page .zc-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- 15. 手机档（<=767px）：单列 + 12px 内容沟槽 ---------- */
+@media (max-width: 767px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-page {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-link-grid,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page .zc-feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page--index .zc-link,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .zc-page:not(.zc-page--index) .zc-seg button {
+        scroll-snap-align: start;
+    }
+}
+
+/* ---------- 16. 360px 护栏：标题/导航/底栏同步收小 ---------- */
+@media (max-width: 360px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .fd-pc-slogan,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-pc-slogan {
+        padding: 0 58px;
+        font-size: 15px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-nav .index-nav-item > a {
+        padding: 10px 10px;
+        font-size: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .fd-page {
+        padding: 8px;
+    }
+}
+
+/* ============================================================
+   17. PC 窄屏 ↔ 独立手机站 1:1 一致性收口层（2026-11-23a）
+   ------------------------------------------------------------
+   目标：PC 布局在 ≤767px 视口下，「顶栏标语 / 首页内容 / 开机号页 /
+   页脚」四类的排版、结构、效果与 UI 取值逐项对齐独立手机站 /m
+   （fd-mobile.css / fd-mobile-machine.css）；≥768px 完全不生效。
+   铁律：1) 全部选择器带 :not([data-fd-mobile])，手机站零命中；
+        2) 只覆盖表现层，不改 DOM、不改脚本、不改业务数据；
+        3) 颜色 / 圆角 / 字号取 fd-mobile.css 同值或 --fd-ref-* 令牌；
+        4) 本层追加在 §16 之后，靠加载顺序压过 fd-home-refine.css /
+           fd-machine.css / fd-content-upgrade.css 的同特异性规则；
+        5) 走势图内部精确契约（zchart 系列）零改动。
+   ============================================================ */
+@media (max-width: 767px) {
+    /* 17.1 顶栏标语：由「居中大标题」收为手机站 LOGO 旁的小字 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .fd-pc-slogan,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-pc-slogan {
+        position: relative;
+        top: auto;
+        left: auto;
+        z-index: 1;
+        flex: 0 1 auto;
+        display: inline-block;
+        width: auto;
+        max-width: 42vw;
+        height: auto;
+        min-width: 0;
+        margin: 0 0 0 2px;
+        padding: 0 0 0 9px;
+        overflow: hidden;
+        border-left: 1px solid rgba(255, 255, 255, .38);
+        background: transparent;
+        color: rgba(255, 255, 255, .86);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .2px;
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    /* 17.2 首页：两栏改单栏，卡片/条目取 m-section 体系同值 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-section {
+        margin: 0 0 12px;
+        border-color: #eceef1;
+        border-radius: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-head {
+        padding: 10px 12px;
+        border-bottom-color: #eceef1;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-head h2 {
+        color: #1f2329;
+        font-size: 16px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-head h2::before {
+        width: 3px;
+        height: 16px;
+        border-radius: 0;
+        background: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-grid {
+        gap: 8px;
+        padding: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-card {
+        padding: 8px;
+        border-color: #eceef1;
+        border-radius: 8px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-name {
+        color: #303133;
+        font-size: 13px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-issue {
+        color: #a0a4ac;
+        font-size: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-balls {
+        gap: 3px;
+        margin-top: 6px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-ball {
+        min-width: 18px;
+        height: 18px;
+        padding: 0 3px;
+        font-size: 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-draw-empty {
+        color: #a0a4ac;
+        font-size: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-recommend-list,
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-home-top .fd-recommend-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-recommend-list a {
+        padding: 7px 0;
+        border-bottom-color: #eef0f2;
+        color: #303133;
+        font-size: 13px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col {
+        padding: 0 0 8px;
+        border-right: 0;
+        border-bottom: 1px dashed #eef0f2;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-title {
+        color: var(--fd-ref-primary);
+        font-size: 13px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-title a { color: inherit; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-list li {
+        min-height: 0;
+        padding: 9px 0;
+        border-bottom: 1px dashed #eef0f2;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-list li:last-child { border-bottom: 0; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-list li::before { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-index .fd-page .fd-lottery-col-list li a { font-size: 14px; }
+
+    /* 17.3 开机号 / 试机号：隐藏 PC 独有的「开奖日期」列，表格与球尺寸对齐手机站 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table thead th:nth-child(2),
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table tbody td:nth-child(2) { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero {
+        padding: 12px 14px;
+        border-radius: 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero-top h1 { font-size: 18px; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero-desc { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero-current {
+        gap: 8px;
+        margin-top: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero-issue {
+        color: #222;
+        font-size: 14px;
+        font-weight: 700;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-hero-balls i {
+        min-width: 30px;
+        height: 30px;
+        line-height: 30px;
+        font-size: 15px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table-wrap {
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table {
+        min-width: 0;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table th,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table td {
+        padding: 9px 8px;
+        border-bottom: 1px solid #f3f3f3;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table th {
+        background: #fafafa;
+        color: #666;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-table tbody tr:nth-child(even) { background: #fcfcfc; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-ball {
+        min-width: 22px;
+        height: 22px;
+        line-height: 1;
+        border-radius: 50%;
+        font-size: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .fd-machine-page .fd-machine-footnote {
+        color: #999;
+        font-size: 11px;
+    }
+
+    /* 17.4 页脚：隐藏 PC 独有链接群，只留品牌 + 版权，与 m-footer 同构 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer .lottery-official-links,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer .news-footer-links { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer {
+        padding: 18px 14px 10px;
+        background: transparent;
+        color: #909399;
+        font-size: 12px;
+        text-align: center;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer .footer-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 6px;
+        color: #606266;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer .footer-slogan {
+        color: #a0a4ac;
+        font-size: 11px;
+        font-weight: 400;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .footer .footer-logo-img { max-width: 120px; max-height: 24px; }
+
+    /* 17.5 工具页：双列卡片 + 红色标题条，对齐 .m-tool-grid / .m-tool-card */
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-index-intro h1 {
+        color: #1f2329;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-index-intro p {
+        color: #909399;
+        font-size: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-section-head-title {
+        padding-left: 8px;
+        border-left: 3px solid var(--fd-ref-primary);
+        color: #1f2329;
+        font-size: 16px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-section-head-title i {
+        color: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-card-tool {
+        gap: 4px;
+        padding: 12px;
+        border-color: var(--fd-ref-line);
+        border-radius: 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-card-icon {
+        color: var(--fd-ref-primary);
+        font-size: 20px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-card-title { font-size: 14px; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-tool .fd-page .tools-index-page .tools-card-desc {
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    /* 17.6 开奖结果列表：表格转行式卡片，对齐 .m-draw-row / .m-kj-* 体系 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .ll-hero {
+        padding: 12px 14px;
+        border-color: var(--fd-ref-line);
+        border-radius: 10px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .ll-hero-name { font-size: 14px; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .ll-hero-metrics { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .list-box-title {
+        padding-left: 8px;
+        border-left: 3px solid var(--fd-ref-primary);
+        color: #1f2329;
+        font-size: 16px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table thead { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table tbody,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table tr,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table tr {
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border: 1px solid #eceef1;
+        border-radius: 8px;
+        background: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(1),
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(2) {
+        display: inline-block;
+        width: auto;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(2) {
+        margin-left: 8px;
+        color: var(--fd-ref-primary);
+        font-size: 12px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(3) { margin-top: 6px; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(4),
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .fd-table td:nth-child(5) { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .ll-row-nums {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .lottery-list-page .ll-row-nums .lip-ball {
+        min-width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+}
+
+/* 17.7 360px 护栏：标语与手机站 9px 档同步 */
+@media (max-width: 359px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .index-header .fd-pc-slogan,
+    html[data-fd-tpl]:not([data-fd-mobile]) body > .header.fd-header .fd-pc-slogan {
+        max-width: 38vw;
+        padding-left: 7px;
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+}

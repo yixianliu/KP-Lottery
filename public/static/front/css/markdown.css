@@ -1,0 +1,238 @@
+/* ==========================================================================
+ * 福多多内容站 · Markdown 正文排版
+ * 作用域：仅 .content.fd-markdown（Markdown 格式文章）
+ * 历史 HTML 文章使用 .content.fd-html，不加载任何本文件规则，展示零变化。
+ * 颜色与前台站点浅色基线一致；所有变量定义在作用域内，不污染全局。
+ * ========================================================================== */
+
+.content.fd-markdown {
+    --md-text: #2f3542;
+    --md-strong: #1f2430;
+    --md-muted: #7a8290;
+    --md-primary: #7c3aed;
+    --md-primary-soft: #f2ecff;
+    --md-line: #e8eaf0;
+    --md-panel: #f7f8fb;
+    --md-code-bg: #f0edf9;
+    --md-pre-bg: #242838;
+    --md-pre-text: #e9ebf3;
+
+    color: var(--md-text);
+    font-size: 15px;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+    overflow: visible;
+    word-break: break-word;
+}
+
+/* ---------- 标题 ---------- */
+.content.fd-markdown h1,
+.content.fd-markdown h2,
+.content.fd-markdown h3,
+.content.fd-markdown h4,
+.content.fd-markdown h5,
+.content.fd-markdown h6 {
+    margin: 30px 0 14px;
+    padding: 0;
+    color: var(--md-strong);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+.content.fd-markdown > :first-child { margin-top: 0; }
+.content.fd-markdown h1 { font-size: 26px; padding-bottom: 12px; border-bottom: 2px solid var(--md-line); }
+.content.fd-markdown h2 { font-size: 22px; padding-bottom: 10px; border-bottom: 1px solid var(--md-line); }
+.content.fd-markdown h3 { font-size: 19px; }
+.content.fd-markdown h4 { font-size: 17px; }
+.content.fd-markdown h5 { font-size: 15px; }
+.content.fd-markdown h6 { font-size: 14px; color: var(--md-muted); }
+.content.fd-markdown h3::before,
+.content.fd-markdown h4::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 0.9em;
+    margin-right: 9px;
+    vertical-align: -0.08em;
+    background: var(--md-primary);
+    border-radius: 2px;
+}
+
+/* ---------- 段落与行内强调 ---------- */
+.content.fd-markdown p {
+    margin: 0 0 16px;
+    padding-bottom: 0;
+}
+.content.fd-markdown p:last-child { margin-bottom: 0; padding-bottom: 0; }
+.content.fd-markdown strong { color: var(--md-strong); font-weight: 700; }
+.content.fd-markdown em { color: var(--md-primary); font-style: normal; }
+.content.fd-markdown del { color: var(--md-muted); text-decoration-color: var(--md-muted); }
+.content.fd-markdown br { line-height: 1.85; }
+
+/* ---------- 链接 ---------- */
+.content.fd-markdown a {
+    color: var(--md-primary);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.32);
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+.content.fd-markdown a:hover { color: #5b21b6; border-bottom-color: #5b21b6; }
+.content.fd-markdown a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- 图片 ---------- */
+.content.fd-markdown img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 18px auto;
+    border: 1px solid var(--md-line);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(31, 36, 48, 0.07);
+}
+
+/* ---------- 行内代码 / 代码块 ---------- */
+.content.fd-markdown code {
+    padding: 2px 6px;
+    color: #5b21b6;
+    font-family: Consolas, 'SFMono-Regular', Menlo, Monaco, monospace;
+    font-size: 0.9em;
+    background: var(--md-code-bg);
+    border-radius: 4px;
+}
+.content.fd-markdown pre {
+    position: relative;
+    margin: 20px 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    background: var(--md-pre-bg);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    -webkit-overflow-scrolling: touch;
+}
+.content.fd-markdown pre::before {
+    content: '';
+    display: block;
+    width: 34px;
+    height: 3px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 2px;
+}
+.content.fd-markdown pre code {
+    display: block;
+    padding: 0;
+    color: var(--md-pre-text);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+    background: none;
+    border-radius: 0;
+}
+
+/* ---------- 引用 ---------- */
+.content.fd-markdown blockquote {
+    margin: 20px 0;
+    padding: 10px 16px;
+    color: #4b5261;
+    background: var(--md-primary-soft);
+    border-left: 4px solid var(--md-primary);
+    border-radius: 0 8px 8px 0;
+}
+.content.fd-markdown blockquote > :last-child { margin-bottom: 0; }
+.content.fd-markdown blockquote p { margin: 0 0 8px; }
+
+/* ---------- 列表 ---------- */
+.content.fd-markdown ul,
+.content.fd-markdown ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+}
+.content.fd-markdown li { margin: 6px 0; padding-left: 2px; }
+.content.fd-markdown li::marker { color: var(--md-primary); font-weight: 700; }
+.content.fd-markdown li > ul,
+.content.fd-markdown li > ol { margin: 6px 0 6px; }
+.content.fd-markdown ul ul li::marker { color: var(--md-muted); }
+
+/* 任务列表：语义 span 画方框，避免表单控件被富文本过滤器处理 */
+.content.fd-markdown ul.fd-md-task-list { padding-left: 4px; list-style: none; }
+.content.fd-markdown .fd-md-task-list li { display: flex; align-items: flex-start; gap: 9px; }
+.content.fd-markdown .fd-md-task {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin-top: 6px;
+    border: 1.5px solid #c7cbd6;
+    border-radius: 4px;
+    background: #fff;
+}
+.content.fd-markdown .fd-md-task.is-done { background: var(--md-primary); border-color: var(--md-primary); }
+.content.fd-markdown .fd-md-task.is-done::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 4px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* ---------- 表格（外层可横向滚动，避免移动端撑破布局） ---------- */
+.content.fd-markdown .fd-md-table {
+    width: 100%;
+    margin: 20px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--md-line);
+    border-radius: 8px;
+}
+.content.fd-markdown table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.content.fd-markdown th,
+.content.fd-markdown td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--md-line);
+    text-align: left;
+}
+.content.fd-markdown th {
+    color: var(--md-strong);
+    font-weight: 700;
+    background: var(--md-panel);
+    white-space: nowrap;
+}
+.content.fd-markdown tbody tr:last-child td { border-bottom: none; }
+.content.fd-markdown tbody tr:nth-child(even) { background: rgba(247, 248, 251, 0.65); }
+.content.fd-markdown tbody tr:hover { background: var(--md-primary-soft); }
+.content.fd-markdown th.is-center,
+.content.fd-markdown td.is-center { text-align: center; }
+.content.fd-markdown th.is-right,
+.content.fd-markdown td.is-right { text-align: right; }
+.content.fd-markdown th.is-left,
+.content.fd-markdown td.is-left { text-align: left; }
+
+/* ---------- 分隔线 ---------- */
+.content.fd-markdown hr {
+    height: 1px;
+    margin: 28px 0;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--md-line) 18%, var(--md-line) 82%, transparent);
+}
+
+/* ---------- 响应式 ---------- */
+@media screen and (max-width: 767px) {
+    .content.fd-markdown { font-size: 14px; line-height: 1.8; }
+    .content.fd-markdown h1 { font-size: 22px; }
+    .content.fd-markdown h2 { font-size: 19px; }
+    .content.fd-markdown h3 { font-size: 17px; }
+    .content.fd-markdown pre { padding: 12px 14px; }
+    .content.fd-markdown pre code { font-size: 12px; }
+    .content.fd-markdown th,
+    .content.fd-markdown td { padding: 8px 10px; }
+}

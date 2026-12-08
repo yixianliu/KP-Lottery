@@ -1,0 +1,106 @@
+/* 开机号 / 试机号独立子板块（2026-11-23）
+   与开奖结果页同级，作用域严格限定 .fd-machine-page，不影响频道页与其它板块。 */
+.fd-machine-page { margin: 0 0 24px; }
+
+.fd-machine-hero {
+    margin: 0 0 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--fd-ref-line, #f0d8dd);
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--fd-ref-soft, #fff7f8), #fff);
+}
+.fd-machine-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+}
+.fd-machine-hero-top h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--fd-ref-ink, #222);
+}
+.fd-machine-hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-machine-hero-links a {
+    padding: 6px 14px;
+    border: 1px solid var(--fd-ref-line, #f0d8dd);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fd-ref-muted, #666);
+    font-size: 13px;
+    text-decoration: none;
+}
+.fd-machine-hero-links a:hover,
+.fd-machine-hero-links a.is-on {
+    border-color: var(--fd-ref-primary, #d9264b);
+    background: var(--fd-ref-primary, #d9264b);
+    color: #fff;
+}
+.fd-machine-hero-desc {
+    margin: 10px 0 0;
+    color: var(--fd-ref-muted, #666);
+    font-size: 13px;
+    line-height: 1.7;
+}
+.fd-machine-hero-current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+}
+.fd-machine-hero-issue { color: var(--fd-ref-muted, #666); font-size: 13px; }
+.fd-machine-hero-balls { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.fd-machine-hero-balls i,
+.fd-machine-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 26%, #ff8b9c 0%, var(--fd-ref-primary, #d9264b) 46%, #a8102c 100%);
+    color: #fff;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), inset 0 -2px 3px rgba(0, 0, 0, .22), 0 2px 4px rgba(0, 0, 0, .16);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .28);
+}
+.fd-machine-hero-balls.is-trial i,
+.fd-machine-ball.is-blue {
+    background: radial-gradient(circle at 32% 26%, #8ec5ff 0%, #2f6fd0 48%, #1a4a95 100%);
+}
+.fd-machine-page .fd-machine-table .fd-machine-ball {
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
+    margin: 1px;
+    font-size: 13px;
+}
+.fd-machine-hero-balls.is-big i { font-size: 14px; }
+
+.fd-machine-count { float: right; color: var(--fd-ref-muted, #666); font-size: 12px; }
+.fd-machine-page .fd-table-wrap { overflow-x: auto; }
+.fd-machine-page .fd-machine-table { min-width: 640px; }
+.fd-machine-page .fd-machine-table th,
+.fd-machine-page .fd-machine-table td { text-align: center; }
+.fd-machine-page .fd-machine-num {
+    color: var(--fd-ref-primary, #d9264b);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.fd-machine-page .fd-machine-prize { font-weight: 600; }
+.fd-machine-empty { padding: 24px 12px; color: var(--fd-ref-muted, #888); font-size: 13px; text-align: center; }
+.fd-machine-footnote { margin-top: 12px; color: var(--fd-ref-muted, #999); font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 767px) {
+    .fd-machine-hero { padding: 14px; }
+    .fd-machine-hero-top h1 { font-size: 18px; }
+    .fd-machine-hero-balls i, .fd-machine-ball { min-width: 28px; height: 28px; line-height: 28px; font-size: 14px; }
+}

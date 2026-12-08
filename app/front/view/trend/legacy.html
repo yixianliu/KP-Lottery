@@ -1,0 +1,353 @@
+<div class="zc-page zc-page--legacy"
+     data-chart="{$chartName}"
+     data-code="{$ocode}"
+     data-period="{$chartModel.limit}"
+     data-available="{$chartModel.available}"
+     data-window="{$chartModel.window}">
+
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title"><i class="iconfont icon-sort"></i>{$lottery.name} · {$chartTitle}</h1>
+            <p class="zc-desc">{$chartModel.description}</p>
+        </div>
+        <div class="zc-head-tools">
+            <span class="zc-live"><i class="zc-live-dot"></i><span>共 {$chartModel.rowCount} 期 · 最新 {$chartModel.latestIssue}</span></span>
+            <button type="button" class="zc-tool" data-act="help" aria-expanded="false" aria-controls="zc-help">
+                <i class="iconfont icon-info"></i><span>使用说明</span>
+            </button>
+        </div>
+    </header>
+
+    {if condition="$chartModel.ok neq true"}
+    <div class="zc-empty">
+        <i class="iconfont icon-empty"></i>
+        <p>{$chartModel.msg}</p>
+    </div>
+    {/if}
+
+    {if condition="$chartModel.ok eq true"}
+    <div class="zc-ctrl" role="toolbar" aria-label="走势图控制栏">
+        <div class="zc-ctrl-item">
+            <span class="zc-ctrl-label">期数</span>
+            <div class="zc-seg" data-ctrl="period" role="group" aria-label="选择期数">
+                {volist name="chartModel.periods" id="p" key="pk"}
+                <button type="button" data-period="{$p.value}"
+                        class="{if condition="$p.value eq $chartModel.defaultPeriod"}on{/if}{if condition="!$p.enabled"}is-off{/if}"
+                        {if condition="!$p.enabled"}disabled{/if}>{$p.value}</button>
+                {/volist}
+            </div>
+        </div>
+        <label class="zc-switch">
+            <input type="checkbox" data-ctrl="lines" checked>
+            <span>显示分区线</span>
+        </label>
+        <label class="zc-switch">
+            <input type="checkbox" data-ctrl="omit" checked>
+            <span>显示遗漏</span>
+        </label>
+        <div class="zc-ctrl-item zc-ctrl-item--week">
+            <span class="zc-ctrl-label">星期</span>
+            <div class="zc-seg zc-seg--sm" data-ctrl="weekday" role="group" aria-label="按星期筛选">
+                <button type="button" data-weekday="" class="on">全周</button>
+                <button type="button" data-weekday="一">一</button>
+                <button type="button" data-weekday="二">二</button>
+                <button type="button" data-weekday="三">三</button>
+                <button type="button" data-weekday="四">四</button>
+                <button type="button" data-weekday="五">五</button>
+                <button type="button" data-weekday="六">六</button>
+                <button type="button" data-weekday="日">日</button>
+            </div>
+        </div>
+        <div class="zc-ctrl-item zc-ctrl-item--search">
+            <label class="zc-search">
+                <i class="iconfont icon-search"></i>
+                <input type="search" data-ctrl="search" placeholder="按期号查找" aria-label="按期号查找" autocomplete="off">
+            </label>
+        </div>
+    </div>
+
+    <section class="zc-help" id="zc-help" hidden>
+        <div class="zc-help-grid">
+            {volist name="chartModel.help" id="hint"}
+            <div class="zc-help-card">
+                <h3>{$hint.label}</h3>
+                <p>{$hint.text}</p>
+            </div>
+            {/volist}
+        </div>
+    </section>
+
+    <div class="zoushi-chart-page zc-legacy-chart">
+        <div class="zoushi-toolbar">
+            <button type="button" class="toolbar-btn" data-act="issue">期号 / 日期</button>
+            <button type="button" class="toolbar-btn" data-act="clear-mark">清空筛选</button>
+            <span class="zc-ctrl-meta" data-role="meta" aria-live="polite"></span>
+        </div>
+
+        <div class="table-wrap" data-role="scroll">
+            <table data-zoushi-chart-table data-col-count="{$chartModel.columnCount}">
+                <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：逐期走势、分区字段与统计</caption>
+                <colgroup>
+                    <col class="zc-col-fixed zc-col-fixed-1">
+                    <col class="zc-col-fixed zc-col-fixed-2">
+                    {if condition="$chartModel.leadingCols eq 3"}<col class="zc-col-fixed zc-col-fixed-3">{/if}
+                    {if condition="$chartModel.leadingCols eq 4"}<col class="zc-col-fixed zc-col-fixed-3"><col class="zc-col-fixed zc-col-fixed-4">{/if}
+                    {volist name="chartModel.sections" id="sec" key="sk"}
+                        {volist name="sec.columns" id="col" key="ck"}<col class="zc-col-leaf-{$sec.key}">{/volist}
+                    {/volist}
+                </colgroup>
+                <thead>
+                    <tr class="group-row">
+                        {if condition="$chartModel.leading4Kind eq 'date_issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">开奖时间</th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">
+                            <div class="issue-date-switch">
+                                <span class="switch-btn active" data-mode="issue">期号</span>
+                                <span class="switch-btn" data-mode="date">日期</span>
+                            </div>
+                        </th>
+                        <th class="sticky-col sticky-col-3 text-gray" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">试机号</th>
+                        <th class="sticky-col sticky-col-4" rowspan="{$chartModel.headerRowspan}" data-sticky-index="3">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind eq 'issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">
+                            <div class="issue-date-switch">
+                                <span class="switch-btn active" data-mode="issue">期号</span>
+                                <span class="switch-btn" data-mode="date">日期</span>
+                            </div>
+                        </th>
+                        <th class="sticky-col sticky-col-2 text-gray" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">试机号</th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 4 AND $chartModel.leading4Kind neq 'date_issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">
+                            <div class="issue-date-switch">
+                                <span class="switch-btn active" data-mode="issue">期号</span>
+                                <span class="switch-btn" data-mode="date">日期</span>
+                            </div>
+                        </th>
+                        <th class="sticky-col sticky-col-2 text-gray" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">试机号</th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        <th class="sticky-col sticky-col-4" rowspan="{$chartModel.headerRowspan}" data-sticky-index="3">{if condition="$chartModel.leading4Kind eq 'sum'"}和值{else /}复隔中{/if}</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind neq 'issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">开奖时间</th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">
+                            <div class="issue-date-switch">
+                                <span class="switch-btn active" data-mode="issue">期号</span>
+                                <span class="switch-btn" data-mode="date">日期</span>
+                            </div>
+                        </th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 2"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">
+                            <div class="issue-date-switch">
+                                <span class="switch-btn active" data-mode="issue">期号</span>
+                                <span class="switch-btn" data-mode="date">日期</span>
+                            </div>
+                        </th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingMetrics"}
+                        {volist name="chartModel.leadingMetrics" id="metric"}
+                        <th rowspan="{$chartModel.headerRowspan}">{$metric}</th>
+                        {/volist}
+                        {/if}
+                        {if condition="$chartModel.leadingExtraLabels"}
+                        {volist name="chartModel.leadingExtraLabels" id="extraLabel"}
+                        <th rowspan="{$chartModel.headerRowspan}">{$extraLabel}</th>
+                        {/volist}
+                        {/if}
+                        {if condition="$chartName eq 'ding'"}
+                        <th class="section-hesum" rowspan="{$chartModel.headerRowspan}">和值</th>
+                        {/if}
+                        {if condition="$chartName eq 'lmhw'"}
+                        <th class="section-lmhw" colspan="{$chartModel.columnCount}" rowspan="1" scope="colgroup" data-section="lmhw">两码合</th>
+                        {else /}
+                        {volist name="chartModel.sections" id="sec" key="sk"}
+                        {if condition="$chartModel.subGroupHeader AND $sec.label neq '断组区'"}
+                        {else /}
+                        <th class="section-{$sec.key} {$sec.cls}" colspan="{$sec.span}" rowspan="{$sec.headerRowspan}" scope="colgroup" data-section="{$sec.key}">{$sec.label}</th>
+                        {/if}
+                        {/volist}
+                        {/if}
+                    </tr>
+                    {if condition="$chartModel.header3Rows || $chartModel.subGroupHeader"}
+                    <tr class="sub-group-row">
+                        {volist name="chartModel.subGroups" id="sg"}
+                        <th class="{$sg.cls|default='zc-th-subgroup'}" colspan="{$sg.span}" scope="colgroup">{$sg.label}</th>
+                        {/volist}
+                        {if condition="$chartModel.subGroupHeader"}<th class="section-ok" rowspan="2" colspan="1" scope="colgroup">√</th><th class="section-tj" rowspan="2" colspan="1" scope="colgroup">对应码次数统计</th>{/if}
+                    </tr>
+                    {/if}
+                    {if condition="$chartModel.headerRowspan eq 2 or $chartModel.header3Rows"}
+                    <tr class="col-label-row">
+                        {volist name="chartModel.sections" id="sec" key="sk"}
+                            {volist name="sec.columns" id="col" key="ck"}
+                            {if condition="$col.noLabel"}{else /}<th class="{$col.headClass}" scope="col" data-dim="{$col.dim}" data-value="{$col.value}">{$col.label}</th>{/if}
+                            {/volist}
+                        {/volist}
+                    </tr>
+                    {/if}
+                </thead>
+                <tbody>
+                    {volist name="chartModel.rows" id="row" key="ri"}
+                    <tr class="data-row" data-row-index="{$ri-1}" data-issue="{$row.issue}" data-weekday="{$row.weekday}">
+                        {if condition="$chartModel.leading4Kind eq 'date_issue_trial_prize'"}
+                        <td class="sticky-col sticky-col-1"><span>{$row.dateFull|default=$row.date}</span></td>
+                        <td class="sticky-col sticky-col-2"><span data-cell="issue">{$row.issue}</span><span data-cell="date">{$row.date}</span></td>
+                        <td class="sticky-col sticky-col-3"><span>{$row.trialText|default=''}</span></td>
+                        <td class="sticky-col sticky-col-4"><span class="{$row.prizeClass|default=''}">{$row.prizeText}</span></td>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 4 AND $chartModel.leading4Kind neq 'date_issue_trial_prize'"}
+                        <td class="sticky-col sticky-col-1">
+                            <span data-cell="issue">{$row.issue}</span><span data-cell="date">{$row.date}</span>
+                        </td>
+                        <td class="sticky-col sticky-col-2"><span>{$row.trialText|default=''}</span></td>
+                        <td class="sticky-col sticky-col-3"><span class="{$row.prizeClass|default=''}">{$row.prizeText}</span></td>
+                        <td class="sticky-col sticky-col-4"><span>{$row.leading4Text|default=''}</span></td>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind eq 'issue_trial_prize'"}
+                        <td class="sticky-col sticky-col-1">
+                            <span data-cell="issue">{$row.issue}</span><span data-cell="date">{$row.date}</span>
+                        </td>
+                        <td class="sticky-col sticky-col-2"><span>{$row.trialText|default=''}</span></td>
+                        <td class="sticky-col sticky-col-3"><span class="{$row.prizeClass|default=''}">{$row.prizeText}</span></td>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind neq 'issue_trial_prize'"}
+                        <td class="sticky-col sticky-col-1"><span>{$row.dateFull|default=$row.date}</span></td>
+                        <td class="sticky-col sticky-col-2"><span data-cell="issue">{$row.issue}</span><span data-cell="date">{$row.date}</span></td>
+                        <td class="sticky-col sticky-col-3"><span class="{$row.prizeClass|default=''}">{$row.prizeText}</span></td>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 2"}
+                        <td class="sticky-col sticky-col-1">
+                            <span data-cell="issue">{$row.issue}</span><span data-cell="date">{$row.date}</span>
+                        </td>
+                        <td class="sticky-col sticky-col-2"><span class="{$row.prizeClass|default=''}">{$row.prizeText}</span></td>
+                        {/if}
+                        {if condition="$chartModel.leadingMetrics"}
+                        <td>{$row.zsdOmMax|default=''}</td>
+                        <td>{$row.zsdOmMid|default=''}</td>
+                        <td>{$row.zsdOmMin|default=''}</td>
+                        <td>{$row.zsdSum|default=''}</td>
+                        <td>{$row.zsdwylhw|default=''}</td>
+                        {/if}
+                        {if condition="$chartModel.leadingExtraFields"}
+                        {volist name="chartModel.leadingExtraFields" id="extraField"}
+                        <td>{$row[$extraField]|default=''}</td>
+                        {/volist}
+                        {/if}
+                        {if condition="$chartName eq 'ding'"}
+                        <td class="ding-sum">{$row.dingSum|default=''}</td>
+                        {/if}
+                        {volist name="row.cells" id="cell" key="ci"}
+                        <td class="{$cell.class}" {$cell.attrs|raw}>{$cell.html|raw}</td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                    {volist name="chartModel.stats" id="stat" key="si"}
+                    <tr class="stat-row">
+                        <td colspan="{$chartModel.statColspan}" class="sticky-col sticky-col-1 stat-label">{if condition="$stat.labelHtml neq ''"}{$stat.labelHtml|raw}{else /}{$stat.label}{/if}</td>
+                        {if condition="$chartName eq 'ding'"}
+                        <td class="col-cat"></td>
+                        {/if}
+                        {volist name="stat.cells" id="sc" key="sci"}
+                        <td class="{$sc.class}">{if condition="$sc.html neq ''"}{$sc.html|raw}{else /}{$sc.text}{/if}</td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                </tbody>
+                <tfoot>
+                    <tr class="group-row">
+                        {if condition="$chartModel.leadingCols eq 4 AND $chartModel.leading4Kind eq 'date_issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">开奖时间</th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">期号<em>日期</em></th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">试机号</th>
+                        <th class="sticky-col sticky-col-4" rowspan="{$chartModel.headerRowspan}" data-sticky-index="3">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 4 AND $chartModel.leading4Kind neq 'date_issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">期号<em>日期</em></th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">试机号</th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        <th class="sticky-col sticky-col-4" rowspan="{$chartModel.headerRowspan}" data-sticky-index="3">{if condition="$chartModel.leading4Kind eq 'sum'"}和值{else /}复隔中{/if}</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind eq 'issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">期号<em>日期</em></th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">试机号</th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 3 AND $chartModel.leading4Kind neq 'issue_trial_prize'"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">开奖时间</th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">期号<em>日期</em></th>
+                        <th class="sticky-col sticky-col-3" rowspan="{$chartModel.headerRowspan}" data-sticky-index="2">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingCols eq 2"}
+                        <th class="sticky-col sticky-col-1" rowspan="{$chartModel.headerRowspan}" data-sticky-index="0">期号<em>日期</em></th>
+                        <th class="sticky-col sticky-col-2" rowspan="{$chartModel.headerRowspan}" data-sticky-index="1">奖号</th>
+                        {/if}
+                        {if condition="$chartModel.leadingMetrics"}
+                        {volist name="chartModel.leadingMetrics" id="metric"}
+                        <th rowspan="{$chartModel.headerRowspan}">{$metric}</th>
+                        {/volist}
+                        {/if}
+                        {if condition="$chartModel.leadingExtraLabels"}
+                        {volist name="chartModel.leadingExtraLabels" id="extraLabel"}
+                        <th rowspan="{$chartModel.headerRowspan}">{$extraLabel}</th>
+                        {/volist}
+                        {/if}
+                        {if condition="$chartName eq 'ding'"}
+                        <th class="section-hesum" rowspan="{$chartModel.headerRowspan}">和值</th>
+                        {/if}
+                        {if condition="$chartName eq 'lmhw'"}
+                        <th class="section-lmhw" colspan="{$chartModel.columnCount}" rowspan="1" scope="colgroup" data-section="lmhw">两码合</th>
+                        {else /}
+                        {volist name="chartModel.sections" id="sec" key="sk"}
+                        <th class="section-{$sec.key} {$sec.cls}" colspan="{$sec.span}" rowspan="{$sec.headerRowspan}" scope="colgroup" data-section="{$sec.key}">{$sec.label}</th>
+                        {/volist}
+                        {/if}
+                    </tr>
+                    {if condition="$chartModel.header3Rows || $chartModel.subGroupHeader"}
+                    <tr class="sub-group-row">
+                        {volist name="chartModel.subGroups" id="sg"}
+                        <th class="{$sg.cls|default='zc-th-subgroup'}" colspan="{$sg.span}" scope="colgroup">{$sg.label}</th>
+                        {/volist}
+                        {if condition="$chartModel.subGroupHeader"}<th class="zc-th-subgroup" colspan="2"></th>{/if}
+                    </tr>
+                    {/if}
+                    {if condition="$chartModel.headerRowspan eq 2 or $chartModel.header3Rows"}
+                    <tr class="col-label-row">
+                        {volist name="chartModel.sections" id="sec" key="sk"}
+                            {volist name="sec.columns" id="col" key="ck"}
+                            {if condition="$col.noLabel"}{else /}<th class="{$col.headClass}" scope="col" data-dim="{$col.dim}" data-value="{$col.value}">{$col.label}</th>{/if}
+                            {/volist}
+                        {/volist}
+                    </tr>
+                    {/if}
+                </tfoot>
+            </table>
+            <svg class="trend-lines" data-line-groups='{$chartModel.lineGroupsJson|raw}' data-leading-cols="{$chartModel.svgLeadingCols|default=$chartModel.leadingCols}" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        {if condition="$ocode eq 'pl3'"}
+        {$chartModel.infoBoxHtml|raw}
+        {else /}
+        <div class="info-box">
+            <div class="info-title" data-act="info"><span class="arrow down">▾</span><i>i</i>使用说明</div>
+            <div class="info-content" data-role="info-content">
+                <p>{$chartModel.description}</p>
+                <p>{$chartModel.legend}</p>
+                <p>{$chartModel.tip}</p>
+            </div>
+        </div>
+        {/if}
+    </div>
+
+    {if condition="$ocode neq 'pl3'"}
+    <footer class="zc-foot">
+        <p class="zc-foot-legend">{$chartModel.legend}</p>
+        <p class="zc-foot-tip">{$chartModel.tip}</p>
+    </footer>
+    {/if}
+    {/if}
+</div>

@@ -1,0 +1,75 @@
+<!-- 子栏目页复用频道页大标题模块：左侧彩种名 + 右侧一行「｜」分隔子栏目入口 -->
+{if condition="!empty($showPortalHeading)"}
+<div class="fd-channel-portal">
+    <div class="fd-portal-heading">
+        <h1 class="fd-portal-title">{$lottery.name}</h1>
+        <div class="fd-portal-quick">
+            {volist name="boardTags" id="bt"}<a href="{$bt.url}" target="_self"{if condition="!empty($bt['on']) && $bt['on']"} class="is-on"{/if}>{$bt.name}</a>{/volist}
+        </div>
+    </div>
+</div>
+<!-- 下置「栏目」条已下线，入口保留在大标题右侧快捷链接 -->
+{/if}
+
+<div class="list-news">
+    <div class="list-box-title">
+        <span><a href="{$baseUrl}"><i class="iconfont icon-more"></i>{$listTitle}</a></span>
+    </div>
+
+    <ul class="list-news-ul">
+        {volist name="list" id="vo" key="li"}
+        <li>
+            <a href="{$vo.url}">
+                <div class="item">
+                    <h2>{$vo.title}</h2>
+                </div>
+            </a>
+            <time class="fd-list-date" datetime="{$vo.datetime}">{$vo.date}</time>
+        </li>
+        {/volist}
+    </ul>
+
+    <div class="page-list">
+        <div class="page-list">
+            {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{else /}<a class="disabled">上一页</a>{/if}
+            <b>{$pager.page}/{$pager.pages}</b>
+            <a href="{$pager.lastUrl}">尾页</a>
+            {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{else /}<a class="disabled">下一页</a>{/if}
+        </div>
+    </div>
+</div>
+
+<!-- 2026-11-27：列表页左下角技巧板块 + 原热点关注并排 -->
+<div class="fd-list-bottom-grid{if condition="empty($skill)"} fd-list-bottom-grid--single{/if}">
+{notempty name="skill"}
+<div class="list-box fd-list-skill">
+    <div class="list-box-title">
+        <span><a href="{$skill.url}" target="_self"><i class="iconfont icon-more"></i>{$skill.title}</a></span>
+    </div>
+    <ul class="list-box-ul">
+        {empty name="skill.items"}
+        <li class="fd-list-skill-empty">暂无内容</li>
+        {else /}
+        {volist name="skill.items" id="si"}
+        <li><a href="{$si.url}" target="_self">{$si.title}</a></li>
+        {/volist}
+        {/empty}
+    </ul>
+</div>
+{/notempty}
+
+<!-- cz89 风格「热点关注」：与文章详情页同板块同构（title2 + hotPoint + linkList 矩阵） -->
+<div class="main-container mb-10 clearfix fd-cz89-hot">
+    <div class="title2"><span>热点关注</span></div>
+    <div class="clearfix hotPoint">
+        <div class="hotIcon"></div>
+        {volist name="hotFocus" id="group" key="gi"}
+        <div class="linkList">
+            {volist name="group.links" id="link" key="li"}
+            <a href="{$link.url}" target="_self">{$link.name}</a>
+            {/volist}
+        </div>
+        {/volist}
+    </div>
+</div>
+</div>

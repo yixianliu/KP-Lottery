@@ -1,0 +1,35 @@
+<div class="m-list-page">
+    <div class="m-page-title">{$listTitle}</div>
+    <ul class="m-list">
+        {volist name="list" id="vo"}
+        <li><a href="{$vo.url}">{$vo.title}</a><time>{$vo.date}</time></li>
+        {/volist}
+    </ul>
+    <div class="m-pager">
+        {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{/if}
+        <span>{$pager.page} / {$pager.pages}</span>
+        {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{/if}
+    </div>
+</div>
+
+<!-- 2026-11-26：热点阅读从列表卡片中抽出为独立板块 -->
+{notempty name="hotReads"}
+<section class="m-hot-panel" aria-labelledby="m-hot-title">
+    <div class="m-hot-head">
+        <div class="m-hot-heading">
+            <span class="m-hot-kicker" aria-hidden="true">HOT READING</span>
+            <h2 id="m-hot-title"><i class="iconfont icon-hot" aria-hidden="true"></i>热点阅读</h2>
+        </div>
+        <span class="m-hot-badge" aria-hidden="true">TOP</span>
+    </div>
+    <ol class="m-hot-list">
+        {volist name="hotReads" id="hr" key="hrIdx"}
+        <li class="{if condition="$hrIdx <= 3"}is-top{/if}">
+            <em>{$hrIdx}</em>
+            <a href="{$hr.url}" target="_self">{$hr.title}</a>
+            <i class="iconfont icon-jiantou" aria-hidden="true"></i>
+        </li>
+        {/volist}
+    </ol>
+</section>
+{/notempty}

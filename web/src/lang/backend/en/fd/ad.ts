@@ -1,0 +1,18 @@
+export default {
+    title: 'Ad Space',
+    ID: 'ID',
+    Position: 'Display position',
+    'Ad title': 'Ad title',
+    Image: 'Image URL',
+    'Jump link': 'Jump link',
+    Weigh: 'Weight',
+    Status: 'Status',
+    Enable: 'Enable',
+    Disable: 'Disable',
+    'Batch operation': 'Batch operation',
+    'Batch enable': 'Batch enable',
+    'Batch disable': 'Batch disable',
+    'Please select data': 'Please select the data to operate',
+    'Operation failed': 'Operation failed',
+    'Batch success': 'Batch operation succeeded',
+}

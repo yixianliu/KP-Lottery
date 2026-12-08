@@ -1,0 +1,21 @@
+<div class="m-simple">
+    <div class="m-page-title">开奖大厅</div>
+    <p class="m-meta">各彩种最新开奖号码 · 数据每日更新</p>
+    {volist name="cards" id="card"}
+    <section class="m-kj-card" style="margin-bottom:10px">
+        <div class="m-kj-head">
+            <strong><a href="{$card.url}">{$card.name}</a></strong>
+            <span class="m-kj-issue">{if condition="$card.issue"}{$card.issue}期{/if}</span>
+        </div>
+        <div class="m-kj-balls">
+            {volist name="card.balls" id="ball"}<span class="m-ball {if condition="$ball.class eq 'lip-ball-blue'"}m-ball--blue{else /}m-ball--red{/if}">{$ball.number}</span>{/volist}
+            {if condition="!$card.balls"}<span class="m-meta">暂无开奖数据</span>{/if}
+        </div>
+        <div class="m-chip-row" style="margin:8px 0 0">
+            <a href="{$card.url}">开奖历史</a>
+            <a href="/m/zoushi/{$card.code}">走势图</a>
+            <a href="/m/tools/{$card.code}">工具</a>
+        </div>
+    </section>
+    {/volist}
+</div>

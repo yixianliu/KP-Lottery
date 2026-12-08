@@ -1,0 +1,40 @@
+<div class="lottery-detail-page">
+    <div class="list-box-title"><span><i class="iconfont icon-update"></i>{$lottery.name}最新开奖详情</span></div>
+    <div class="lip-card">
+        <div class="lip-main">
+            <div class="lip-main-right">
+                <div class="lip-card-head">
+                    <div class="lip-card-title">
+                        <span class="lip-name">{$lottery.name}</span>
+                        <span class="lip-meta">{$draw.issue}期</span>
+                        <span class="lip-meta">{$draw.draw_date}</span>
+                    </div>
+                </div>
+                <div class="lip-numbers">
+                    <span class="lip-row">
+                        {volist name="balls" id="ball" key="ballIdx"}
+                        <span class="lip-ball {$ball.class}">{$ball.number}</span>
+                        {/volist}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="list-box">
+        <div class="list-box-title"><span><i class="iconfont icon-sort"></i>近期开奖</span></div>
+        <div class="fd-table-wrap">
+            <table class="fd-table">
+                <thead><tr><th>期号</th><th>日期</th><th>号码</th></tr></thead>
+                <tbody>
+                {volist name="history" id="h" key="hIdx"}
+                <tr>
+                    <td>{$h.issue}</td>
+                    <td>{$h.draw_date}</td>
+                    <td><span class="ll-row-nums">{volist name="h.balls" id="hb"}<span class="lip-ball {$hb.class}">{$hb.number}</span>{/volist}</span></td>
+                </tr>
+                {/volist}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

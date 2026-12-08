@@ -1,0 +1,21 @@
+<div class="fd-hub-page fd-hub-trend">
+    <header class="fd-hub-hero">
+        <span class="fd-hub-kicker">CHART DIRECTORY · ALL LOTTERIES</span>
+        <h1>走势图大全</h1>
+        <p>按彩种聚合号码分布、遗漏、和值与形态图表，一页直达全部走势入口。</p>
+    </header>
+    {volist name="lotteries" id="lg" key="lgi"}
+    <section class="fd-hub-card">
+        <div class="fd-hub-card-head">
+            <span class="fd-hub-ordinal" aria-hidden="true">{$lgi}</span>
+            <h2><a href="{$lg.url}" target="_self">{$lg.name}</a></h2>
+            <span class="fd-hub-count">{$lg.count} 个图表</span>
+            <a class="fd-hub-entry" href="{$lg.url}" target="_self">进入图表<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+        </div>
+        <div class="fd-hub-tags">{volist name="lg.groups" id="g"}<span>{$g}</span>{/volist}</div>
+        <div class="fd-hub-links">
+            {volist name="lg.links" id="lk"}<a href="{$lk.url}" target="_self" title="{$lk.name}">{$lk.name}</a>{/volist}
+        </div>
+    </section>
+    {/volist}
+</div>

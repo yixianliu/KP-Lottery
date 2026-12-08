@@ -1,0 +1,60 @@
+/* ==========================================================================
+   福彩3D 两码和（lmh）StatTable 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/3d/lmh
+   页面结构：4 固定列（开奖时间/期号日期/试机号/奖号）+ 6 组两码和（0-18），
+             30 数据行 + 6 行表尾统计（出现次数/当前遗漏/上期遗漏/平均遗漏/
+             最大遗漏/欲出几率）。
+   做法：本页走 zchart-legacy.css 链路，复用 zchart-3d-six-ref.css 的目标站
+         StatTable 口径，只按 lmh 的 legacy DOM（tr.data-row / tbody td）做
+         精确作用域收口：表头 #f7f7f7/#666/normal、行高 22px、格线让位于
+         折线层（z-index 1 < SVG 2）、命中球 22px 正圆无边框。
+   ========================================================================== */
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody tr.data-row,
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody tr.data-row > td {
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table thead th,
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    height: 22px !important;
+    line-height: 18px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table thead tr,
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tfoot tr { height: 22px !important; }
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody tr.data-row > td::before,
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody tr.data-row > td::after {
+    z-index: 1 !important;
+}
+/* 字段区间灰色粗竖线：目标站 StatTable 口径 2px #bbb（guide-lines 通用层收成 1px #ccc） */
+.zc-page--legacy[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.l-line::before,
+.zc-page--legacy[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.l-line::before,
+.zc-page--legacy[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.r-line::before,
+.zc-page--legacy[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.r-line::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 2px !important;
+    height: 100% !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody .ball,
+.zc-page[data-code="3d"]:is([data-chart="lmh"],[data-chart="lmhw"]) .zoushi-chart-page table tbody .mark-bg {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    font-size: 11px !important;
+    line-height: 18px !important;
+    vertical-align: middle !important;
+    z-index: 3 !important;
+}

@@ -1,0 +1,13 @@
+<div class="m-simple">
+    <div class="m-page-title">{$lottery.name}走势图</div>
+    <p class="m-meta">选择图表查看逐期数据与遗漏走势</p>
+    {volist name="sections" id="sec"}
+    <section class="m-section" style="margin-bottom:10px">
+        <h2 class="m-section-title">{$sec.title}</h2>
+        <div class="m-chip-row">
+            {volist name="sec.links" id="link"}<a href="{$link.url}">{$link.name}</a>{/volist}
+        </div>
+    </section>
+    {/volist}
+    {if condition="!$sections"}<p class="m-empty">该彩种暂无走势图配置</p>{/if}
+</div>

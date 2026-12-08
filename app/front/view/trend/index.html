@@ -1,0 +1,50 @@
+<div class="zc-page zc-page--index">
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title"><i class="iconfont icon-sort"></i>{$lottery.name}</h1>
+            <p class="zc-desc">{$lottery.name}多维走势分析：号码分布、和值和尾、奇偶质合、跨度形态一图掌握，辅助研判冷热号与出号规律。</p>
+        </div>
+        <div class="zc-head-tools">
+            {volist name="featured" id="feat" key="fk"}
+            <a class="zc-tool zc-tool--primary" href="{$feat.url}">
+                <i class="iconfont {if condition="$fk eq 1"}icon-sort{else /}icon-tuijian{/if}"></i><span>{$feat.name}</span>
+            </a>
+            {/volist}
+        </div>
+    </header>
+
+    <section class="zc-feature-grid">
+        {volist name="featured" id="feat" key="fk"}
+        <a class="zc-feature" href="{$feat.url}">
+            <span class="zc-feature-icon"><i class="iconfont {if condition="$fk eq 1"}icon-sort{else /}icon-tuijian{/if}"></i></span>
+            <span class="zc-feature-body">
+                <b>{$feat.name}</b>
+                <em>{$feat.desc}</em>
+            </span>
+            <span class="zc-feature-go">查看走势<i class="iconfont icon-jiantou"></i></span>
+        </a>
+        {/volist}
+    </section>
+
+    {volist name="sections" id="sec" key="secIdx"}
+    <section class="zc-index-group zc-index-group--collapsible">
+        <h2 class="zc-group-title" data-toggle="sec-{$secIdx}">
+            <span class="zc-group-bar"></span>
+            <span>{$sec.title}</span>
+            <i class="iconfont icon-jiantou zc-group-arrow"></i>
+        </h2>
+        <div class="zc-link-grid" id="sec-{$secIdx}">
+            {volist name="sec.links" id="link" key="linkIdx"}
+            <a class="zc-link" href="{$link.url}">
+                <span class="zc-link-name">{$link.name}</span>
+                <i class="iconfont icon-jiantou"></i>
+            </a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+
+    <p class="zc-index-tip">
+        提示：走势图支持 30 / 50 / 60 / 100 / 200 / 300 / 500 期窗口切换，可按星期筛选、按期号检索，并提供遗漏统计与数据复制。点击顶部「彩种」可切换到双色球、快乐8、七乐彩、排列五、大乐透、七星彩等其它彩种的走势图。
+    </p>
+</div>

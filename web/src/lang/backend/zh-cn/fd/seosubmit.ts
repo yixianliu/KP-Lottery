@@ -1,0 +1,25 @@
+export default {
+    title: 'SEO 提交记录',
+    guide: '未备案域名不依赖需备案的主动推送接口：生成 URL 清单后在站长平台手工提交，再回到这里标记状态。',
+    quickSearch: '引擎 / 结果 / 操作人',
+    col: {
+        id: { v: { label: 'ID' } },
+        engine: { v: { label: '引擎代码' } },
+        engine_name: { v: { label: '搜索引擎' } },
+        submit_type: { v: { label: '提交类型' } },
+        url_count: { v: { label: 'URL 数' } },
+        result: { v: { label: '结果说明' } },
+        status: { v: { label: '状态' } },
+        operator: { v: { label: '操作人' } },
+        create_time: { v: { label: '提交时间' } },
+    },
+    field: {
+        engine: { v: { label: '引擎代码' } },
+        engine_name: { v: { label: '搜索引擎' } },
+        submit_type: { v: { label: '提交类型' } },
+        url_count: { v: { label: 'URL 数' } },
+        result: { v: { label: '结果说明' } },
+        status: { v: { label: '状态' } },
+        operator: { v: { label: '操作人' } },
+    },
+}

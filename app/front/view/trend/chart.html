@@ -1,0 +1,911 @@
+<div class="zc-page"
+     data-family="{$chartModel.family}"
+     data-chart="{$chartName}"
+     data-code="{$ocode}"
+     data-period="{$chartModel.defaultPeriod}"
+     data-window="{$chartModel.window}"
+     data-available="{$chartModel.available}"
+     data-lines="{$chartModel.defaultLines}"
+     data-latest-issue="{$chartModel.meta.latestIssue}"
+     data-type-dict="{$chartModel.typeDictCsv}"
+     data-shape-dict="{$chartModel.shapeDictCsv}"
+     data-auto-refresh="0"
+     data-auto-delay="60000"
+     data-field-contract="{if condition="$chartModel.fieldContract eq true"}1{else /}0{/if}">
+
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title"><i class="iconfont icon-sort"></i>{$lottery.name} · {$chartTitle}</h1>
+            <p class="zc-desc">{$chartModel.description}</p>
+        </div>
+        <div class="zc-head-tools">
+            <span class="zc-live" data-role="live" title="开奖数据自动同步状态">
+                <i class="zc-live-dot"></i><span data-role="live-text">自动同步已开启</span>
+            </span>
+            <button type="button" class="zc-tool" data-act="help" aria-expanded="false" aria-controls="zc-help">
+                <i class="iconfont icon-info"></i><span>使用说明</span>
+            </button>
+        </div>
+    </header>
+
+    {if condition="$chartModel.ok neq true"}
+        <div class="zc-empty">
+            <i class="iconfont icon-empty"></i>
+            <p>{$chartModel.msg}</p>
+        </div>
+    {/if}
+
+    {if condition="$chartModel.ok eq true"}
+    <div class="zc-ctrl" role="toolbar" aria-label="走势图控制栏">
+        <div class="zc-ctrl-item">
+            <span class="zc-ctrl-label">期数</span>
+            <div class="zc-seg" data-ctrl="period" role="group" aria-label="选择期数">
+                {volist name="chartModel.periods" id="p" key="pk"}
+                    <button type="button"
+                            data-period="{$p.value}"
+                            class="{if condition="$p.value eq $chartModel.defaultPeriod"}on{/if}{if condition="!$p.enabled"}is-off{/if}"
+                            title="{if condition="!$p.enabled"}{$p.hint}{else /}{if condition="$p.inline"}切换显示期数{else /}数据量较大，点击将重新加载页面{/if}{/if}"
+                            {if condition="!$p.enabled"}disabled{/if}>{$p.value}</button>
+                {/volist}
+            </div>
+        </div>
+
+        {if condition="$chartModel.fieldContract eq true || $chartModel.family eq 'distribution' || $chartModel.family eq 'line' || $chartModel.family eq 'omit' || $chartModel.family eq 'hot'"}
+        <label class="zc-switch">
+            <input type="checkbox" data-ctrl="lines" {if condition="$chartModel.defaultLines"}checked{/if}>
+            <span>显示连线</span>
+        </label>
+        <label class="zc-switch">
+            <input type="checkbox" data-ctrl="omit" checked>
+            <span>显示遗漏</span>
+        </label>
+        {/if}
+
+        <div class="zc-ctrl-item zc-ctrl-item--week">
+            <span class="zc-ctrl-label">星期</span>
+            <div class="zc-seg zc-seg--sm" data-ctrl="weekday" role="group" aria-label="按星期筛选">
+                <button type="button" data-weekday="" class="on">全周</button>
+                <button type="button" data-weekday="一">一</button>
+                <button type="button" data-weekday="二">二</button>
+                <button type="button" data-weekday="三">三</button>
+                <button type="button" data-weekday="四">四</button>
+                <button type="button" data-weekday="五">五</button>
+                <button type="button" data-weekday="六">六</button>
+                <button type="button" data-weekday="日">日</button>
+            </div>
+        </div>
+
+        <div class="zc-ctrl-item zc-ctrl-item--search">
+            <label class="zc-search">
+                <i class="iconfont icon-search"></i>
+                <input type="search" data-ctrl="search" placeholder="按期号查找" aria-label="按期号查找" autocomplete="off">
+            </label>
+        </div>
+
+        <div class="zc-ctrl-item zc-ctrl-item--range">
+            <span class="zc-ctrl-label">期号范围</span>
+            <div class="zc-range">
+                <input type="search" data-ctrl="range-start" placeholder="起始期号" aria-label="起始期号" autocomplete="off">
+                <span class="zc-range-sep">—</span>
+                <input type="search" data-ctrl="range-end" placeholder="结束期号" aria-label="结束期号" autocomplete="off">
+                <button type="button" data-ctrl="range-apply" class="zc-range-btn">确定</button>
+            </div>
+        </div>
+
+        <span class="zc-ctrl-meta" data-role="meta" aria-live="polite"></span>
+    </div>
+
+    <section class="zc-help" id="zc-help" hidden>
+        <div class="zc-help-grid">
+            {if condition="$chartModel.fieldContract eq true"}
+            <div class="zc-help-card">
+                <h3>字段口径</h3>
+                <p>分区名称、列标签与空白分隔列均与参考站对应子模块逐列一致；圆球为当期命中，浅灰数字为该位置的连续遗漏期数。</p>
+            </div>
+            {/if}
+            {if condition="$chartModel.family eq 'distribution' || $chartModel.family eq 'line'"}
+            <div class="zc-help-card">
+                <h3>号码分布</h3>
+                {if condition="$chartName eq 'hmfb'"}
+                <p>仅以圆形球标注当期开出的号码（不分位置），未开出的格子留空；不显示遗漏数字，也不绘制连线。</p>
+                {else /}
+                <p>奖号中出现过的数字以小球标注（不分位置），其余显示该数字的遗漏期数；重复命中时右上角角标显示命中次数。</p>
+                {/if}
+            </div>
+            <div class="zc-help-card">
+                <h3>百位 / 十位 / 个位走势</h3>
+                {if condition="$chartName eq 'hmfb'"}
+                <p>各位置的开奖号码以圆形球标注，未开出的格子留空；上下行同列命中自动连线，号码分布字段不连线。</p>
+                {else /}
+                <p>各位置开奖号码的遗漏分布，命中以小球标注，相邻两期同列命中会自动连线。</p>
+                {/if}
+            </div>
+            {/if}
+            {if condition="$chartModel.family eq 'value'"}
+            <div class="zc-help-card">
+                <h3>和值与和尾</h3>
+                <p>和值为开奖号码各位相加，范围 0-27；和尾为和值的个位数，范围 0-9；折线图左侧为和值轴，右侧为和尾轴。</p>
+            </div>
+            <div class="zc-help-card">
+                <h3>遗漏分布网格</h3>
+                <p>网格中的数字表示该号码已连续遗漏的期数，命中号码以小球标注，纵向同列连续命中即形成连线。</p>
+            </div>
+            {/if}
+            <div class="zc-help-card">
+                <h3>类型</h3>
+                <ul class="zc-help-list">
+                    {volist name="chartModel.typeDesc" id="desc" key="dk"}
+                    <li><b>{$desc[0]}</b><span>{$desc[1]}</span></li>
+                    {/volist}
+                </ul>
+            </div>
+            <div class="zc-help-card">
+                <h3>形态</h3>
+                <ul class="zc-help-list">
+                    {volist name="chartModel.shapeDesc" id="desc" key="dk"}
+                    <li><b>{$desc[0]}</b><span>{$desc[1]}</span></li>
+                    {/volist}
+                </ul>
+            </div>
+            <div class="zc-help-card">
+                <h3>底部统计</h3>
+                <ul class="zc-help-list">
+                    <li><b>出现次数</b><span>当前窗口内该号码开出的次数</span></li>
+                    <li><b>当前遗漏</b><span>距最近一次开出的间隔期数</span></li>
+                    <li><b>上期遗漏</b><span>上一次开出前的遗漏间隔</span></li>
+                    <li><b>平均遗漏</b><span>各次遗漏间隔的平均值</span></li>
+                    <li><b>最大遗漏</b><span>历史最长的一次遗漏间隔</span></li>
+                    <li><b>最大连出</b><span>历史最长的连续开出期数</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- [2026-11-16] 详情页只保留表格图表，已移除表格上方的 ECharts 图形图表板块 -->
+    {if condition="$chartModel.fieldContract eq true"}
+    {if condition="$chartModel.fieldKjfb eq true or $chartModel.fieldLineHmfb eq true or $chartModel.fieldHzfx eq true"}
+    <!-- ═══ 福彩3D 开奖走势（3d/kjfb）/ 遗漏折线图开奖数据（3d/line-hmfb）1:1 复刻对标站 3d345.com ═══
+         line-hmfb 与 kjfb 同款表格：kjfb 为 3 固定列，line-hmfb 多一列「和值」共 4 固定列；
+         表头 3 行 + tbody 统计行 + tfoot 重复表头，模板用 fieldLineHmfb 分支控制第 4 列。
+         对标站实页结构（2026-11-17 实页快照逐条翻译）：
+           ① 3 个固定列：期号/日期（可切换）· 试机号 · 奖号（仅第 1 列粘滞）；
+           ② 53 个数据列：奖号走势 30（百/十/个位各 10）+ 指标区 3（和值/跨度/奇偶比）
+              + 0-9分布 10 + 类型 5 + 形态 5；
+           ③ 3 行表头：分组行 / 子分组行（百位·十位·个位）/ 列标签行；
+           ④ 统计 6 行位于 tbody 末尾（出现次数/当前遗漏/上期遗漏/平均遗漏/最大遗漏/欲出几率）；
+           ⑤ tfoot 重复一遍 3 行表头。 -->
+    <div class="zc-scroll" data-role="scroll">
+        <div class="zc-table-wrap">
+        <table class="zc-table zc-table--dist zc-table--field{$chartModel.replicaTableClass} is-lines" data-line-dims="{$chartModel.dltLineDims|default=''}" data-line-colors="{$chartModel.dltLineColors|default=''}" data-no-lines="{$chartModel.dltNoLines|default='0'}" style="--zc-prize-w:{$chartModel.prizeWidth}px">
+            <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：参考站分区字段与逐期走势</caption>
+            <colgroup>
+                <col class="zc-col--issue" style="width:68px">
+                <col class="zc-col--trial" style="width:44px">
+                <col class="zc-col--prize" style="width:44px">
+                {if condition="$chartModel.fieldLineHmfb eq true"}<col class="zc-col--sum" style="width:44px">{/if}
+                {volist name="chartModel.fieldColumns" id="fcol" key="fck"}
+                    <col class="{$fcol.colClass}" style="width:{$fcol.width}px">
+                {/volist}
+            </colgroup>
+            <thead>
+                <tr class="zc-th-group">
+                    {if condition="$chartName eq 'dwzs1'"}<th class="zc-td-date" rowspan="3" colspan="1" scope="col">开奖时间</th>{/if}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="3" colspan="1" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    <th class="zc-td-trial zc-text-gray" rowspan="3" colspan="1" scope="col">试机号</th>
+                    <th class="zc-td-prize" rowspan="3" colspan="1" scope="col">奖号</th>
+                    {if condition="$chartModel.fieldLineHmfb eq true"}<th class="zc-td-sum zc-text-gray" rowspan="3" colspan="1" scope="col">和值</th>{/if}
+                    {volist name="chartModel.fieldGroupHead" id="gh" key="ghk"}
+                    <th colspan="{$gh.span}" rowspan="{$gh.rowspan}" class="zc-th-zone zc-th-zone--field zc-th-zone--{$gh.key} zc-cell--section-start" scope="colgroup" data-section="{$gh.key}">{$gh.label}</th>
+                    {/volist}
+                </tr>
+                <tr class="zc-th-digit">
+                    {volist name="chartModel.fieldSubHead" id="sh" key="shk"}
+                    <th colspan="{$sh.span}" class="zc-th-subgroup" scope="colgroup" data-dim="{$sh.key}">{$sh.label}</th>
+                    {/volist}
+                </tr>
+                <tr class="zc-th-digit">
+                    {volist name="chartModel.fieldColHead" id="ch" key="chk"}
+                    <th scope="col" class="{$ch.cls}" data-dim="{$ch.dim}" data-value="{$ch.value}">{$ch.label}</th>
+                    {/volist}
+                </tr>
+            </thead>
+            <tbody data-role="tbody">
+                {volist name="chartModel.rows" id="row" key="ri"}
+                <tr class="zc-row" data-idx="{$ri-1}" data-weekday="{$row.weekday}" data-issue="{$row.issue}">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <td class="zc-sticky zc-sticky--time">{$row.dateFull}</td>
+                    {/if}
+                    <td class="zc-sticky zc-sticky--issue">
+                        <span class="zc-issue">{$row.issue}</span>
+                        <span class="zc-date">{$row.date}</span>
+                    </td>
+                    <td class="zc-td-trial">{$row.trialText}</td>
+                    <td class="zc-td-prize">{$row.prizeHtml|raw}</td>
+                    {if condition="$chartModel.fieldLineHmfb eq true"}<td class="zc-td-sum">{$row.sumText}</td>{/if}
+                    {volist name="row.fieldCells" id="cell" key="ci"}
+                        <td class="{$cell.class}" {$cell.attrs|raw}>{$cell.html|raw}</td>
+                    {/volist}
+                </tr>
+                {/volist}
+                {volist name="chartModel.fieldStatRows" id="sr" key="srk"}
+                <tr class="zc-stat-row" data-stat-row="{$sr.label}">
+                    {if condition="$chartModel.fieldHzfx eq true"}
+                    <td class="zc-sticky zc-sticky--issue zc-stat-label" colspan="3">{$sr.label}</td>
+                    {else /}
+                    <td class="zc-sticky zc-sticky--issue zc-stat-label">{$sr.label}</td>
+                    <td class="zc-stat-blank"></td>
+                    <td class="zc-stat-blank"></td>
+                    {/if}
+                    {if condition="$chartModel.fieldLineHmfb eq true"}<td class="zc-stat-blank"></td>{/if}
+                    {volist name="sr.cells" id="sc" key="sci"}
+                    <td class="{$sc.class} zc-stat" data-col="{$sci-1}" data-stat="{$sc.stat}">{if condition="$sr.bar"}<div class="zc-stat-cell"><p class="zc-stat-count">{$sc.value}</p><div class="zc-stat-bar"><i class="zz zz-{$sc.tone}" style="{$sc.barStyle}"></i></div></div>{else /}{$sc.value}{/if}</td>
+                    {/volist}
+                </tr>
+                {/volist}
+            </tbody>
+            <tfoot data-role="tfoot">
+                <tr class="zc-tfoot-head">
+                    <th class="zc-sticky zc-sticky--issue" rowspan="3" colspan="1" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    <th class="zc-td-trial zc-text-gray" rowspan="3" colspan="1" scope="col">试机号</th>
+                    <th class="zc-td-prize" rowspan="3" colspan="1" scope="col">奖号</th>
+                    {if condition="$chartModel.fieldLineHmfb eq true"}<th class="zc-td-sum zc-text-gray" rowspan="3" colspan="1" scope="col">和值</th>{/if}
+                    {volist name="chartModel.fieldGroupHead" id="gh" key="ghk"}
+                    <th colspan="{$gh.span}" rowspan="{$gh.rowspan}" class="zc-th-zone zc-th-zone--field zc-th-zone--{$gh.key} zc-cell--section-start" scope="colgroup" data-section="{$gh.key}">{$gh.label}</th>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-head">
+                    {volist name="chartModel.fieldSubHead" id="sh" key="shk"}
+                    <th colspan="{$sh.span}" class="zc-th-subgroup" scope="colgroup" data-dim="{$sh.key}">{$sh.label}</th>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-head">
+                    {volist name="chartModel.fieldColHead" id="ch" key="chk"}
+                    <th scope="col" class="{$ch.cls}" data-dim="{$ch.dim}" data-value="{$ch.value}">{$ch.label}</th>
+                    {/volist}
+                </tr>
+            </tfoot>
+        </table>
+        <svg class="zc-line-layer" data-role="line-layer" aria-hidden="true"></svg>
+        </div>
+    </div>
+    {else /}
+    <!-- 对标站字段契约表格：分区 / 列标签 / 分隔列与 3d345.com 对应子模块逐列一致，
+         容器、类名、命中球、隔行与表尾统计沿用「号码分布 hmfb」的 UI 设计。 -->
+    <div class="zc-scroll" data-role="scroll">
+        <div class="zc-table-wrap">
+        <table class="zc-table zc-table--dist zc-table--field is-lines" data-line-dims="{$chartModel.dltLineDims|default=''}" data-line-colors="{$chartModel.dltLineColors|default=''}" data-no-lines="{$chartModel.dltNoLines|default='0'}" style="--zc-prize-w:{$chartModel.prizeWidth}px">
+            <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：参考站分区字段与逐期走势</caption>
+            <colgroup>
+                {if condition="$chartModel.fieldLeadingCols gt 2"}
+                <col class="zc-col--time" style="width:96px">
+                {/if}
+                <col class="zc-col--issue" style="width:76px">
+                {if condition="$chartName eq 'dwzs1'"}<col class="zc-col--trial" style="width:54px">{/if}
+                <col class="zc-col--prize" style="width:{$chartModel.prizeWidth}px">
+                {volist name="chartModel.fieldMetricCols" id="mcol" key="mck"}
+                    <col class="zc-col--metric" style="width:{$mcol.width}px">
+                {/volist}
+                {volist name="chartModel.fieldColumns" id="fcol" key="fck"}
+                    <col class="zc-col--field{if condition="$fcol.placeholder"} zc-col--blank{/if}" style="width:{$fcol.width}px">
+                {/volist}
+            </colgroup>
+            <thead>
+                {if condition="$chartModel.headSpecRows"}
+                {volist name="chartModel.headSpecRows" id="hrow"}
+                <tr class="zc-th-group">
+                    {volist name="hrow.cells" id="hcell"}
+                    <th {$hcell.attrs|raw} rowspan="{$hcell.rowspan}" colspan="{$hcell.colspan}" scope="col">{$hcell.text|raw}</th>
+                    {/volist}
+                </tr>
+                {/volist}
+                {else /}
+                <tr class="zc-th-group">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <th class="zc-sticky zc-sticky--time" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">开奖时间</th>
+                    {/if}
+                    <!-- 对标站 TableHeader.vue：dlt 表头为期号 / 日期二选一切换（两处表头同步）；
+                         其它彩种保留原有期号+日期双行显示，避免改造外溢 -->
+                    {if condition="$chartModel.firstHeadLabel neq ''"}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">{$chartModel.firstHeadLabel}</th>
+                    {elseif condition="$ocode eq 'dlt' || $chartModel.isDistChart eq true || $chartModel.isAttribute3d eq true || $chartModel.isIssueSwitch3d eq true"}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="2" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    {else /}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">期号<em>日期</em></th>
+                    {/if}
+                    <th class="zc-sticky zc-sticky--prize" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">奖号</th>
+                    <!-- 和值 / 极距：对标站 rowspan=2 的独立指标列，与期号日期、奖号同属左侧基础信息列组，不属于前区号码分布分区 -->
+                    {volist name="chartModel.fieldMetricCols" id="mcol" key="mck"}
+                        <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" class="zc-th-metric zc-sticky zc-sticky--metric" scope="col">{$mcol.label}</th>
+                    {/volist}
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan eq 2"}
+                        <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field {$fsec.cls}" scope="colgroup" data-section="{$fsec.key}">{$fsec.label}</th>
+                        {else /}
+                        <th colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field{if condition="$ocode eq '3d'"} zc-cell--section-start{/if}" scope="colgroup" data-section="{$fsec.key}">{$fsec.label}</th>
+                        {/if}
+                    {/volist}
+                </tr>
+                {if condition="$chartModel.fieldSingleRow neq true"}
+                <tr class="zc-th-digit">
+                    {if condition="$chartModel.fieldSubGroups"}
+                    {volist name="chartModel.fieldSubGroups" id="sg" key="sgk"}
+                        <th colspan="{$sg.span}" class="zc-th-subgroup" scope="colgroup">{$sg.label}</th>
+                    {/volist}
+                    {else /}
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan neq 2"}
+                        {volist name="fsec.columns" id="fcol" key="fck"}
+                            <th scope="col" class="{if condition="$fcol.placeholder"}is-blank{/if}{if condition="$ocode eq '3d' && $fck eq 1"} zc-cell--section-start{/if}" data-dim="{$fcol.dim|default=''}" data-value="{$fcol.value|default=''}">{$fcol.label}</th>
+                        {/volist}
+                        {/if}
+                    {/volist}
+                    {/if}
+                </tr>
+                {if condition="$chartModel.fieldSubGroups"}
+                <tr class="zc-th-digit zc-th-digit--leaf">
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan neq 2"}
+                        {volist name="fsec.columns" id="fcol" key="fck"}
+                            <th scope="col" class="{if condition="$fcol.placeholder"}is-blank{/if}" data-dim="{$fcol.dim|default=''}" data-value="{$fcol.value|default=''}">{$fcol.label}</th>
+                        {/volist}
+                        {/if}
+                    {/volist}
+                </tr>
+                {/if}
+                {/if}
+                {/if}
+            </thead>
+            <tbody data-role="tbody">
+                {volist name="chartModel.rows" id="row" key="ri"}
+                <tr class="zc-row" data-idx="{$ri-1}" data-weekday="{$row.weekday}" data-issue="{$row.issue}">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <td class="zc-sticky zc-sticky--time">{$row.dateFull}</td>
+                    {/if}
+                    <td class="zc-sticky zc-sticky--issue">
+                        <span class="zc-issue">{$row.issue}</span>
+                        <span class="zc-date">{$row.date}</span>
+                    </td>
+                    {if condition="$chartName eq 'dwzs1'"}<td class="zc-sticky zc-sticky--trial zc-text-gray">{$row.trial|default=''}</td>{/if}
+                    <td class="zc-sticky zc-sticky--prize">
+                        <span class="zc-prize-text{$row.prizeClass}">{$row.prizeText}</span>
+                    </td>
+                    {volist name="row.fieldMetrics" id="metric" key="mik"}
+                        <td class="zc-td-metric zc-sticky zc-sticky--metric{if condition="$metric.label eq '和值'"} zc-metric--sum{/if}"{if condition="!empty($metric.dim)"} data-dim="{$metric.dim}" data-value="0" data-hit="0"{/if}>{if condition="$metric.value neq ''"}{$metric.value}{else /}—{/if}</td>
+                    {/volist}
+                    {volist name="row.fieldCells" id="cell" key="ci"}
+                        <td class="{$cell.class}" {$cell.attrs|raw}>{$cell.html|raw}</td>
+                    {/volist}
+                </tr>
+                {/volist}
+            </tbody>
+            <tfoot data-role="tfoot">
+                <!-- ═══ 对标站 StatRow 表尾（3d/tu-fb 分布图 + dlt/hmfb 号码分布）═══
+                     对标站 3d345.com/zoushi/3d 与 /zoushi-chart/dlt/hmfb 共用同一套
+                     StatTable.vue / StatRow.vue / TableHeader.vue 内联样式，表尾逐条翻译：
+                       ① 统计仅 1 行：「共 N 期 / 出现次数」，每列 = 数字 + 6px 柱状图；
+                          柱高 = 当前窗口内出现次数最大值归一化（43px 柱区）；
+                          柱色与命中球同源：3D 百/十/个位红、组选蓝、奇偶大小灰；
+                          大乐透前区红、后区蓝；
+                       ② 统计行下方重复一遍表头（分区行 + 列标签行），
+                          长表滚动到底部仍能对上列（对标站 <tfoot> 内置 group-row + col-label-row）。
+                     其余字段契约页沿用本站多行遗漏统计。 -->
+                {if condition="$chartModel.isDistChart eq true || ($ocode eq 'dlt' && $chartName eq 'hmfb')"}
+                <tr class="zc-tfoot-row zc-tfoot-row--count">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">共 {$chartModel.totalPeriods} 期<br>出现次数</td>
+                    {volist name="chartModel.fieldStats" id="fst" key="fsk2"}
+                    <td class="zc-stat zc-stat--count{if condition="$fst.first"} l-line{/if}" data-col="{$fsk2-1}" data-stat="count" data-dim="{$fst.dim}" data-value="{$fst.value}">
+                        <div class="zc-stat-cell">
+                            <p class="zc-stat-count">{$fst.count}</p>
+                            <div class="zc-stat-bar"><i style="height:{$fst.barHeight}px;" class="zz zz-{$fst.tone}"></i></div>
+                        </div>
+                    </td>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-head">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <th class="zc-sticky zc-sticky--time" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">开奖时间</th>
+                    {/if}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="2" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    <th class="zc-sticky zc-sticky--prize" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">奖号</th>
+                    {volist name="chartModel.fieldMetricCols" id="mcol" key="mck"}
+                        <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" class="zc-th-metric zc-sticky zc-sticky--metric" scope="col">{$mcol.label}</th>
+                    {/volist}
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan eq 2"}
+                        <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field {$fsec.cls}" scope="colgroup" data-section="{$fsec.key}">{$fsec.label}</th>
+                        {else /}
+                        <th colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field{if condition="$ocode eq '3d'"} zc-cell--section-start{/if}" scope="colgroup" data-section="{$fsec.key}">{$fsec.label}</th>
+                        {/if}
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-head">
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan neq 2"}
+                        {volist name="fsec.columns" id="fcol" key="fck"}
+                            <th scope="col" class="{if condition="$fcol.placeholder"}is-blank{/if}{if condition="$ocode eq '3d' && $fck eq 1"} zc-cell--section-start{/if}">{$fcol.label}</th>
+                        {/volist}
+                        {/if}
+                    {/volist}
+                </tr>
+                {else /}
+                {if condition="$chartModel.hideAllFootStats neq true"}
+                <!-- 对标站 StatTable.vue：dlt 表尾重复两行表头（期号/日期切换 + 分区 + 列标签），
+                     便于长表滚动到底部时仍能对上列；不参与 .zc-tfoot-row 统计行计数 -->
+                {if condition="$ocode eq 'dlt'"}
+                <tr class="zc-tfoot-head">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <th class="zc-sticky zc-sticky--time" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">开奖时间</th>
+                    {/if}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="2" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    <th class="zc-sticky zc-sticky--prize" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">奖号</th>
+                    {volist name="chartModel.fieldMetricCols" id="mcol" key="mck"}
+                        <th rowspan="2" class="zc-th-metric" scope="col">{$mcol.label}</th>
+                    {/volist}
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan eq 2"}
+                        <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field {$fsec.cls}" scope="colgroup">{$fsec.label}</th>
+                        {else /}
+                        <th colspan="{$fsec.span}" class="zc-th-zone zc-th-zone--field" scope="colgroup">{$fsec.label}</th>
+                        {/if}
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-head">
+                    {if condition="$chartModel.fieldSubGroups"}
+                    {volist name="chartModel.fieldSubGroups" id="sg" key="sgk"}
+                        <th colspan="{$sg.span}" class="zc-th-subgroup" scope="colgroup">{$sg.label}</th>
+                    {/volist}
+                    {else /}
+                    {volist name="chartModel.fieldSections" id="fsec" key="fsk"}
+                        {if condition="$fsec.headerRowspan neq 2"}
+                        {volist name="fsec.columns" id="fcol" key="fck"}
+                            <th scope="col"{if condition="$fcol.placeholder"} class="is-blank"{/if}>{$fcol.label}</th>
+                        {/volist}
+                        {/if}
+                    {/volist}
+                    {/if}
+                </tr>
+                {/if}
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">出现次数</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--count" data-col="{$fi-1}" data-stat="count">{$fs.count}</td>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">当前遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="curOmit">{$fs.curOmit}</td>
+                    {/volist}
+                </tr>
+                {if condition="$chartModel.hideLastOmitStat neq true"}
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">上期遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="lastOmit">{$fs.lastOmit}</td>
+                    {/volist}
+                </tr>
+                {/if}
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">平均遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="avgOmit">{$fs.avgOmit}</td>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">最大遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="maxOmit">{$fs.maxOmit}</td>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">最大连出</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--run" data-col="{$fi-1}" data-stat="maxRun">{$fs.maxRun}</td>
+                    {/volist}
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td colspan="{$chartModel.fieldLabelSpan}" class="zc-tfoot-label">欲出几率</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--rate" data-col="{$fi-1}" data-stat="expectedRate">{$fs.expectedRate}</td>
+                    {/volist}
+                </tr>
+                {/if}
+                {/if}
+            </tfoot>
+        </table>
+        <svg class="zc-line-layer" data-role="line-layer" aria-hidden="true"></svg>
+        </div>
+    </div>
+    {/if}
+    {/if}
+
+    {if condition="!$chartModel.fieldContract && ($chartModel.family eq 'distribution' || $chartModel.family eq 'line' || $chartModel.family eq 'omit' || $chartModel.family eq 'hot')"}
+    <div class="zc-scroll" data-role="scroll">
+        <div class="zc-table-wrap">
+        <table class="zc-table zc-table--dist is-lines">
+            <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：期号、奖号、号码分布、百十个位走势、类型与形态</caption>
+            <colgroup>
+                <col class="zc-col--issue" style="width:68px">
+                <col class="zc-col--prize" style="width:72px">
+                {volist name="chartModel.groups" id="g" key="gk"}{volist name="g.digits" id="d" key="dk"}<col class="zc-col--digit" style="width:22px">{/volist}{/volist}
+                {if condition="$chartName neq 'hmfb'"}
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                <col class="zc-col--metric" style="width:24px">
+                {/if}
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+                <col class="zc-col--cat" style="width:36px">
+            </colgroup>
+            <thead>
+                <tr class="zc-th-group">
+                    {if condition="$chartName eq 'hmfb'"}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="2" scope="col">
+                        <div class="zc-issue-date-switch" data-role="issue-date-switch" role="group" aria-label="期号与日期切换">
+                            <span class="zc-switch-btn is-active" data-mode="issue" role="button" tabindex="0">期号</span>
+                            <span class="zc-switch-btn" data-mode="date" role="button" tabindex="0">日期</span>
+                        </div>
+                    </th>
+                    {else /}
+                    <th class="zc-sticky zc-sticky--issue" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">期号<em>日期</em></th>
+                    {/if}
+                    <th class="zc-sticky zc-sticky--prize" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">奖号</th>
+                    {volist name="chartModel.groups" id="g" key="gk"}
+                        <th colspan="{$g.span}" class="zc-th-zone{if condition="$chartName eq 'hmfb'"} st-zone-start{/if}" scope="colgroup">{$g.label}</th>
+                    {/volist}
+                    {if condition="$chartName neq 'hmfb'"}<th colspan="10" class="zc-th-zone zc-th-zone--metric" scope="colgroup">衍生指标</th>{/if}
+                    <th colspan="5" class="zc-th-zone zc-th-zone--type{if condition="$chartName eq 'hmfb'"} st-zone-start{/if}" scope="colgroup">类型</th>
+                    <th colspan="5" class="zc-th-zone zc-th-zone--shape{if condition="$chartName eq 'hmfb'"} st-zone-start{/if}" scope="colgroup">形态</th>
+                </tr>
+                <tr class="zc-th-digit">
+                    {volist name="chartModel.groups" id="g" key="gk"}
+                        {volist name="g.digits" id="d" key="dk"}
+                            <th scope="col"{if condition="$chartName eq 'hmfb' && $dk eq 1"} class="st-zone-start"{/if}>{$d}</th>
+                        {/volist}
+                    {/volist}
+                    {if condition="$chartName neq 'hmfb'"}
+                    <th scope="col">和值</th><th scope="col">和尾</th><th scope="col">跨度</th>
+                    <th scope="col">奇偶</th><th scope="col">大小</th><th scope="col">012路</th>
+                    <th scope="col">奇偶比</th><th scope="col">大小形态</th><th scope="col">大中小</th><th scope="col">质合形态</th>
+                    {/if}
+                    {volist name="chartModel.typeDict" id="t" key="tk"}
+                        <th class="zc-th-cat zc-th-cat--type{if condition="$chartName eq 'hmfb' && $tk eq 1"} st-zone-start{/if}" scope="col">{$t}</th>
+                    {/volist}
+                    {volist name="chartModel.shapeDict" id="s" key="sk"}
+                        <th class="zc-th-cat zc-th-cat--shape{if condition="$chartName eq 'hmfb' && $sk eq 1"} st-zone-start{/if}" scope="col">{$s}</th>
+                    {/volist}
+                </tr>
+            </thead>
+            <tbody data-role="tbody">
+                {volist name="chartModel.rows" id="row" key="ri"}
+                <tr class="zc-row" data-idx="{$ri-1}" data-weekday="{$row.weekday}" data-issue="{$row.issue}">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <td class="zc-sticky zc-sticky--time">{$row.dateFull}</td>
+                    {/if}
+                    <td class="zc-sticky zc-sticky--issue">
+                        <span class="zc-issue">{$row.issue}</span>
+                        <span class="zc-date">{$row.date}</span>
+                    </td>
+                    <td class="zc-sticky zc-sticky--prize">
+                        {if condition="$chartName eq 'hmfb'"}
+                        <span class="zc-prize-text{$row.prizeClass|default=''}">{$row.prizeText}</span>
+                        {else /}
+                        <span class="zc-prize">
+                            {volist name="row.balls" id="ball" key="bk"}
+                                <i class="zc-ball">{$ball.number}</i>
+                            {/volist}
+                        </span>
+                        {/if}
+                    </td>
+                    {volist name="row.cells" id="cell" key="ci"}
+                        <td class="zc-cell{if condition="$cell.hit"} is-hit{/if}{if condition="$cell.omit"} is-omit{/if}{if condition="$cell.connUp"} is-up{/if}{if condition="$cell.connDown"} is-down{/if}{if condition="$cell.count gt 1"} is-multi{/if}{if condition="$chartName eq 'hmfb'"}{if condition="$ci <= 10"} st-dist{elseif condition="$ci > 10 && $ci <= 20"} st-bai{elseif condition="$ci > 20 && $ci <= 30"} st-shi{else /} st-ge{/if}{if condition="$ci == 1 || $ci == 11 || $ci == 21 || $ci == 31 || $ci == 41 || $ci == 46"} st-zone-start{/if}{/if}"
+                            data-col="{$ci-1}" data-hit="{if condition="$cell.hit"}1{else/}0{/if}" data-omit="{$cell.omit}" data-ball-text="{$cell.text}">{if condition="$chartName eq 'omit-lk'"}{if condition="$cell.hit"}<span class="red-bg ball">{$cell.text}</span>{/if}{elseif condition="$chartName eq 'hot-lr'"}{if condition="$cell.hit"}<span class="orange-bg mark-bg">{$cell.text}</span>{if condition="$cell.count gt 1"}<sup class="hit-badge">{$cell.count}</sup>{/if}{else /}<span class="omit">{$cell.text}</span>{/if}{elseif condition="$chartName eq 'hmfb' || $chartName eq 'tu-fb'"}{if condition="$cell.hit"}<span class="zc-hit-ball">{$cell.text}</span>{if condition="$cell.count gt 1"}<sup class="hit-badge">{$cell.count}</sup>{/if}{/if}{else /}{$cell.text}{if condition="$cell.count gt 1"}<em class="zc-badge">{$cell.count}</em>{/if}{/if}</td>
+                    {/volist}
+                    {if condition="$chartName neq 'hmfb'"}
+                    <td class="zc-metric zc-metric--num zc-metric--sum">{$row.sum}</td>
+                    <td class="zc-metric zc-metric--num">{$row.sumtail}</td>
+                    <td class="zc-metric zc-metric--num">{$row.span}</td>
+                    <td class="zc-metric">{$row.parity}</td>
+                    <td class="zc-metric">{$row.size}</td>
+                    <td class="zc-metric zc-metric--num">{$row.mod3}</td>
+                    <td class="zc-metric">{$row.parityRatio}</td>
+                    <td class="zc-metric zc-metric--form">{$row.sizeForm}</td>
+                    <td class="zc-metric zc-metric--form">{$row.midForm}</td>
+                    <td class="zc-metric zc-metric--form">{$row.primeForm}</td>
+                    {/if}
+                    {if condition="$ocode eq '3d' && $chartName eq 'hmfb'"}
+                    {volist name="row.typeCells" id="tc" key="tk"}
+                        <td class="zc-cat{if condition="$tk eq 1"} st-zone-start{/if}" data-hit="{$tc.hit}" data-omit="{$tc.omit}" data-ball-text="{$tc.label}">{if condition="$tc.hit eq 1"}<span class="zc-chip zc-chip--type">{$tc.label}</span>{/if}</td>
+                    {/volist}
+                    {volist name="row.shapeCells" id="sc" key="sk"}
+                        <td class="zc-cat{if condition="$sk eq 1"} st-zone-start{/if}" data-hit="{$sc.hit}" data-omit="{$sc.omit}" data-ball-text="{$sc.label}">{if condition="$sc.hit eq 1"}<span class="zc-chip zc-chip--shape">{$sc.label}</span>{/if}</td>
+                    {/volist}
+                    {else /}
+                    {volist name="chartModel.typeDict" id="t" key="tk"}
+                        <td class="zc-cat{if condition="$chartName eq 'hmfb' && $tk eq 1"} st-zone-start{/if}">{if condition="$row.catType eq $t"}<span class="zc-chip zc-chip--type">{$t}</span>{/if}</td>
+                    {/volist}
+                    {volist name="chartModel.shapeDict" id="s" key="sk"}
+                        <td class="zc-cat{if condition="$chartName eq 'hmfb' && $sk eq 1"} st-zone-start{/if}">{if condition="$row.catShape eq $s"}<span class="zc-chip zc-chip--shape">{$s}</span>{/if}</td>
+                    {/volist}
+                    {/if}
+                </tr>
+                {/volist}
+            </tbody>
+            <tfoot data-role="tfoot">
+                <tr class="zc-tfoot-row{if condition="$ocode eq '3d' && $chartName eq 'hmfb'"} zc-tfoot-row--count{/if}">
+                    {if condition="$ocode eq '3d' && $chartName eq 'hmfb'"}
+                    <!-- 对标站 StatRow：出现次数 = 2 列标签合并 + 50 列数字/柱图，
+                         柱高为当前窗口最大次数的百分比（43px 柱区），随筛选实时重算。 -->
+                    <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">出现次数</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--count{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="count" data-dim="{$fs.dim}" data-value="{$fs.value}">
+                            <div class="zc-stat-cell">
+                                <p class="zc-stat-count">{$fs.count}</p>
+                                <div class="zc-stat-bar"><span class="zz zz-{$fs.tone}" style="height:{$fs.barPct}%"></span></div>
+                            </div>
+                        </td>
+                    {/volist}
+                    {else /}
+                    <td class="zc-sticky zc-sticky--issue">出现</td>
+                    <td class="zc-sticky zc-sticky--prize">次数</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat" data-col="{$fi-1}" data-stat="count"><span class="zc-stat-count">{$fs.count}</span><div class="zc-stat-bar"><i style="height:{:round($fs.count / $chartModel.footMaxCount * 36)}px;"></i></div></td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">各号码出现次数（随期数切换实时更新）</td>
+                    {/if}
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">当前</td>
+                    <td class="zc-sticky zc-sticky--prize">遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="curOmit">{$fs.curOmit}</td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">当前遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">上期</td>
+                    <td class="zc-sticky zc-sticky--prize">遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="lastOmit">{$fs.lastOmit}</td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">上一次开出前的遗漏间隔</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">平均</td>
+                    <td class="zc-sticky zc-sticky--prize">遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="avgOmit">{$fs.avgOmit}</td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">平均遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">最大</td>
+                    <td class="zc-sticky zc-sticky--prize">遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="maxOmit">{$fs.maxOmit}</td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">最大遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">最大</td>
+                    <td class="zc-sticky zc-sticky--prize">连出</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--run{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="maxRun">{$fs.maxRun}</td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">最大连出期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">欲出</td>
+                    <td class="zc-sticky zc-sticky--prize">几率</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--rate{if condition="$ocode eq '3d' && $chartName eq 'hmfb' && $fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="expectedRate">
+                            {if condition="$fs.avgOmit > 0"}{$fs.curOmit / $fs.avgOmit >= 2 ? '★' : ''}{$fs.curOmit / $fs.avgOmit >= 1.5 ? '▲' : ''}{$fs.expectedRate}{/if}
+                        </td>
+                    {/volist}
+                    <td colspan="{$distTailSpan}" class="zc-tfoot-note">欲出几率 = 当前遗漏 / 平均遗漏，≥2倍标记 ★ 推荐关注</td>
+                </tr>
+            </tfoot>
+        </table>
+        <svg class="zc-line-layer" data-role="line-layer" aria-hidden="true"></svg>
+        </div>
+    </div>
+    {/if}
+
+    {if condition="!$chartModel.fieldContract && $chartModel.family eq 'value'"}
+    <div class="zc-scroll" data-role="scroll">
+        <div class="zc-table-wrap">
+        <table class="zc-table zc-table--value is-lines">
+            <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：和值与和尾的遗漏分布</caption>
+            <thead>
+                <tr class="zc-th-group">
+                    <th class="zc-sticky zc-sticky--issue" rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">期号<em>日期</em></th>
+                    <th rowspan="2" scope="col">试机号</th>
+                    <th rowspan="{$chartModel.fieldLeadingRowspan|default='2'}" scope="col">奖号</th>
+                    <th colspan="6" class="zc-th-zone zc-th-zone--metric" scope="colgroup">和值指标</th>
+                    {volist name="chartModel.groups" id="g" key="gk"}
+                        <th colspan="{$g.span}" class="zc-th-zone" scope="colgroup">{$g.label}</th>
+                    {/volist}
+                </tr>
+                <tr class="zc-th-digit">
+                    <th scope="col">和值</th><th scope="col">区间</th><th scope="col">大小</th>
+                    <th scope="col">奇偶</th><th scope="col">012路</th><th scope="col">和尾</th>
+                    {volist name="chartModel.groups" id="g" key="gk"}
+                        {volist name="g.digits" id="d" key="dk"}
+                            <th scope="col">{$d}</th>
+                        {/volist}
+                    {/volist}
+                </tr>
+            </thead>
+            <tbody data-role="tbody">
+                {volist name="chartModel.rows" id="row" key="ri"}
+                <tr class="zc-row" data-idx="{$ri-1}" data-weekday="{$row.weekday}" data-issue="{$row.issue}">
+                    {if condition="$chartModel.fieldLeadingCols gt 2"}
+                    <td class="zc-sticky zc-sticky--time">{$row.dateFull}</td>
+                    {/if}
+                    <td class="zc-sticky zc-sticky--issue">
+                        <span class="zc-issue">{$row.issue}</span>
+                        <span class="zc-date">{$row.date}</span>
+                    </td>
+                    <td class="zc-trial">{if condition="$row.trialBalls"}{volist name="row.trialBalls" id="tb" key="tbk"}<i class="zc-ball zc-ball--trial">{$tb}</i>{/volist}{/if}</td>
+                    <td class="zc-prize-cell">
+                        <span class="zc-prize">
+                            {volist name="row.balls" id="ball" key="bk"}
+                                <i class="zc-ball">{$ball.number}</i>
+                            {/volist}
+                        </span>
+                    </td>
+                    <td class="zc-metric zc-metric--num">{$row.sum}</td>
+                    <td class="zc-metric">{$row.sumZone}</td>
+                    <td class="zc-metric">{$row.sumSize}</td>
+                    <td class="zc-metric">{$row.sumParity}</td>
+                    <td class="zc-metric zc-metric--num">{$row.sumMod3}</td>
+                    <td class="zc-metric zc-metric--num">{$row.sumtail}</td>
+                    {volist name="row.cells" id="cell" key="ci"}
+                        <td class="zc-cell{if condition="$cell.hit"} is-hit{/if}{if condition="$cell.omit"} is-omit{/if}{if condition="$cell.connUp"} is-up{/if}{if condition="$cell.connDown"} is-down{/if}"
+                            data-col="{$ci-1}" data-hit="{if condition="$cell.hit"}1{else/}0{/if}" data-omit="{$cell.omit}" data-ball-text="{$cell.text}">{$cell.text}</td>
+                    {/volist}
+                </tr>
+                {/volist}
+            </tbody>
+            <tfoot data-role="tfoot">
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">出现</td>
+                    <td></td>
+                    <td>次数</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat" data-col="{$fi-1}" data-stat="count"><span class="zc-stat-count">{$fs.count}</span><div class="zc-stat-bar"><i style="height:{:round($fs.count / $chartModel.footMaxCount * 36)}px;"></i></div></td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">各号码出现次数（随期数切换实时更新）</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">当前</td>
+                    <td></td>
+                    <td>遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="curOmit">{$fs.curOmit}</td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">当前遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">上期</td>
+                    <td></td>
+                    <td>遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="lastOmit">{$fs.lastOmit}</td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">上一次开出前的遗漏间隔</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">平均</td>
+                    <td></td>
+                    <td>遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="avgOmit">{$fs.avgOmit}</td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">平均遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">最大</td>
+                    <td></td>
+                    <td>遗漏</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--omit" data-col="{$fi-1}" data-stat="maxOmit">{$fs.maxOmit}</td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">最大遗漏期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">最大</td>
+                    <td></td>
+                    <td>连出</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--run" data-col="{$fi-1}" data-stat="maxRun">{$fs.maxRun}</td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">最大连出期数</td>
+                </tr>
+                <tr class="zc-tfoot-row">
+                    <td class="zc-sticky zc-sticky--issue">欲出</td>
+                    <td></td>
+                    <td>几率</td>
+                    {volist name="chartModel.footStats" id="fs" key="fi"}
+                        <td class="zc-stat zc-stat--rate" data-col="{$fi-1}" data-stat="expectedRate">
+                            {if condition="$fs.avgOmit > 0"}{$fs.curOmit / $fs.avgOmit >= 2 ? '★' : ''}{$fs.curOmit / $fs.avgOmit >= 1.5 ? '▲' : ''}{$fs.expectedRate}{/if}
+                        </td>
+                    {/volist}
+                    <td colspan="6" class="zc-tfoot-note">欲出几率 = 当前遗漏 / 平均遗漏，≥2倍标记 ★ 推荐关注</td>
+                </tr>
+            </tfoot>
+        </table>
+        <svg class="zc-line-layer" data-role="line-layer" aria-hidden="true"></svg>
+        </div>
+    </div>
+    {/if}
+
+    {if condition="!$chartModel.fieldContract && $chartModel.family eq 'attribute'"}
+    <div class="zc-attr">
+        <div class="zc-attr-head">
+            <span>期号</span>
+            <span>开奖号码</span>
+            {volist name="chartModel.attrLabels" id="al"}
+                <span>{$al}</span>
+            {/volist}
+        </div>
+        {volist name="chartModel.rows" id="row" key="ari"}
+        <div class="zc-attr-row">
+            <span class="zc-attr-issue">{$row.issue}</span>
+            <span class="zc-prize">
+                {volist name="row.balls" id="ball" key="abk"}
+                    <i class="zc-ball">{$ball.number}</i>
+                {/volist}
+            </span>
+            <span class="zc-attr-tag">{$row.attrVal}</span>
+        </div>
+        {/volist}
+    </div>
+    {/if}
+
+    <!-- [2026-11-16] 详情页只保留表格图表，已移除表格下方的 ECharts 分析图板块 -->
+    <footer class="zc-foot">
+        {if condition="$chartModel.legend"}<p class="zc-foot-legend">{$chartModel.legend}</p>{/if}
+        {if condition="$chartModel.tip"}<p class="zc-foot-tip">{$chartModel.tip}</p>{/if}
+    </footer>
+    {/if}
+</div>

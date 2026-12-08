@@ -1,0 +1,410 @@
+/* ==========================================================================
+ | 福多多前台 · 文章/搜索/页脚 内容板块视觉升级收口层（2026-11-17a）
+ | --------------------------------------------------------------------------
+ | 加载顺序：位于 fd-article.css 之后、fd-nav-bottom.css 之前，是内容层的最后一层。
+ |
+ | 【解决的问题】
+ |  1. 文章详情「猜你喜欢」、搜索页「热点阅读」：白底卡片高度与内容高度不一致。
+ |     根因：legacy style.css 中 .list-box-title / .list-box-ul li / .click-ul li
+ |     全部 float:left；而 front-upgrade.css 把 .list-box 改为 float:none 后不再形成
+ |     BFC，导致浮动子元素脱离父级高度计算 —— 白底塌成一行、内容溢出到白底之外。
+ |     修复：给这两处 .list-box 建立 BFC（display:flow-root + ::after 清浮动），
+ |     并取消标题/列表项的浮动，改为普通行式布局，白底自然包裹全部内容。
+ |  2. 文章详情「上一篇/下一篇」与上方版权/推广板块间距过小：补 margin-top。
+ |  3. 页脚：收为与内容同宽的整卡，品牌行/官方链接/友链/版权分层清晰、令牌化配色，
+ |     简洁美观且与 classic/fresh/sunset/night 四套主题风格延续。
+ |
+ | 【铁律】
+ |  - 颜色/圆角一律走 --fd-* 令牌，自动适配四套主题与 body.fd-density-* 密度；
+ |    禁止新增硬编码品牌色/圆角。
+ |  - 只改表现层：不改 DOM、不改任何 JS、不触碰正文 .content 的 overflow:hidden。
+ |  - 颜色规则不加 reduced-motion 守卫；仅 transition 在 reduce 下关闭。
+ |  - 作用域精确：文章(html[data-page-key^="article:"])、搜索(html[data-page-key="search"])、
+ |    文章列表(html[data-page-key^="category:"]) 与全站页脚(body.fd-mode-page .footer)，
+ |    不影响首页、频道页、走势/工具页等其它板块。
+ | ========================================================================== */
+
+/* ==========================================================================
+ | 一、文章详情页：猜你喜欢 + 上一篇/下一篇
+ | ========================================================================== */
+
+/* ① 猜你喜欢卡片：建立 BFC，白底完整包裹内容（核心修复） */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut {
+    display: flow-root;
+    padding: 20px 22px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut::after {
+    content: '';
+    display: block;
+    clear: both;
+}
+/* 标题：取消浮动独占一行；品牌竖条 + 细分隔线，与正文标题同一视觉语言 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-title {
+    display: flex;
+    align-items: center;
+    float: none;
+    height: auto;
+    margin: 0 0 14px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--fd-border);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-title > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    float: none;
+    border-bottom: 0;
+    color: var(--fd-text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-title > span::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--fd-accent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-title > span i {
+    margin-right: 0;
+    color: var(--fd-accent);
+    font-size: 18px;
+    line-height: 1;
+}
+/* 列表：取消浮动改行式；圆点跟随主题，hover 转品牌色 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li {
+    display: flex;
+    align-items: center;
+    float: none;
+    width: 100%;
+    height: auto;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--fd-border);
+    font-size: 14px;
+    line-height: 1.6;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li:last-child {
+    border-bottom: 0;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li::before {
+    position: static;
+    float: none;
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    margin: 0 9px 0 1px;
+    transform: none;
+    background: var(--fd-accent-soft);
+    border-radius: 50%;
+    transition: background .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li:hover::before {
+    background: var(--fd-accent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li a {
+    display: block;
+    float: none;
+    flex: 1 1 auto;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    color: var(--fd-text);
+    text-decoration: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: color .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut .list-box-ul li:hover a {
+    color: var(--fd-accent-ink);
+}
+
+/* ② 上一篇/下一篇：与上方版权/推广板块拉开呼吸间距 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev {
+    margin-top: 18px;
+}
+
+/* ==========================================================================
+ | 二、搜索页：热点阅读
+ | ========================================================================== */
+
+/* ③ 热点阅读卡片：同款 BFC 修复 + 榜单化提质 */
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box {
+    display: flow-root;
+    padding: 20px 22px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box::after {
+    content: '';
+    display: block;
+    clear: both;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .list-box-title {
+    display: flex;
+    align-items: center;
+    float: none;
+    height: auto;
+    margin: 0 0 14px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--fd-border);
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .list-box-title > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    float: none;
+    border-bottom: 0;
+    color: var(--fd-text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .list-box-title > span::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--fd-accent);
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .list-box-title > span i {
+    margin-right: 0;
+    color: var(--fd-accent);
+    font-size: 18px;
+    line-height: 1;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    float: none;
+    width: 100%;
+    height: auto;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 2px;
+    overflow: visible;
+    border-bottom: 1px solid var(--fd-border);
+    font-size: 14px;
+    line-height: 1.6;
+    border-radius: calc(var(--fd-card-radius) - 6px);
+    transition: background .18s ease;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li:last-child {
+    border-bottom: 0;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li:hover {
+    background: var(--fd-accent-soft);
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li em {
+    position: static;
+    float: none;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    transform: none;
+    background: var(--fd-accent-soft);
+    border-radius: 6px;
+    color: var(--fd-accent-ink);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li:nth-child(-n+3) em {
+    background: var(--fd-accent);
+    color: #fff;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li a {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fd-text);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-box .click-ul li:hover a {
+    color: var(--fd-accent-ink);
+}
+/* 搜索页主结果卡与热点卡内缘统一（与正文/列表卡片节奏一致） */
+html[data-page-key="search"] body.fd-mode-page .fd-page .list-news {
+    padding: 20px 22px;
+}
+
+/* ==========================================================================
+ | 三、文章列表页：板块卡片内缘微调，与详情页节奏一致
+ | ========================================================================== */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box {
+    padding: 18px 20px;
+}
+
+/* ==========================================================================
+ | 四、全站页脚：整卡收口 + 令牌化分层，简洁美观且延续站点风格
+ | ========================================================================== */
+
+/* ① 页脚外框：与内容板块同宽、同圆角、同描边语言 */
+html[data-fd-tpl] body.fd-mode-page .footer {
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+}
+/* ② 品牌行：淡品牌渐变，站名/标语层级清晰 */
+html[data-fd-tpl] body.fd-mode-page .footer .footer-brand {
+    gap: 12px;
+    padding: 18px 20px 15px;
+    background: linear-gradient(135deg, var(--fd-accent-soft), transparent 72%);
+    border-bottom: 1px solid var(--fd-border);
+}
+html[data-fd-tpl] body.fd-mode-page .footer .footer-logo {
+    color: var(--fd-accent-ink);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .footer-slogan {
+    color: var(--fd-muted);
+    font-size: 12px;
+}
+/* ③ 官方链接 / 友链：作为整卡内的贴合分区，去掉重复描边与白底嵌套 */
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links,
+html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links {
+    margin: 0;
+    padding: 14px 20px;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--fd-border);
+    border-radius: 0;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-row {
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--fd-border);
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-logo img {
+    border: 1px solid var(--fd-border);
+    border-radius: 6px;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-body {
+    color: var(--fd-muted);
+    font-size: 12.5px;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-label {
+    color: var(--fd-accent-ink);
+    font-weight: 600;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-links a {
+    color: var(--fd-muted);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-links a:hover {
+    color: var(--fd-accent-ink);
+}
+html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links .lo-links a::after {
+    color: var(--fd-border);
+}
+/* 友链：分组标签做淡底胶囊，链接克制的灰字 + hover 品牌色 */
+html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links-row {
+    gap: 2px 0;
+    padding: 4px 0;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links-label {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0 10px 0 0;
+    padding: 1px 9px;
+    background: var(--fd-accent-soft);
+    border-radius: 4px;
+    color: var(--fd-accent-ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links-list a {
+    margin: 0 12px 2px 0;
+    color: var(--fd-muted);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links-list a:hover {
+    color: var(--fd-accent-ink);
+}
+/* ④ 版权行：淡品牌底收束整卡，文字走 muted 令牌 */
+html[data-fd-tpl] body.fd-mode-page .footer .copyright {
+    margin: 0;
+    padding: 13px 20px 15px;
+    border-top: 1px solid var(--fd-border);
+    background: var(--fd-accent-soft);
+    color: var(--fd-muted);
+    font-size: 12px;
+}
+html[data-fd-tpl] body.fd-mode-page .footer .copyright a {
+    color: var(--fd-accent-ink);
+}
+
+/* ==========================================================================
+ | 五、响应式与动效降级
+ | ========================================================================== */
+@media (max-width: 767px) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut,
+    html[data-page-key="search"] body.fd-mode-page .fd-page .list-box {
+        padding: 14px;
+    }
+    html[data-page-key="search"] body.fd-mode-page .fd-page .list-news {
+        padding: 14px;
+    }
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev {
+        margin-top: 14px;
+    }
+    html[data-fd-tpl] body.fd-mode-page .footer .footer-brand,
+    html[data-fd-tpl] body.fd-mode-page .footer .lottery-official-links,
+    html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links,
+    html[data-fd-tpl] body.fd-mode-page .footer .copyright {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    html[data-fd-tpl] body.fd-mode-page .footer .news-footer-links-label {
+        margin-bottom: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut *,
+    html[data-page-key="search"] body.fd-mode-page .fd-page .list-box *,
+    html[data-fd-tpl] body.fd-mode-page .footer * {
+        transition-duration: .01ms !important;
+    }
+}

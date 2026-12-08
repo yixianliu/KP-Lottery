@@ -1,0 +1,26 @@
+<div class="m-simple">
+    <div class="m-page-title">{$lottery.name}开奖结果</div>
+    <p class="m-meta">共 {$total} 期 · 第 {$page}/{$pages} 页</p>
+    {volist name="list" id="draw"}
+    <div class="m-draw-row">
+        <div class="m-kj-head">
+            <strong>{$draw.issue}期</strong>
+            <span class="m-kj-issue">{$draw.draw_date|default=''}</span>
+        </div>
+        <div class="m-kj-balls">
+            {volist name="draw.balls" id="ball"}<span class="m-ball {if condition="$ball.class eq 'lip-ball-blue'"}m-ball--blue{else /}m-ball--red{/if}">{$ball.number}</span>{/volist}
+        </div>
+    </div>
+    {/volist}
+    {if condition="!$list"}<p class="m-empty">暂无开奖数据</p>{/if}
+    <div class="m-pager">
+        {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{/if}
+        <span>{$pager.page} / {$pager.pages}</span>
+        {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{/if}
+    </div>
+    <div class="m-chip-row">
+        <a href="/m/lotteries/{$lottery.code}/detail">最新开奖详情</a>
+        <a href="/m/zoushi/{$lottery.code}">走势图</a>
+        <a href="/m/tools/{$lottery.code}">工具</a>
+    </div>
+</div>

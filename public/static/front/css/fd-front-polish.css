@@ -1,0 +1,357 @@
+/* ==========================================================================
+ | 福多多前台 · 首页导航 / 搜索 / 走势图频道页 / 详情页 提质收口层（2026-11-16b）
+ | --------------------------------------------------------------------------
+ | 加载顺序：位于 zchart.css 与各详情页 extraCss（zchart-ref / zchart-replica）
+ | 之后，作为最后一层收口。职责：
+ |   ① 令牌桥接：--fu-* / --zc-hit* ← --fd-*（主题驱动），全站配色随后台即时联动。
+ |   ② 首页导航 .index-nav（17 项）改为主题色图标磁贴网格，替换 legacy 彩虹大圆。
+ |   ③ 首页导航 / 搜索 / 面包屑 / 内容统一 640px 满宽，搜索与内容之间留清晰间隔。
+ |   ④ 全站卡片圆角统一走 --fd-card-radius（默认 12px），消除 8/10/13/14px 混杂。
+ |   ⑤ 走势图详情页「彩种切换条下方的两个板块」（.zc-head 标题工具栏 +
+ |      .zc-ctrl 控制栏）合并为同一张连续卡片，统一圆角/底色/分隔，操作更顺手。
+ |
+ | 【铁律】
+ |   - 颜色走 --fd-* 令牌；圆角走 --fd-card-radius；禁止新增硬编码品牌色/圆角。
+ |   - 只改「外壳 chrome」，绝不触碰 .zc-table / .zc-cell / ref 复刻表格内部。
+ |   - 颜色规则无 reduced-motion 守卫；仅 transform/transition 在 reduce 下关闭。
+ |   - 独立文件，回滚只需移除 header.html 的 <link>。
+ | ========================================================================== */
+
+/* ---------- ① 令牌：主题桥接 + 全站卡片圆角 ---------- */
+html[data-fd-tpl] {
+    --fu-accent: var(--fd-accent);
+    --fu-accent-ink: var(--fd-accent-ink);
+    --fu-accent-soft: var(--fd-accent-soft);
+    --fu-accent-grad: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-ink));
+
+    /* 站点唯一卡片圆角源：所有卡片以此为准，night 主题略收 2px 更利落 */
+    --fd-card-radius: 12px;
+    --fd-gutter: 0;
+}
+
+html[data-fd-tpl="night"] { --fd-card-radius: 10px; }
+
+html[data-fd-tpl] .zc-page {
+    --zc-hit: var(--fd-accent);
+    --zc-hit-ink: var(--fd-accent-ink);
+    --zc-hit-soft: var(--fd-accent-soft);
+    --zc-radius: var(--fd-card-radius);
+}
+
+/* ---------- ② 首页导航 / 搜索：与面包屑同宽（640 满宽）+ 间隔 ---------- */
+html[data-fd-tpl] body.fd-mode-index .index-nav {
+    float: none;
+    width: auto;
+    margin: 10px var(--fd-gutter) 0;
+    padding: 14px 12px 16px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+    box-shadow: 0 2px 12px rgba(80, 40, 120, .06);
+    box-sizing: border-box;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 10px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li {
+    float: none;
+    width: auto;
+    margin: 0;
+    text-align: center;
+    line-height: normal;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    height: 100%;
+    padding: 8px 2px 6px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--fd-card-radius) - 1px);
+    color: var(--fd-text);
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: calc(var(--fd-card-radius) - 2px);
+    background: var(--fd-accent-soft);
+    color: var(--fd-accent);
+    font-size: 19px;
+    line-height: 1;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+/* 走势入口（icon-sort）描边芯片，与彩种频道实心芯片形成层次 */
+html[data-fd-tpl] body.fd-mode-index .index-nav li a i.icon-sort {
+    background: transparent;
+    border: 1px solid var(--fd-accent);
+    color: var(--fd-accent-ink);
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover {
+    background: var(--fd-accent-soft);
+    color: var(--fd-accent-ink);
+    border-color: var(--fd-accent-soft);
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover i {
+    background: var(--fd-accent);
+    color: #fff;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:focus-visible {
+    outline: 2px solid var(--fd-accent);
+    outline-offset: 2px;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a.active {
+    background: var(--fd-accent);
+    border-color: var(--fd-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-nav li a.active i,
+html[data-fd-tpl] body.fd-mode-index .index-nav li a.active i.icon-sort {
+    background: rgba(255, 255, 255, .22);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* 首页搜索条：与导航同宽，且与下方内容板块留 12px 间隔 */
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap {
+    float: none;
+    width: auto;
+    margin: 10px var(--fd-gutter) 12px;
+    padding: 12px 14px 14px;
+    background: var(--fd-surface);
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+    box-shadow: 0 2px 12px rgba(80, 40, 120, .06);
+    box-sizing: border-box;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search {
+    width: 100%;
+    margin: 0;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search input {
+    box-sizing: border-box;
+    width: 79%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--fd-border);
+    border-radius: calc(var(--fd-card-radius) - 2px) 0 0 calc(var(--fd-card-radius) - 2px);
+    background: var(--fd-page-bg);
+    color: var(--fd-text);
+    font-size: 13px;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search input:focus {
+    border-color: var(--fd-accent);
+    outline: 0;
+}
+
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button {
+    width: 18%;
+    height: 38px;
+    border-radius: 0 calc(var(--fd-card-radius) - 2px) calc(var(--fd-card-radius) - 2px) 0;
+    background: var(--fd-accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* 首页内容板块 swiper / list-box 与导航同圆角体系 */
+html[data-fd-tpl] body.fd-mode-index .swiper-tab,
+html[data-fd-tpl] body.fd-mode-index .list-box {
+    border-radius: var(--fd-card-radius);
+}
+
+/* ---------- ③ 全站卡片圆角统一（内容页 + 首页 + 频道页） ---------- */
+html[data-fd-tpl] body.fd-mode-page .header.fd-header,
+html[data-fd-tpl] body.fd-mode-page .fd-searchbar,
+html[data-fd-tpl] body.fd-mode-page .index-nav,
+html[data-fd-tpl] body.fd-mode-page .fd-quickbar,
+html[data-fd-tpl] body.fd-mode-page .fd-page .list-box,
+html[data-fd-tpl] body.fd-mode-page .fd-page .article,
+html[data-fd-tpl] body.fd-mode-page .fd-page .fd-table {
+    border-radius: var(--fd-card-radius);
+}
+
+html[data-fd-tpl] .footer {
+    border-radius: var(--fd-card-radius) var(--fd-card-radius) 0 0;
+}
+
+/* ---------- ④ 走势图频道页（.zc-page--index） ---------- */
+html[data-fd-tpl] body .zc-page--index .zc-head {
+    border: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius);
+    box-shadow: 0 3px 16px rgba(80, 40, 120, .07);
+    background: var(--fu-accent-grad);
+    padding: 18px 18px 16px;
+}
+
+html[data-fd-tpl] body .zc-page--index .zc-title { color: #fff; font-size: 19px; text-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+html[data-fd-tpl] body .zc-page--index .zc-title .iconfont { color: rgba(255, 255, 255, .92); }
+html[data-fd-tpl] body .zc-page--index .zc-desc { color: rgba(255, 255, 255, .9); }
+html[data-fd-tpl] body .zc-page--index .zc-tool--primary {
+    background: rgba(255, 255, 255, .96);
+    border-color: rgba(255, 255, 255, .96);
+    color: var(--fd-accent-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+html[data-fd-tpl] body .zc-page--index .zc-tool--primary .iconfont { color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page--index .zc-tool--primary:hover { background: #fff; color: var(--fd-accent-ink); }
+
+html[data-fd-tpl] body .zc-page--index .zc-feature {
+    border-color: var(--fd-border);
+    border-radius: var(--fd-card-radius);
+    background: var(--fd-surface);
+    box-shadow: 0 2px 10px rgba(80, 40, 120, .05);
+    padding: 15px 16px;
+}
+html[data-fd-tpl] body .zc-page--index .zc-feature-icon { background: var(--fd-accent-soft); color: var(--fd-accent); border-radius: calc(var(--fd-card-radius) - 3px); }
+html[data-fd-tpl] body .zc-page--index .zc-feature-body b { color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page--index .zc-feature-body em { color: var(--fd-muted); }
+html[data-fd-tpl] body .zc-page--index .zc-feature-go { color: var(--fd-accent-ink); }
+
+html[data-fd-tpl] body .zc-page--index .zc-group-title { padding-bottom: 8px; border-bottom: 1px solid var(--fd-border); color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page--index .zc-group-bar { background: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page--index .zc-link {
+    border-color: var(--fd-border);
+    border-radius: calc(var(--fd-card-radius) - 2px);
+    background: var(--fd-surface);
+    color: var(--fd-text);
+    box-shadow: 0 1px 5px rgba(80, 40, 120, .04);
+}
+html[data-fd-tpl] body .zc-page--index .zc-link .iconfont { color: var(--fd-muted); }
+html[data-fd-tpl] body .zc-page--index .zc-link:hover { border-color: var(--fd-accent); background: var(--fd-accent-soft); color: var(--fd-accent-ink); }
+html[data-fd-tpl] body .zc-page--index .zc-link:hover .iconfont { color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page--index .zc-index-tip {
+    background: var(--fd-accent-soft);
+    border: 1px solid var(--fd-border);
+    border-radius: calc(var(--fd-card-radius) - 2px);
+    padding: 10px 13px;
+    color: var(--fd-muted);
+}
+
+/* ---------- ⑤ 详情页「两个板块」：zc-head + zc-ctrl 合为一张连续卡片 ---------- */
+/* 说明：彩种切换条（.lottery-top-nav）下方的标题工具栏与参数控制栏原本各带
+   独立圆角与分隔线（replica 皮肤还强制 border-bottom），观感割裂。此处统一为
+   一张上圆角（head）+ 下圆角（ctrl）、中间细分隔线的连续卡片，操作区一气呵成。 */
+html[data-fd-tpl] body .zc-page .zc-head {
+    border: 1px solid var(--fd-border);
+    border-bottom: 1px solid var(--fd-border);
+    border-radius: var(--fd-card-radius) var(--fd-card-radius) 0 0;
+    box-shadow: 0 2px 10px rgba(80, 40, 120, .05);
+    padding: 13px 16px;
+}
+html[data-fd-tpl] body .zc-page .zc-title { color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page .zc-title .iconfont { color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page .zc-desc { color: var(--fd-muted); }
+
+html[data-fd-tpl] body .zc-page .zc-live {
+    background: var(--fd-accent-soft);
+    border-radius: 999px;
+    color: var(--fd-accent-ink);
+}
+html[data-fd-tpl] body .zc-page .zc-live-dot { background: var(--fd-accent); }
+
+html[data-fd-tpl] body .zc-page .zc-tool {
+    background: var(--fd-surface);
+    border-color: var(--fd-border);
+    border-radius: 999px;
+    color: var(--fd-text);
+}
+html[data-fd-tpl] body .zc-page .zc-tool .iconfont { color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page .zc-tool:hover,
+html[data-fd-tpl] body .zc-page .zc-tool:focus-visible {
+    border-color: var(--fd-accent);
+    background: var(--fd-accent-soft);
+    color: var(--fd-accent-ink);
+}
+html[data-fd-tpl] body .zc-page .zc-tool.is-on { background: var(--fd-accent); border-color: var(--fd-accent); color: #fff; }
+html[data-fd-tpl] body .zc-page .zc-tool.is-on .iconfont { color: #fff; }
+
+/* 控制栏：无上边框、下圆角，与 head 无缝衔接 */
+html[data-fd-tpl] body .zc-page .zc-ctrl {
+    border: 1px solid var(--fd-border);
+    border-top: 0;
+    border-radius: 0 0 var(--fd-card-radius) var(--fd-card-radius);
+    background: var(--fd-surface);
+    box-shadow: 0 2px 10px rgba(80, 40, 120, .05);
+    padding: 10px 16px;
+}
+html[data-fd-tpl] body .zc-page .zc-ctrl-label { color: var(--fd-muted); }
+html[data-fd-tpl] body .zc-page .zc-seg {
+    background: var(--fd-page-bg);
+    border: 1px solid var(--fd-border);
+    border-radius: calc(var(--fd-card-radius) - 3px);
+}
+html[data-fd-tpl] body .zc-page .zc-seg button { color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page .zc-seg button:hover:not(.is-off) { color: var(--fd-accent-ink); }
+html[data-fd-tpl] body .zc-page .zc-seg button.on {
+    background: var(--fd-surface);
+    color: var(--fd-accent-ink);
+    box-shadow: 0 1px 4px rgba(80, 40, 120, .16);
+}
+html[data-fd-tpl] body .zc-page .zc-seg button.is-off { color: var(--fd-muted); }
+html[data-fd-tpl] body .zc-page .zc-search { background: var(--fd-surface); border-color: var(--fd-border); border-radius: calc(var(--fd-card-radius) - 2px); }
+html[data-fd-tpl] body .zc-page .zc-search:focus-within { border-color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page .zc-search .iconfont { color: var(--fd-muted); }
+html[data-fd-tpl] body .zc-page .zc-search input { color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page .zc-range input { border-color: var(--fd-border); background: var(--fd-surface); color: var(--fd-text); }
+html[data-fd-tpl] body .zc-page .zc-range-btn { background: var(--fd-accent); border-color: var(--fd-accent); color: #fff; border-radius: calc(var(--fd-card-radius) - 3px); }
+html[data-fd-tpl] body .zc-page .zc-range-btn:hover { background: var(--fd-accent-ink); border-color: var(--fd-accent-ink); }
+html[data-fd-tpl] body .zc-page .zc-switch input { accent-color: var(--fd-accent); }
+html[data-fd-tpl] body .zc-page .zc-ctrl-meta { color: var(--fd-muted); }
+
+/* 使用说明面板与页脚：主题色调，不改变内容结构 */
+html[data-fd-tpl] body .zc-page .zc-help { background: var(--fd-surface); border-color: var(--fd-border); border-radius: var(--fd-card-radius); }
+html[data-fd-tpl] body .zc-page .zc-help-card { background: var(--fd-accent-soft); border-color: var(--fd-border); border-radius: calc(var(--fd-card-radius) - 2px); }
+html[data-fd-tpl] body .zc-page .zc-help-card h3 { color: var(--fd-accent-ink); }
+html[data-fd-tpl] body .zc-page .zc-help-card p,
+html[data-fd-tpl] body .zc-page .zc-help-list { color: var(--fd-text); }
+
+/* ---------- ⑥ 动效降级：仅关闭 transform / transition ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a,
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a i,
+    html[data-fd-tpl] body .zc-page--index .zc-feature,
+    html[data-fd-tpl] body .zc-page--index .zc-link {
+        transition: none;
+    }
+    html[data-fd-tpl] body .zc-page--index .zc-feature:hover,
+    html[data-fd-tpl] body .zc-page--index .zc-link:hover {
+        transform: none;
+    }
+}
+
+/* == /福多多前台导航与走势图提质收口层 2026-11-16b == */

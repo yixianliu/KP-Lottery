@@ -1,0 +1,38 @@
+<div class="subnav"></div>
+
+<div class="list-news">
+    <div class="list-box-title">
+        <span><i class="iconfont icon-search"></i>“{$keyword}”的搜索结果 共 {$total} 条</span>
+        <a class="list-box-more" title="返回首页" href="{$homeUrl}" target="_self"><i class="iconfont icon-home"></i></a>
+    </div>
+    <ul class="list-news-ul">
+        {volist name="list" id="vo" key="si"}
+        <li>
+            <a href="{$vo.url}">
+                <div class="item"><h2>{$vo.title}</h2><p>{$vo.summary}</p></div>
+            </a>
+        </li>
+        {/volist}
+    </ul>
+    {if condition="$pages > 1"}
+    <div class="page-list">
+        <div class="page-list">
+            {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{else /}<a class="disabled">上一页</a>{/if}
+            <b>{$pager.page}/{$pager.pages}</b>
+            <a href="{$pager.lastUrl}">尾页</a>
+            {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{else /}<a class="disabled">下一页</a>{/if}
+        </div>
+    </div>
+    {else /}
+    <div class="page-list"></div>
+    {/if}
+</div>
+
+<div class="list-box">
+    <div class="list-box-title"><span><i class="iconfont icon-hot"></i>热点阅读</span></div>
+    <ul class="click-ul">
+        {volist name="hotReads" id="hr" key="hrIdx"}
+        <li><em>{$hrIdx}</em><a href="{$hr.url}">{$hr.title}</a></li>
+        {/volist}
+    </ul>
+</div>

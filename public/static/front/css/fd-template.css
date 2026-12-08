@@ -1,0 +1,166 @@
+/* ==========================================================================
+ | 福多多内容站 · 模板管理主题层
+ | 由后台「模板管理」输出的 html[data-fd-tpl] / body.fd-density-* 驱动。
+ | 加载顺序位于 style.css / extra.css / site.css 之后，
+ | 通过 html[data-fd-tpl] 前缀提高特异性，稳定覆盖原站硬编码品牌色。
+ | 模板变更后由 BaseModel 模型事件清理编译缓存，前台下一请求即时生效。
+ | ========================================================================== */
+
+:root {
+    --fd-accent: #9856d9;
+    --fd-accent-ink: #7b3fc4;
+    --fd-accent-soft: #f1e8ff;
+    --fd-surface: #ffffff;
+    --fd-page-bg: #ededed;
+    --fd-text: #333333;
+    --fd-muted: #989898;
+    --fd-border: #eeeeee;
+    --fd-radius: 8px;
+    --fd-row-pad: 9px 6px;
+}
+
+html[data-fd-tpl="fresh"] {
+    --fd-accent: #0e9f8a;
+    --fd-accent-ink: #087e6d;
+    --fd-accent-soft: #e4f8f3;
+    --fd-radius: 12px;
+}
+html[data-fd-tpl="sunset"] {
+    --fd-accent: #e2761b;
+    --fd-accent-ink: #bd5b0c;
+    --fd-accent-soft: #fff1e2;
+    --fd-radius: 14px;
+}
+html[data-fd-tpl="night"] {
+    --fd-accent: #5b8def;
+    --fd-accent-ink: #8fb1ff;
+    --fd-accent-soft: #24304a;
+    --fd-surface: #202634;
+    --fd-page-bg: #151a24;
+    --fd-text: #e6eaf2;
+    --fd-muted: #98a2b8;
+    --fd-border: #323b4d;
+    --fd-radius: 10px;
+}
+
+/* ---------- 基础表面与文字（所有方案，含经典紫的一致性收敛） ---------- */
+html[data-fd-tpl] body {
+    background: var(--fd-page-bg);
+    color: var(--fd-text);
+}
+html[data-fd-tpl] .index-header,
+html[data-fd-tpl] .list-box,
+html[data-fd-tpl] .zoushi-section,
+html[data-fd-tpl] .tools-section,
+html[data-fd-tpl] .fd-form,
+html[data-fd-tpl] .fd-member-card,
+html[data-fd-tpl] .fd-table,
+html[data-fd-tpl] .footer {
+    background: var(--fd-surface);
+    color: var(--fd-text);
+}
+html[data-fd-tpl] .list-box-title { border-bottom-color: var(--fd-border); }
+html[data-fd-tpl] .zoushi-section-head,
+html[data-fd-tpl] .tools-section-head,
+html[data-fd-tpl] .fd-table th { border-bottom-color: var(--fd-border); }
+html[data-fd-tpl] .fd-table th,
+html[data-fd-tpl] .fd-table td { border-bottom-color: var(--fd-border); }
+html[data-fd-tpl] .fd-table th { background: var(--fd-accent-soft); color: var(--fd-accent-ink); }
+html[data-fd-tpl] .fd-table tr:hover td { background: var(--fd-accent-soft); }
+html[data-fd-tpl] .list-box-line a,
+html[data-fd-tpl] .fd-tip,
+html[data-fd-tpl] .fd-form-tip { color: var(--fd-muted); }
+
+/* ---------- 非经典方案：品牌色统一替换 ---------- */
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .index-nav li i,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .nav li a:focus,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .nav li a:hover,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .subnav a:hover,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .nav li a.active,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .fd-btn-primary {
+    background: var(--fd-accent);
+    color: #fff;
+}
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .index-nav li a.active,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .subnav a.on,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .child-subnav a.on,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .child-subnav a.more,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .list-box-title span,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .list-box-title span a,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .list-box-title span i,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .list-box-more,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .zoushi-section-head-title .iconfont,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .tools-section-head-title .iconfont,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .sjh-trial {
+    color: var(--fd-accent);
+}
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .list-box-title span,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .subnav a.on { border-bottom-color: var(--fd-accent); }
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .zoushi-link,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .tools-card {
+    background: var(--fd-accent-soft);
+    border-color: var(--fd-accent-soft);
+    color: var(--fd-text);
+    border-radius: var(--fd-radius);
+}
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .zoushi-link:hover,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .tools-card:hover {
+    border-color: var(--fd-accent);
+    color: var(--fd-accent-ink);
+}
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .fd-btn-primary { border-color: var(--fd-accent); }
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .fd-form input:focus,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .fd-form select:focus,
+html[data-fd-tpl]:not([data-fd-tpl="classic"]) .fd-form textarea:focus {
+    border-color: var(--fd-accent);
+    box-shadow: 0 0 0 2px var(--fd-accent-soft);
+}
+
+/* ---------- 夜间护眼：深色文字与卡片细化 ---------- */
+html[data-fd-tpl="night"] .index-nav li a,
+html[data-fd-tpl="night"] .nav li a,
+html[data-fd-tpl="night"] .subnav a,
+html[data-fd-tpl="night"] .child-subnav a,
+html[data-fd-tpl="night"] .list-box-line a,
+html[data-fd-tpl="night"] .footer a { color: var(--fd-text); }
+html[data-fd-tpl="night"] .zoushi-section-head-title,
+html[data-fd-tpl="night"] .tools-section-head-title { color: var(--fd-text); }
+html[data-fd-tpl="night"] .fd-form input,
+html[data-fd-tpl="night"] .fd-form select,
+html[data-fd-tpl="night"] .fd-form textarea {
+    background: #1a2030;
+    border-color: var(--fd-border);
+    color: var(--fd-text);
+}
+html[data-fd-tpl="night"] .fd-btn { background: var(--fd-surface); border-color: var(--fd-border); color: var(--fd-text); }
+html[data-fd-tpl="night"] .copyright,
+html[data-fd-tpl="night"] .news-footer-links-label { color: var(--fd-muted); }
+
+/* ---------- 布局密度：紧凑模式（信息量优先，不改变结构） ---------- */
+html[data-fd-density="compact"] .fd-table th,
+html[data-fd-density="compact"] .fd-table td { padding: 5px 4px; font-size: 12px; }
+html[data-fd-density="compact"] .list-box { padding: 1%; margin-bottom: .5%; }
+html[data-fd-density="compact"] .list-box-title { height: 28px; line-height: 28px; }
+html[data-fd-density="compact"] .zoushi-card-grid,
+html[data-fd-density="compact"] .tools-card-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px 8px 8px;
+}
+html[data-fd-density="compact"] .zoushi-link,
+html[data-fd-density="compact"] .tools-card { min-height: 42px; font-size: 12px; }
+@media (max-width: 767px) {
+    html[data-fd-density="compact"] .zoushi-card-grid,
+    html[data-fd-density="compact"] .tools-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- 可访问性：键盘聚焦可见、尊重减少动效偏好 ---------- */
+html[data-fd-tpl] a:focus-visible,
+html[data-fd-tpl] button:focus-visible,
+html[data-fd-tpl] input:focus-visible {
+    outline: 2px solid var(--fd-accent);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-fd-tpl] * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

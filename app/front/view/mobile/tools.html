@@ -1,0 +1,23 @@
+<div class="m-simple">
+    <div class="m-page-title">{$lottery.name}工具箱</div>
+    <p class="m-meta">过滤缩水、奖金计算、模拟选号等专业工具 · 与电脑端算法同源</p>
+    {volist name="sections" id="sec"}
+    <section class="m-section" style="margin-bottom:10px">
+        <h2 class="m-section-title">{$sec.title}</h2>
+        <div class="m-tool-grid">
+            {volist name="sec.links" id="link"}
+            <a class="m-tool-card" href="{$link.url}">
+                <i class="iconfont {$link.icon}"></i>
+                <strong>{$link.name}</strong>
+                <span>{$link.desc|default=''}</span>
+            </a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+    {if condition="!$sections"}<p class="m-empty">该彩种暂无工具配置</p>{/if}
+    <div class="m-chip-row">
+        <a href="/m/zoushi/{$lotteryCode}">走势图</a>
+        <a href="/m/lotteries/{$lotteryCode}">开奖结果</a>
+    </div>
+</div>

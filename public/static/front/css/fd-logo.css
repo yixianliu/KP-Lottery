@@ -1,0 +1,38 @@
+/* ============================================================
+   全局站点 Logo 收口层 | 2026-11-18a
+   配置来源：ba_config.site_logo（图片）、site_logo_mode（前台模式）
+   作用域：前台全站 layout/header.html 顶部 + layout/footer.html 底部
+   加载顺序：位于 fd-adaptive.css 之后，移动端规则不被覆盖，仅叠加宽屏增强
+   ============================================================ */
+.index-logo,
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.index-logo-img,
+.footer-logo-img {
+    display: block;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 0;
+}
+
+.index-logo-img {
+    max-height: 30px;
+    max-width: 180px;
+}
+
+.footer-logo-img {
+    max-height: 26px;
+    max-width: 160px;
+    opacity: .92;
+}
+
+/* PC 宽屏（1280px+）适度放大，避免小图在大屏上显得局促 */
+@media (min-width: 1280px) {
+    .index-logo-img  { max-height: 36px; max-width: 220px; }
+    .footer-logo-img { max-height: 30px; max-width: 190px; }
+}

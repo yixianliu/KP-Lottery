@@ -1,0 +1,116 @@
+<div class="fd-home-top">
+{notempty name="latest.items"}
+<section class="fd-home-section fd-latest-section">
+    <div class="fd-home-head">
+        <h2>{$latest.title}</h2>
+        <a href="/lotteries" target="_self">全部开奖 &gt;</a>
+    </div>
+    <div class="fd-draw-grid">
+        {volist name="latest.items" id="draw" key="dk"}
+        <div class="fd-draw-card">
+            <a class="fd-draw-cover" href="{$draw.url}" target="_self" aria-label="{$draw.name}开奖详情"></a>
+            <div class="fd-draw-head">
+                <a class="fd-draw-name" href="{$draw.url}" target="_self">{$draw.name}</a>
+                <span class="fd-draw-issue">{if condition="$draw['issue'] !== ''"}{$draw.issue}期{else /}{$draw.time}{/if}</span>
+            </div>
+            <a class="fd-draw-balls" href="{$draw.url}" target="_self">
+                {notempty name="draw.balls"}{volist name="draw.balls" id="ball"}<span class="fd-draw-ball {$ball.class}">{$ball.number}</span>{/volist}{else /}<span class="fd-draw-empty">暂无开奖数据</span>{/notempty}
+            </a>
+        </div>
+        {/volist}
+    </div>
+</section>
+{/notempty}
+
+{notempty name="recommend.items"}
+<section class="fd-home-section fd-recommend-section">
+    <div class="fd-home-head"><h2>{$recommend.title}</h2></div>
+    <ul class="fd-recommend-list">
+        {volist name="recommend.items" id="ri" key="riIdx"}
+        <li{if condition="$riIdx > 12"} class="fd-recommend-extra"{/if}><a href="{$ri.url}" target="_self">{$ri.title}</a></li>
+        {/volist}
+    </ul>
+</section>
+{/notempty}
+</div>
+
+<!-- 2026-11-24d 基准彩种整行三列（风格与下方网格彩种同款，仅排版不同） -->
+{volist name="legacyBoxes" id="box" key="boxIdx"}
+<!-- cz89 风格彩种标题栏：仿 www.cz89.com 首页 Dsimple，flex 分层排版提质 -->
+<div class="main-container clearfix mb-10 bb-1 Dsimple fd-cz89-dsimple">
+    <a class="dTitle" href="{$box.url}" target="_self"><i class="iconfont {$box.icon}"></i><span>{$box.title}</span></a>
+    <a class="more text-grey" href="{$box.url}" target="_self">全部&gt;&gt;</a>
+    <div class="DInfobox"><div class="info">
+        {volist name="box.subs" id="sub" key="subIdx"}<a href="{$sub.url}" target="_self"{if condition="$subIdx eq 1"} class="text-red"{elseif condition="$subIdx eq 2"} class="text-blue"{/if}>{$sub.name}</a>{/volist}
+    </div></div>
+</div>
+<!-- cz89 风格彩种文章列表：1:1 复刻 www.cz89.com 首页 mainListStyle 三列栏目 -->
+<div class="main-container mb-10 clearfix mainListStyle mainList fd-cz89-mainlist">
+    {volist name="box.columns" id="col" key="colIdx"}
+    <div class="flot-3-{$colIdx}">
+        <div class="commentitle bg-e5 clearfix">
+            <a class="title" href="{$col.url}" target="_self">{$col.name}</a>
+            <a class="text-grey" href="{$col.url}" target="_self">更多&gt;&gt;</a>
+        </div>
+        <div class="f-left" style="clear: both;">
+            <ul class="list" style="padding-bottom: 5px;">
+                {volist name="col.items" id="vo" key="itemIdx"}
+                <li><a href="{$vo.url}" target="_self" title="{$vo.title}">{$vo.title}</a></li>
+                {/volist}
+            </ul>
+            {empty name="col.items"}<p class="fd-cz89-empty">暂无内容</p>{/empty}
+        </div>
+    </div>
+    {/volist}
+</div>
+{/volist}
+
+<!-- 2026-11-24d 3×2 网格：五个彩种各一列 + 最近更新（排版恢复；风格复用 §9/§11 与基准彩种同款） -->
+{notempty name="gridBoxes"}
+<div class="fd-home-grid">
+    {volist name="gridBoxes" id="gridBox" key="gi"}
+    <div class="fd-home-grid-cell">
+        <div class="main-container clearfix mb-10 bb-1 Dsimple fd-cz89-dsimple">
+            <a class="dTitle" href="{$gridBox.url}" target="_self"><i class="iconfont {$gridBox.icon}"></i><span>{$gridBox.title}</span></a>
+            <a class="more text-grey" href="{$gridBox.url}" target="_self">全部&gt;&gt;</a>
+        </div>
+        <div class="main-container mb-10 clearfix mainListStyle mainList fd-cz89-mainlist">
+            <div class="flot-3-1">
+                <div class="commentitle bg-e5 clearfix">
+                    <a class="title" href="{$gridBox.column.url}" target="_self">{$gridBox.column.name}</a>
+                    <a class="text-grey" href="{$gridBox.column.url}" target="_self">更多&gt;&gt;</a>
+                </div>
+                <div class="f-left" style="clear: both;">
+                    <ul class="list" style="padding-bottom: 5px;">
+                        {volist name="gridBox.column.items" id="giItem" key="gii"}
+                        <li><a href="{$giItem.url}" target="_self" title="{$giItem.title}">{$giItem.title}</a></li>
+                        {/volist}
+                    </ul>
+                    {empty name="gridBox.column.items"}<p class="fd-cz89-empty">暂无内容</p>{/empty}
+                </div>
+            </div>
+        </div>
+    </div>
+    {/volist}
+    <div class="fd-home-grid-cell">
+        <div class="main-container clearfix mb-10 bb-1 Dsimple fd-cz89-dsimple">
+            <a class="dTitle" href="/lotteries" target="_self"><span>最近更新</span></a>
+        </div>
+        <div class="main-container mb-10 clearfix mainListStyle mainList fd-cz89-mainlist">
+            <div class="flot-3-1">
+                <div class="commentitle bg-e5 clearfix">
+                    <a class="title" href="/lotteries" target="_self">最新文章</a>
+                </div>
+                <div class="f-left" style="clear: both;">
+                    <ul class="list" style="padding-bottom: 5px;">
+                        {volist name="latestArticles" id="latestArticle" key="lai"}
+                        <li><a href="{$latestArticle.url}" target="_self" title="{$latestArticle.title}">{$latestArticle.title}</a></li>
+                        {/volist}
+                    </ul>
+                    {empty name="latestArticles"}<p class="fd-cz89-empty">暂无内容</p>{/empty}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/notempty}

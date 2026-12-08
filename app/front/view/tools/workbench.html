@@ -1,0 +1,243 @@
+<script type="application/json" id="tlabConfig">{$tlabConfig|raw}</script>
+<div class="tool-lab" data-code="{$lotteryCode}" data-tool="{$toolCode}">
+    <div class="tool-lab-head">
+        <div class="tool-lab-title"><i class="iconfont icon-tool"></i><span>{$tool.name}</span></div>
+        <p class="tool-lab-desc">{$tool.desc}</p>
+    </div>
+
+    <div class="tool-lab-quick">
+        {volist name="tools" id="tt"}
+        <a href="{$tt.url}" class="tool-lab-chip {if condition="$tt.key eq $toolCode"}is-on{/if}" target="_self"><i class="iconfont {$tt.icon}"></i>{$tt.name}</a>
+        {/volist}
+    </div>
+
+    <div class="tool-lab-body">
+        <div class="tool-lab-form" id="tlabForm">
+
+            {if condition="$toolCode eq 'filter'"}
+            <div class="tlab-group">
+                <h3>1、选择玩法</h3>
+                <div class="tlab-methods" id="tlabMethods"></div>
+            </div>
+            <div class="tlab-group">
+                <h3>2、输入大底号码</h3>
+                <p class="tlab-tip">每注号码之间用空格或逗号分隔{if condition="$isDigit"}，也可在下方按百、十、个位定位选号{/if}。</p>
+                <textarea id="tlabBase" class="tlab-textarea" rows="4" placeholder="{if condition="$isDigit"}例如：321 345 678 890{else /}例如：01 05 09 12 18 23 33{/if}"></textarea>
+                {if condition="$isDigit"}
+                <div class="tlab-positions" id="tlabPositions">
+                    <div class="tlab-pos-row"><span>百位</span><div class="tlab-balls" data-pos="0"></div></div>
+                    <div class="tlab-pos-row"><span>十位</span><div class="tlab-balls" data-pos="1"></div></div>
+                    <div class="tlab-pos-row"><span>个位</span><div class="tlab-balls" data-pos="2"></div></div>
+                </div>
+                {/if}
+            </div>
+            <div class="tlab-group">
+                <h3>3、选择过滤条件</h3>
+                <div class="tlab-filters" id="tlabFilters"></div>
+            </div>
+            <div class="tlab-actions">
+                <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始缩水</button>
+                <button type="button" class="tlab-btn" id="tlabReset">重置条件</button>
+            </div>
+            {/if}
+
+            {if condition="$toolCode eq 'calculate'"}
+            <!-- 对标站 niucai.cz89.com/tool 奖金计算器排版：彩种 / 玩法 / 期次 → 开奖号码 → 投注个数与命中个数 → 计算奖金 -->
+            <div class="tlab-calc-filter">
+                <label class="tlab-calc-field"><span>选择彩种</span>
+                    <select id="tlabCalcLottery" class="tlab-select"></select>
+                </label>
+                <label class="tlab-calc-field"><span>选择期次</span>
+                    <select id="tlabCalcPeriod" class="tlab-select"></select>
+                </label>
+            </div>
+            <div class="tlab-calc-open">
+                <h3 class="tlab-calc-subtitle">开奖号码</h3>
+                <div class="tlab-numbers" id="tlabCalcOpenNums"></div>
+            </div>
+            <div class="tlab-group">
+                <h3>投注个数 / 命中个数</h3>
+                <div class="tlab-calc-playtabs" id="tlabCalcPlays"></div>
+                <div class="tlab-calc-counts" id="tlabCalcCounts"></div>
+                <label class="tlab-label">投注倍数 <input type="number" id="tlabCalcMultiple" class="tlab-input tlab-input-sm" value="1" min="1" max="1000" /></label>
+                <div class="tlab-actions">
+                    <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">计算奖金</button>
+                </div>
+            </div>
+            <details class="tlab-calc-advanced">
+                <summary>按具体号码精确计算（展开后输入完整号码与开奖号）</summary>
+                <div class="tlab-group">
+                    <p class="tlab-tip">精确模式按投注号码与开奖号逐注核对，与上方组合计算互不影响。</p>
+                    <input type="text" id="tlabNumbers" class="tlab-input" placeholder="请输入投注号码" />
+                    {if condition="!$isDigit"}
+                    <p class="tlab-tip" style="margin-top:8px">特别区号码（{$lottery.special_name}）</p>
+                    <input type="text" id="tlabSpecial" class="tlab-input" placeholder="如 09；大乐透输入2个，如 05 12" />
+                    {/if}
+                    <p class="tlab-tip" style="margin-top:8px">开奖号码（留空则取最新一期开奖号）</p>
+                    <input type="text" id="tlabOpen" class="tlab-input" placeholder="{if condition="$isDigit"}如 568{else /}如 01 05 09 12 18 23 + 09{/if}" />
+                    <label class="tlab-label">投注倍数 <input type="number" id="tlabMultiple" class="tlab-input tlab-input-sm" value="1" min="1" max="1000" /></label>
+                    <label class="tlab-label">投注注数 <input type="number" id="tlabCount" class="tlab-input tlab-input-sm" value="1" min="1" max="100" /></label>
+                    <div class="tlab-actions"><button type="button" class="tlab-btn" id="tlabRunExact">按号码计算</button></div>
+                </div>
+            </details>
+            {/if}
+
+            {if condition="$toolCode eq 'mock-select'"}
+            <div class="tlab-group">
+                <h3>机选注数</h3>
+                <div class="tlab-quick-count" id="tlabCounts">
+                    <button type="button" class="tlab-count is-on" data-count="1">机选1注</button>
+                    <button type="button" class="tlab-count" data-count="5">机选5注</button>
+                    <button type="button" class="tlab-count" data-count="10">机选10注</button>
+                </div>
+            </div>
+            <div class="tlab-actions">
+                <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始选号</button>
+            </div>
+            {/if}
+
+            {if condition="$toolCode eq 'ac-calculate'"}
+            <div class="tlab-group">
+                <h3>请选择号码（{$lottery.name}）</h3>
+                <p class="tlab-tip">按对标站口径选满 {$lottery.pick} 个号码：AC 值 = 两两不同正差值的个数 -（号码数 - 1）。号码也可在下方输入框中手动填写，空格或逗号分隔。</p>
+                <input type="text" id="tlabNumbers" class="tlab-input" placeholder="例如：01 05 09 12 18 23 33" />
+                <p class="tlab-ac-count" id="tlabAcCount">已选 0 / {$lottery.pick} 个</p>
+            </div>
+            <div class="tlab-actions"><button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始计算</button></div>
+            {/if}
+
+            {if condition="$toolCode eq 'history-same'"}
+            <!-- 对标站 niucai.cz89.com/tool 历史同期查询：输入需要查询的期号 → 统计大表 -->
+            <div class="tlab-group">
+                <h3>输入需要查询的期号</h3>
+                <p class="tlab-tip">{$lottery.name}期号，5-8 位数字，如 {$latestIssue|default='2026001'}。</p>
+                <div class="tlab-row">
+                    <label class="tlab-label tlab-label-grow">期号 <input type="text" inputmode="numeric" id="tlabPeriod" class="tlab-input" value="{$latestIssue|default=''}" placeholder="如 2026001" maxlength="8" /></label>
+                </div>
+            </div>
+            <div class="tlab-actions"><button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始查询</button></div>
+            <details class="tlab-calc-advanced">
+                <summary>按同月日查询（兼容旧口径）</summary>
+                <div class="tlab-row">
+                    <label class="tlab-label">月 <input type="number" id="tlabMonth" class="tlab-input tlab-input-sm" value="1" min="1" max="12" /></label>
+                    <label class="tlab-label">日 <input type="number" id="tlabDay" class="tlab-input tlab-input-sm" value="1" min="1" max="31" /></label>
+                    <label class="tlab-label">近 <input type="number" id="tlabYears" class="tlab-input tlab-input-sm" value="10" min="1" max="30" /> 年</label>
+                </div>
+            </details>
+            {/if}
+
+            {if condition="$toolCode eq 'history-award'"}
+            <div class="tlab-group">
+                <h3>输入对比号码</h3>
+                <p class="tlab-tip">号码之间用空格分隔。</p>
+                <input type="text" id="tlabNumbers" class="tlab-input" placeholder="例如：01 05 09 12 18 23" />
+                <label class="tlab-label">对比期数 <input type="number" id="tlabPeriods" class="tlab-input tlab-input-sm" value="30" min="5" max="1000" /></label>
+            </div>
+            <div class="tlab-actions"><button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始对比</button></div>
+            {/if}
+
+            {if condition="$toolCode eq 'no-yet-search'"}
+            <!-- 对标站 niucai.cz89.com/tool 未出号查询：起止期号 → 未开出号码组合 -->
+            <div class="tlab-group">
+                <h3>输入查询期号范围</h3>
+                <p class="tlab-tip">按起止期号查询该区间内未开出的号码组合（{$lottery.name}）。</p>
+                <div class="tlab-row">
+                    <label class="tlab-label tlab-label-grow">从 <input type="text" inputmode="numeric" id="tlabFrom" class="tlab-input" value="{$latestIssue|default=''}" placeholder="如 {$latestIssue|default='2026001'}" maxlength="8" /></label>
+                    <label class="tlab-label tlab-label-grow">到 <input type="text" inputmode="numeric" id="tlabTo" class="tlab-input" value="{$latestIssue|default=''}" placeholder="如 {$latestIssue|default='2026001'}" maxlength="8" /></label>
+                </div>
+            </div>
+            <div class="tlab-actions">
+                <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始查询</button>
+                <button type="button" class="tlab-btn" id="tlabReset">重置</button>
+            </div>
+            <details class="tlab-calc-advanced">
+                <summary>按最近期数查询（兼容旧口径）</summary>
+                <div class="tlab-row">
+                    <label class="tlab-label">统计期数 <input type="number" id="tlabPeriods" class="tlab-input tlab-input-sm" value="30" min="5" max="1000" /></label>
+                </div>
+                <div class="tlab-quick-count" id="tlabDigitScopes">
+                    <button type="button" class="tlab-count is-on" data-digits="1">单个号码</button>
+                    <button type="button" class="tlab-count" data-digits="3">三位组合</button>
+                </div>
+            </details>
+            {/if}
+
+            {if condition="$toolCode eq 'top-end'"}
+            <div class="tlab-group">
+                <h3>1、选择龙头（开奖红球中的最小号）</h3>
+                <p class="tlab-tip">龙头：开奖号码从小到大排序中的第一个号码。最多选 5 个，1-33。</p>
+                <div class="tlab-balls tlab-balls-pick" id="tlabHeadBalls"></div>
+            </div>
+            <div class="tlab-group">
+                <h3>2、选择凤尾（开奖红球中的最大号）</h3>
+                <p class="tlab-tip">凤尾：开奖号码从小到大排序中的最后一个号码。最多选 5 个，1-33。</p>
+                <div class="tlab-balls tlab-balls-pick" id="tlabTailBalls"></div>
+            </div>
+            <div class="tlab-group">
+                <h3>3、查询范围</h3>
+                <div class="tlab-quick-count" id="tlabRangeTabs">
+                    <button type="button" class="tlab-count is-on" data-range="all">所有数据</button>
+                    <button type="button" class="tlab-count" data-range="365">最近365期</button>
+                    <button type="button" class="tlab-count" data-range="define">自定义期号</button>
+                </div>
+                <div class="tlab-range-custom" id="tlabRangeCustom">
+                    <label class="tlab-label">从 <input type="text" id="tlabFrom" class="tlab-input tlab-input-sm" placeholder="如 2026001" /></label>
+                    <label class="tlab-label">到 <input type="text" id="tlabTo" class="tlab-input tlab-input-sm" placeholder="如 2026131" /></label>
+                </div>
+            </div>
+            <div class="tlab-actions">
+                <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始查询</button>
+                <button type="button" class="tlab-btn" id="tlabReset">重置选号</button>
+            </div>
+            {/if}
+
+            {if condition="$toolCode eq 'follow'"}
+            <!-- 跟随分析：对标 niucai.cz89.com/tool 的「选号 + 分析范围 + 跟随表 + 下钻详情」四段式 -->
+            <div class="tlab-group">
+                <h3>1、选择开奖号码</h3>
+                <div class="tlab-follow-mode" id="tlabFollowMode"></div>
+                <div class="tlab-follow-origin" id="tlabFollowOrigin"></div>
+                <div class="tlab-follow-zones" id="tlabFollowZones"></div>
+                <p class="tlab-ac-count" id="tlabFollowCount">已选 0 个</p>
+            </div>
+            <div class="tlab-group">
+                <h3>2、分析的历史数据范围</h3>
+                <div class="tlab-quick-count" id="tlabFollowRangeTabs">
+                    <button type="button" class="tlab-count is-on" data-range="all">所有数据</button>
+                    <button type="button" class="tlab-count" data-range="100">最近100期</button>
+                    <button type="button" class="tlab-count" data-range="define">自定义</button>
+                </div>
+                <div class="tlab-follow-range" id="tlabFollowRangeWrap">
+                    <label class="tlab-label">最近 <select id="tlabFollowRangeSelect" class="tlab-select tlab-select-sm"></select> 期</label>
+                </div>
+                <div class="tlab-range-custom" id="tlabRangeCustom">
+                    <label class="tlab-label">从 <select id="tlabFrom" class="tlab-select tlab-select-sm"></select></label>
+                    <label class="tlab-label">到 <select id="tlabTo" class="tlab-select tlab-select-sm"></select></label>
+                </div>
+            </div>
+            <div class="tlab-actions">
+                <button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始分析</button>
+                <button type="button" class="tlab-btn" id="tlabFollowReset">重置选号</button>
+            </div>
+            <p class="tlab-tip tlab-follow-note">跟随分析是对指定开奖号码（一般为最新开奖号码）中每个数字在以往开奖历史数据中跟随数字的次数统计后次数大于 0 的数字集合。跟随法指的是当一个数字出现在中奖号码中，另一个数字就会出现在下一期中奖号码中，称后一个号码为前一个号码的跟随号。</p>
+            {/if}
+
+            {if condition="$toolCode eq 'omits'"}
+            <div class="tlab-group">
+                <h3>分析期数</h3>
+                <div class="tlab-quick-count" id="tlabPeriodOptions">
+                    <button type="button" class="tlab-count" data-periods="30">最近30期</button>
+                    <button type="button" class="tlab-count is-on" data-periods="100">最近100期</button>
+                    <button type="button" class="tlab-count" data-periods="365">最近365期</button>
+                </div>
+            </div>
+            <div class="tlab-actions"><button type="button" class="tlab-btn tlab-btn-primary" id="tlabRun">开始分析</button></div>
+            {/if}
+
+        </div>
+
+        <div class="tool-lab-result" id="tlabResult">
+            <div class="tlab-empty">请设置条件后点击计算，结果将在此显示</div>
+        </div>
+    </div>
+</div>

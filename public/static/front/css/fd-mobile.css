@@ -1,0 +1,2235 @@
+/* ============================================================
+   独立移动端站点样式 fd-mobile.css | 2026-11-18a
+   ------------------------------------------------------------
+   作用域：仅 html[data-fd-mobile="1"]（/m/* 独立布局），PC 站零影响。
+   设计语言延续 PC 站的卡片/圆角/主色体系，但采用单栏行式布局与
+   底部 Dock 交互，覆盖 320px-768px 手机与平板。
+   仅依赖 style.css 的 reset 与 font_web.css 图标，不加载 PC 宽屏层。
+   ============================================================ */
+
+/* ---------- 2026-11-20 手机端延续 PC 全站配色（福彩品牌红） ----------
+   PC 端令牌定义在 fd-header-refine.css / fd-color-red.css 的 min-width:1024px 内，
+   独立移动站不加载这两层，故在此按同值补齐；移动端任何强调色一律走令牌。 */
+html[data-fd-mobile="1"] {
+    --fd-ref-primary: #c8102e;
+    --fd-ref-bar-bg: linear-gradient(180deg, #d2122e 0%, #b80d26 100%);
+    --fd-ref-active: #8f0a1d;
+    --fd-ref-hover: #e01f3a;
+    --fd-ref-soft: #fff0f2;
+    --fd-ref-line: #f3c9d0;
+    --fd-ref-bar-hi: #e02642;
+    --fd-ref-bar-lo: #a30d24;
+    --fd-ref-ink: #333333;
+    --fd-ref-muted: #666666;
+    --fd-accent: var(--fd-ref-primary);
+    --fd-accent-ink: var(--fd-ref-active);
+    --fd-accent-soft: var(--fd-ref-soft);
+    --fu-accent: var(--fd-ref-primary);
+    --fu-accent-ink: var(--fd-ref-active);
+    --fu-accent-soft: var(--fd-ref-soft);
+    --fu-accent-grad: linear-gradient(135deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+    --fc-primary: var(--fd-ref-primary);
+    --fc-panel: #fff;
+    --fc-line: #eceef1;
+    --fc-text-strong: #1f2329;
+    --fc-muted: #909399;
+}
+
+html[data-fd-mobile="1"] {
+    max-width: none;
+    min-width: 320px;
+    margin: 0;
+    background: #f4f5f7;
+}
+
+body.fd-mobile {
+    min-height: 100vh;
+    padding-bottom: 64px;
+    background: #f4f5f7;
+    color: #1f2329;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 全局 reset 覆盖：style.css 的 img{width:100%} 会让 Logo 撑满容器 */
+body.fd-mobile img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+body.fd-mobile a {
+    color: inherit;
+}
+
+/* ---------- 顶部品牌栏 ---------- */
+body.fd-mobile .m-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 52px;
+    padding: 0 14px;
+    background: #fff;
+    border-bottom: 1px solid #ebedf0;
+}
+
+body.fd-mobile .m-logo {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+}
+
+body.fd-mobile .m-logo-img {
+    display: block;
+    max-height: 30px;
+    max-width: 160px;
+    object-fit: contain;
+}
+
+body.fd-mobile .m-switch {
+    flex: none;
+    padding: 4px 10px;
+    border: 1px solid #dcdfe6;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #606266;
+}
+
+/* ---------- 顶部分类导航（横向滚动） ---------- */
+body.fd-mobile .m-nav {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+body.fd-mobile .m-nav::-webkit-scrollbar { display: none; }
+
+body.fd-mobile .m-nav a {
+    flex: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f4f5f7;
+    font-size: 13px;
+    color: #4a4f58;
+    white-space: nowrap;
+}
+body.fd-mobile .m-nav a.is-on,
+body.fd-mobile .m-nav a.m-nav-home {
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-weight: 600;
+}
+
+/* ---------- 内容区 ---------- */
+body.fd-mobile .m-page {
+    padding: 12px;
+}
+
+body.fd-mobile .m-section {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+}
+
+body.fd-mobile .m-section-title {
+    margin-bottom: 10px;
+    padding-left: 8px;
+    border-left: 3px solid var(--fd-ref-primary);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.fd-mobile .m-page-title {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body.fd-mobile .m-meta {
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #909399;
+}
+
+body.fd-mobile .m-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+body.fd-mobile .m-chip-row a {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #f5f7fa;
+    font-size: 12px;
+    color: #5a6270;
+}
+
+/* 行式列表：标题自适应收缩，日期固定宽度，杜绝长标题溢出 */
+body.fd-mobile .m-list { list-style: none; }
+body.fd-mobile .m-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #eef0f2;
+}
+body.fd-mobile .m-list li:last-child { border-bottom: 0; }
+body.fd-mobile .m-list li a {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+}
+body.fd-mobile .m-list li time {
+    flex: none;
+    font-size: 11px;
+    color: #a0a4ac;
+}
+
+/* ---------- 文章页 ---------- */
+body.fd-mobile .m-article,
+body.fd-mobile .m-list-page,
+body.fd-mobile .m-simple,
+body.fd-mobile .m-channel {
+    padding: 14px;
+    background: #fff;
+    border-radius: 12px;
+}
+body.fd-mobile .m-article-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+body.fd-mobile .m-article-meta {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0 12px;
+    font-size: 12px;
+    color: #909399;
+}
+body.fd-mobile .m-article-summary {
+    padding: 10px;
+    background: #f7f8fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #606266;
+}
+body.fd-mobile .m-article-body {
+    margin-top: 12px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+body.fd-mobile .m-article-body img { max-width: 100%; }
+body.fd-mobile .m-empty { padding: 20px 0; text-align: center; color: #a0a4ac; font-size: 13px; }
+
+body.fd-mobile .m-link-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f3;
+}
+body.fd-mobile .m-link-list li:last-child { border-bottom: 0; }
+
+body.fd-mobile .m-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 0;
+    font-size: 13px;
+}
+body.fd-mobile .m-pager a {
+    padding: 6px 14px;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    color: var(--fd-ref-primary);
+}
+
+/* ---------- 底部 Dock ---------- */
+body.fd-mobile .m-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: #fff;
+    border-top: 1px solid #e9ebee;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+body.fd-mobile .m-bottom-nav ul {
+    display: flex;
+    list-style: none;
+}
+body.fd-mobile .m-bottom-nav li { flex: 1; }
+body.fd-mobile .m-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 0 6px;
+    font-size: 11px;
+    color: #7a808b;
+}
+body.fd-mobile .m-bottom-nav a.is-on { color: var(--fd-ref-primary); font-weight: 600; }
+body.fd-mobile .m-bottom-nav .iconfont { font-size: 19px; font-style: normal; }
+
+/* ---------- 页脚 ---------- */
+body.fd-mobile .m-footer {
+    padding: 18px 14px 10px;
+    text-align: center;
+    color: #909399;
+    font-size: 12px;
+}
+body.fd-mobile .m-footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: #606266;
+    font-size: 14px;
+    font-weight: 600;
+}
+body.fd-mobile .m-footer-logo-img { max-height: 24px; max-width: 120px; object-fit: contain; }
+body.fd-mobile .m-footer-slogan { font-size: 11px; font-weight: 400; color: #a0a4ac; }
+
+/* ---------- 平板（600-768px）双列舒展 ---------- */
+@media (min-width: 600px) and (max-width: 768px) {
+    body.fd-mobile .m-page { padding: 16px; }
+    body.fd-mobile .m-home {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    body.fd-mobile .m-section { margin-bottom: 0; }
+}
+
+/* ---------- 小屏（320-359px）紧凑护栏 ---------- */
+@media (max-width: 359px) {
+    body.fd-mobile { font-size: 14px; }
+    body.fd-mobile .m-page { padding: 8px; }
+    body.fd-mobile .m-section { padding: 10px; }
+    body.fd-mobile .m-nav a { padding: 4px 9px; font-size: 12px; }
+    body.fd-mobile .m-logo { font-size: 16px; }
+}
+
+/* ---------- 2026-11-18b 汉堡按钮 + 侧滑导航抽屉（与 PC 站同源交互） ---------- */
+body.fd-mobile .m-header { gap: 8px; }
+body.fd-mobile .m-nav-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--fd-ref-primary);
+    cursor: pointer;
+}
+body.fd-mobile .m-nav-toggle-bars {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+}
+body.fd-mobile .m-nav-toggle-bars i {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+body.fd-mobile.fd-nav-drawer-open { overflow: hidden; }
+
+body.fd-mobile .fd-nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    visibility: hidden;
+    pointer-events: none;
+}
+body.fd-mobile .fd-nav-drawer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+}
+body.fd-mobile .fd-nav-drawer-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 18, 25, .45);
+    opacity: 0;
+    transition: opacity .24s ease;
+}
+body.fd-mobile .fd-nav-drawer.is-open .fd-nav-drawer-mask { opacity: 1; }
+body.fd-mobile .fd-nav-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(320px, 88vw);
+    height: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, .14);
+    transform: translateX(100%);
+    transition: transform .26s ease;
+    overflow-y: auto;
+}
+body.fd-mobile .fd-nav-drawer.is-open .fd-nav-drawer-panel { transform: translateX(0); }
+body.fd-mobile .fd-nav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #eceef1;
+    font-size: 16px;
+}
+body.fd-mobile .fd-nav-drawer-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+body.fd-mobile .fd-nav-drawer-list {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 24px;
+}
+body.fd-mobile .fd-nav-drawer-list a {
+    display: block;
+    padding: 12px 18px;
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, .04);
+}
+body.fd-mobile .fd-nav-drawer-list a.is-on,
+body.fd-mobile .fd-nav-drawer-list a.fd-nav-drawer-home {
+    color: var(--fd-ref-primary);
+    background: var(--fd-ref-soft);
+    font-weight: 600;
+}
+body.fd-mobile .fd-nav-drawer-group-title {
+    display: block;
+    padding: 8px 18px;
+    color: #909399;
+    font-size: 12px;
+    font-weight: 600;
+}
+body.fd-mobile .fd-nav-drawer-group a { padding-left: 30px; font-size: 13px; }
+body.fd-mobile .m-chip-label { align-self: center; font-size: 12px; color: #909399; }
+
+@media (prefers-reduced-motion: reduce) {
+    body.fd-mobile .fd-nav-drawer-mask,
+    body.fd-mobile .fd-nav-drawer-panel { transition: none; }
+}
+
+/* ---------- 2026-11-18c 首页搜索板块 + 文章栏目板块 ---------- */
+body.fd-mobile .m-search {
+    margin: 0 12px 10px;
+}
+body.fd-mobile .m-search form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 5px 0 12px;
+    border: 1px solid #e4e6eb;
+    border-radius: 999px;
+    background: #fff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+body.fd-mobile .m-search form:focus-within {
+    border-color: var(--fd-ref-primary);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, .12);
+}
+body.fd-mobile .m-search form > .iconfont {
+    flex: none;
+    color: #909399;
+    font-size: 16px;
+}
+body.fd-mobile .m-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #1f2329;
+    font-size: 14px;
+}
+body.fd-mobile .m-search button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-size: 13px;
+}
+body.fd-mobile .m-search-inline {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+body.fd-mobile .m-search-inline input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #e4e6eb;
+    border-radius: 8px;
+    background: #fff;
+    outline: 0;
+}
+body.fd-mobile .m-search-inline button {
+    flex: none;
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fd-ref-primary);
+    color: #fff;
+}
+body.fd-mobile .m-article-tags {
+    margin: 12px 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f7f8fa;
+}
+@media (max-width: 359px) {
+    body.fd-mobile .m-search button span { display: none; }
+}
+
+/* ---------- 2026-11-18d 热点阅读 / 工具页宽度 / 图标尺寸同步 ---------- */
+body.fd-mobile .m-list-page .m-hot-box {
+    display: flow-root;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+}
+body.fd-mobile .m-list-page .m-hot-box .m-section-title {
+    margin-bottom: 8px;
+}
+body.fd-mobile .m-list-page .m-hot-box .m-section-title .iconfont {
+    margin-right: 6px;
+    font-size: 15px;
+}
+body.fd-mobile .m-hot-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+body.fd-mobile .m-hot-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 6px 2px;
+    border-bottom: 1px dashed #eef0f2;
+}
+body.fd-mobile .m-hot-list li:last-child { border-bottom: 0; }
+body.fd-mobile .m-hot-list em {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 6px;
+    background: #f5f7fa;
+    color: #909399;
+    font-size: 12px;
+    font-style: normal;
+}
+body.fd-mobile .m-hot-list a {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+}
+body.fd-mobile .m-simple-icon {
+    flex: 0 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: middle;
+}
+body.fd-mobile .m-simple .m-link-list a {
+    display: flex;
+    align-items: center;
+}
+/* 工具页内容板块与顶部同宽 */
+body.fd-mobile.fd-mode-tool .m-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ============================================================
+   2026-11-20 手机端顶部栏 / 导航菜单提质
+   ------------------------------------------------------------
+   参考 niucai.cz89.com 手机版「顶栏标题居中 + 右侧汉堡 + 下拉菜单」形态：
+   · 品牌色不借鉴参考站橙色，一律延续 PC 端 --fd-ref-* 福彩红体系；
+   · 汉堡固定在最右，LOGO 与页面标题分居左侧/正中，三者互不遮挡；
+   · 原侧滑抽屉改为顶部下拉面板，链接同源，交互脚本零改动。
+   ============================================================ */
+body.fd-mobile .m-header {
+    gap: 6px;
+    height: 52px;
+    box-shadow: 0 1px 10px rgba(120, 20, 40, .06);
+}
+body.fd-mobile .m-logo {
+    flex: 0 1 auto;
+    max-width: 36vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--fd-ref-primary);
+}
+body.fd-mobile .m-header-title {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fd-ref-ink);
+    pointer-events: none;
+}
+body.fd-mobile .m-nav-toggle {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    border-color: var(--fd-ref-line);
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] {
+    background: var(--fd-ref-primary);
+    border-color: var(--fd-ref-primary);
+    color: #fff;
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] .m-nav-toggle-bars i:first-child {
+    transform: translateY(3px) rotate(45deg);
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] .m-nav-toggle-bars i:nth-child(2) {
+    opacity: 0;
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] .m-nav-toggle-bars i:last-child {
+    transform: translateY(-3px) rotate(-45deg);
+}
+body.fd-mobile .m-nav-toggle-bars i { transition: transform .2s ease, opacity .2s ease; }
+
+body.fd-mobile .m-nav {
+    position: sticky;
+    top: 52px;
+    z-index: 19;
+    gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--fd-ref-line);
+}
+body.fd-mobile .m-nav a {
+    padding: 6px 13px;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-muted);
+}
+body.fd-mobile .m-nav a.is-on,
+body.fd-mobile .m-nav a.m-nav-home {
+    background: var(--fd-ref-bar-bg);
+    color: #fff;
+}
+
+/* 栏目板块：从正文内抽出，独立贴在导航下方 */
+body.fd-mobile .m-board-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, var(--fd-ref-soft), #fff);
+    border-bottom: 1px solid var(--fd-ref-line);
+}
+body.fd-mobile .m-board-label {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+body.fd-mobile .m-board-scroll {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+body.fd-mobile .m-board-scroll::-webkit-scrollbar { display: none; }
+body.fd-mobile .m-board-scroll a {
+    flex: none;
+    padding: 3px 10px;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fd-ref-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+body.fd-mobile .m-board-scroll a.is-on {
+    border-color: var(--fd-ref-primary);
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-weight: 600;
+}
+
+/* 顶部下拉面板（原侧滑抽屉同 DOM，改为参考站式下拉） */
+body.fd-mobile .fd-nav-drawer-panel {
+    top: 0;
+    right: 8px;
+    left: auto;
+    width: min(360px, 92vw);
+    max-height: calc(100vh - 66px);
+    border-radius: 0 0 14px 14px;
+    transform: translateY(-16px);
+    opacity: 0;
+    transition: transform .24s ease, opacity .2s ease;
+    box-shadow: 0 16px 36px rgba(90, 16, 32, .2);
+}
+body.fd-mobile .fd-nav-drawer.is-open .fd-nav-drawer-panel {
+    transform: translateY(0);
+    opacity: 1;
+}
+body.fd-mobile .fd-nav-drawer-head {
+    padding: 14px 16px;
+    background: var(--fd-ref-bar-bg);
+    color: #fff;
+}
+body.fd-mobile .fd-nav-drawer-head strong { font-size: 15px; }
+body.fd-mobile .fd-nav-drawer-close {
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+}
+body.fd-mobile .fd-nav-drawer-list a.is-on,
+body.fd-mobile .fd-nav-drawer-list a.fd-nav-drawer-home {
+    color: var(--fd-ref-primary);
+    background: var(--fd-ref-soft);
+}
+
+/* ---------- 走势图详情 ---------- */
+body.fd-mobile .m-trend-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+body.fd-mobile .m-trend-toolbar a {
+    padding: 5px 11px;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fd-ref-muted);
+    font-size: 12px;
+}
+body.fd-mobile .m-trend-toolbar a.is-on {
+    border-color: var(--fd-ref-primary);
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-weight: 600;
+}
+body.fd-mobile .m-trend-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+    background: #fff;
+}
+body.fd-mobile .m-trend-table {
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+body.fd-mobile .m-trend-table th,
+body.fd-mobile .m-trend-table td {
+    box-sizing: border-box;
+    height: 30px;
+    padding: 3px 5px;
+    text-align: center;
+    white-space: nowrap;
+    border-right: 1px solid #f1f2f4;
+    border-bottom: 1px solid #f1f2f4;
+}
+body.fd-mobile .m-trend-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-weight: 600;
+}
+body.fd-mobile .m-trend-table .m-trend-issue {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 84px;
+    background: #fff;
+    color: var(--fd-ref-ink);
+    font-weight: 600;
+}
+body.fd-mobile .m-trend-table thead .m-trend-issue { z-index: 3; background: var(--fd-ref-soft); }
+body.fd-mobile .m-trend-table tbody tr:nth-child(even) td { background: #fafafa; }
+body.fd-mobile .m-trend-table tbody tr:nth-child(even) .m-trend-issue { background: #fafafa; }
+body.fd-mobile .m-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+body.fd-mobile .m-ball--red { background: var(--fd-ref-primary); }
+body.fd-mobile .m-ball--blue { background: var(--fd-ref-active); }
+body.fd-mobile .m-ball--gray { background: #9aa0aa; }
+body.fd-mobile .m-trend-chart {
+    height: 220px;
+    margin-top: 10px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+}
+
+/* ---------- 工具列表 / 详情 ---------- */
+body.fd-mobile .m-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+body.fd-mobile .m-tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+    text-decoration: none;
+}
+body.fd-mobile .m-tool-card i {
+    color: var(--fd-ref-primary);
+    font-size: 20px;
+    font-style: normal;
+}
+body.fd-mobile .m-tool-card strong {
+    overflow: hidden;
+    color: var(--fd-ref-ink);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.fd-mobile .m-tool-card span {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--fd-ref-muted);
+    font-size: 11px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* ---------- 开奖结果 ---------- */
+body.fd-mobile .m-kj-card {
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+}
+body.fd-mobile .m-kj-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+body.fd-mobile .m-kj-head strong { font-size: 15px; color: var(--fd-ref-ink); }
+body.fd-mobile .m-kj-issue { font-size: 12px; color: var(--fd-ref-primary); }
+body.fd-mobile .m-kj-balls { display: flex; flex-wrap: wrap; gap: 6px; }
+body.fd-mobile .m-draw-row {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--fd-ref-line);
+}
+body.fd-mobile .m-draw-row .m-kj-head { margin-bottom: 6px; }
+body.fd-mobile .m-draw-row a { color: var(--fd-ref-primary); }
+
+/* ============================================================
+   2026-11-20b 六大移动端优化收口层
+   ------------------------------------------------------------
+   1) 顶栏 / 导航：参考 niucai.cz89.com 手机版「标题居中 + 右上菜单 +
+      带小尖角的下拉面板」形态，颜色一律延续本站 --fd-ref-* 福彩红；
+   2) 栏目板块：开奖 / 走势 / 工具三大板块补齐，选中态走 is-on；
+   3) 走势图详情：同级图表列表 + PC 风格表格卡 / 折线卡各自独立。
+   ============================================================ */
+
+/* ---------- 1. 顶栏：标题居中（LOGO 左 / 汉堡右，三者互不遮挡） ---------- */
+body.fd-mobile .m-header {
+    height: 46px;
+    padding: 0 12px;
+    box-shadow: 0 1px 8px rgba(120, 20, 40, .08);
+}
+body.fd-mobile .m-logo {
+    max-width: 34vw;
+    font-size: 15px;
+    font-weight: 600;
+}
+body.fd-mobile .m-header-title {
+    height: 46px;
+    padding: 0 62px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+body.fd-mobile .m-nav-toggle {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fd-ref-primary);
+    color: #fff;
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] {
+    background: var(--fd-ref-active);
+}
+body.fd-mobile .m-nav {
+    top: 46px;
+    padding: 7px 12px;
+}
+body.fd-mobile .m-nav a {
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 999px;
+}
+body.fd-mobile .m-nav a.is-on,
+body.fd-mobile .m-nav a.m-nav-home {
+    background: var(--fd-ref-bar-bg);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(200, 16, 46, .2);
+}
+
+/* ---------- 2. 下拉菜单面板：参考站深色尖角气泡，配本站品牌红 ---------- */
+body.fd-mobile .fd-nav-drawer-panel {
+    top: 44px;
+    right: 10px;
+    left: auto;
+    width: min(230px, 74vw);
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    border-radius: 10px;
+    background: var(--fd-ref-bar-bg, #8e1428);
+    box-shadow: 0 12px 30px rgba(80, 10, 25, .28);
+}
+body.fd-mobile .fd-nav-drawer-panel::before {
+    position: absolute;
+    top: -7px;
+    right: 14px;
+    width: 0;
+    height: 0;
+    border-right: 7px solid transparent;
+    border-bottom: 8px solid var(--fd-ref-bar-bg, #8e1428);
+    border-left: 7px solid transparent;
+    content: "";
+}
+body.fd-mobile .fd-nav-drawer-head {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, .08);
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+body.fd-mobile .fd-nav-drawer-head strong { font-size: 13px; }
+body.fd-mobile .fd-nav-drawer-list {
+    padding: 4px 0;
+}
+body.fd-mobile .fd-nav-drawer-list a {
+    display: block;
+    padding: 9px 14px;
+    color: rgba(255, 255, 255, .92);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+body.fd-mobile .fd-nav-drawer-list a:last-child { border-bottom: 0; }
+body.fd-mobile .fd-nav-drawer-list a.is-on,
+body.fd-mobile .fd-nav-drawer-list a.fd-nav-drawer-home {
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+}
+body.fd-mobile .fd-nav-drawer-group-title {
+    display: block;
+    padding: 8px 14px 4px;
+    color: rgba(255, 255, 255, .6);
+    font-size: 11px;
+}
+
+/* ---------- 3. 栏目板块：紧凑胶囊条 + 选中态 ---------- */
+body.fd-mobile .m-board-bar {
+    padding: 7px 12px;
+}
+body.fd-mobile .m-board-scroll a {
+    padding: 4px 11px;
+    font-size: 12px;
+}
+body.fd-mobile .m-board-scroll a.is-on {
+    border-color: var(--fd-ref-primary);
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------- 4. 同级走势图列表（只显示当前分组） ---------- */
+body.fd-mobile .m-sibling {
+    margin: 10px 0;
+    padding: 10px 12px 12px;
+    background: #fff;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+}
+body.fd-mobile .m-sibling-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+body.fd-mobile .m-sibling-head strong {
+    color: var(--fd-ref-ink);
+    font-size: 13px;
+}
+body.fd-mobile .m-sibling-head strong::before {
+    display: inline-block;
+    width: 3px;
+    height: 12px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: var(--fd-ref-primary);
+    content: "";
+    vertical-align: -2px;
+}
+body.fd-mobile .m-sibling-head a {
+    color: var(--fd-ref-muted);
+    font-size: 11px;
+}
+body.fd-mobile .m-sibling-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+body.fd-mobile .m-sibling-list a {
+    padding: 5px 10px;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 6px;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+body.fd-mobile .m-sibling-list a.is-on {
+    border-color: var(--fd-ref-primary);
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------- 5. 表格 / 折线各自独立成卡，风格对齐 PC zc-* ---------- */
+body.fd-mobile .m-zc-card {
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 10px;
+}
+body.fd-mobile .m-zc-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: linear-gradient(180deg, var(--fd-ref-soft), #fff);
+    border-bottom: 1px solid var(--fd-ref-line);
+}
+body.fd-mobile .m-zc-card-head h2 {
+    margin: 0;
+    color: var(--fd-ref-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+body.fd-mobile .m-zc-card-head h2::before {
+    display: inline-block;
+    width: 3px;
+    height: 12px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: var(--fd-ref-primary);
+    content: "";
+    vertical-align: -2px;
+}
+body.fd-mobile .m-zc-card-head span {
+    color: var(--fd-ref-muted);
+    font-size: 11px;
+}
+body.fd-mobile .m-zc-table-card .m-trend-scroll {
+    border: 0;
+    border-radius: 0;
+}
+body.fd-mobile .m-trend-table th,
+body.fd-mobile .m-trend-table td {
+    height: 28px;
+    padding: 3px 4px;
+}
+body.fd-mobile .m-trend-table .m-zc-group-row th {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--fd-ref-bar-bg);
+    color: #fff;
+    font-weight: 600;
+}
+body.fd-mobile .m-trend-table .m-zc-col-row th {
+    position: sticky;
+    top: 28px;
+    z-index: 3;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+}
+body.fd-mobile .m-trend-table .m-zc-group-row .m-trend-issue { z-index: 6; }
+body.fd-mobile .m-trend-table .m-zc-col-row .m-trend-issue { z-index: 5; }
+body.fd-mobile .m-trend-table .m-trend-issue {
+    min-width: 76px;
+    left: 0;
+    font-variant-numeric: tabular-nums;
+}
+body.fd-mobile .m-trend-table .m-zc-cell { padding: 2px 3px; }
+body.fd-mobile .m-trend-table .m-zc-cell.is-hit {
+    background: var(--fd-ref-soft);
+}
+body.fd-mobile .m-trend-table .m-omit {
+    color: #b0b5bd;
+    font-size: 11px;
+}
+
+/* 字段契约 / 遗留模型的球与遗漏（PC zchart 类在移动站未加载，此处补齐） */
+body.fd-mobile .m-zc-cell--raw .zc-hit-ball,
+body.fd-mobile .m-zc-cell--raw .ball,
+body.fd-mobile .m-zc-cell--raw .cat-drawn,
+body.fd-mobile .m-zc-cell--raw .red-bg,
+body.fd-mobile .m-zc-cell--raw .gray-bg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 3px;
+    border-radius: 50%;
+    background: var(--fd-ref-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+body.fd-mobile .m-zc-cell--raw .blue-bg,
+body.fd-mobile .m-zc-cell--raw .zc-hit-ball--blue {
+    background: #1d4ed8;
+}
+body.fd-mobile .m-zc-cell--raw .gray-bg { background: #9aa0aa; }
+body.fd-mobile .m-zc-cell--raw .zc-omit-num,
+body.fd-mobile .m-zc-cell--raw .omit {
+    color: #b0b5bd;
+    font-size: 11px;
+}
+body.fd-mobile .m-zc-cell--raw .hit-badge {
+    margin-left: 1px;
+    color: var(--fd-ref-primary);
+    font-size: 9px;
+    vertical-align: super;
+}
+body.fd-mobile .m-zc-hint {
+    margin: 0;
+    padding: 8px 12px;
+    color: var(--fd-ref-muted);
+    font-size: 11px;
+    line-height: 1.5;
+    border-top: 1px solid var(--fd-ref-line);
+}
+body.fd-mobile .m-zc-chart-card .m-trend-chart {
+    height: 240px;
+    margin: 0;
+    padding: 4px 6px 8px;
+    border: 0;
+    border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fd-mobile .m-nav-toggle-bars i,
+    body.fd-mobile .fd-nav-drawer-panel { transition: none; }
+}
+
+/* ============================================================
+   2026-11-20c 手机版五项目标收口层（仅 html[data-fd-mobile="1"]）
+   ------------------------------------------------------------
+   1) 顶栏 / 导航放大提质：沿用牛彩「标题居中 + 右上汉堡 + 尖角气泡」
+      的形态语言，但配色一律沿用本站 --fd-ref-* 福彩红令牌；
+   2) 同级走势图列表改单行横滚，全量输出不截断；
+   3) 栏目板块左侧「栏目」字样移除（DOM 与样式双保险）；
+   4) 走势图表格按 PC zchart 口径重做（#f7f7f7 表头 / 1px 内描边 /
+      22px 行高 / 红蓝球 / 灰阶遗漏 / 期号与表头双向粘滞）；
+   5) 遗漏走势空态给出明确文案，不再整块隐藏。
+   ============================================================ */
+
+/* ---------- 1. 顶栏：更饱满的居中标题 + 品牌渐变底边 ---------- */
+body.fd-mobile .m-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    height: 54px;
+    padding: 0 14px;
+    background: #fff;
+    border-bottom: 0;
+    box-shadow: 0 2px 12px rgba(120, 20, 40, .09);
+}
+body.fd-mobile .m-header::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--fd-ref-bar-bg);
+    content: "";
+}
+body.fd-mobile .m-logo {
+    flex: 0 1 auto;
+    max-width: 32vw;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+body.fd-mobile .m-logo-img { max-height: 32px; }
+body.fd-mobile .m-header-title {
+    height: 54px;
+    padding: 0 74px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+body.fd-mobile .m-nav-toggle {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fd-ref-bar-bg);
+    box-shadow: 0 3px 10px rgba(200, 16, 46, .24);
+    color: #fff;
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] {
+    background: var(--fd-ref-active);
+    box-shadow: 0 2px 6px rgba(143, 10, 29, .3);
+}
+body.fd-mobile .m-nav-toggle-bars { width: 19px; }
+
+/* 顶部分类导航：更大胶囊、整行横滚、吸附对齐 */
+body.fd-mobile .m-nav {
+    top: 54px;
+    z-index: 29;
+    gap: 9px;
+    padding: 9px 12px;
+    background: #fff;
+    scroll-snap-type: x proximity;
+}
+body.fd-mobile .m-nav a {
+    flex: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #f5f6f8;
+    color: #4a4f58;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    scroll-snap-align: start;
+}
+body.fd-mobile .m-nav a.is-on,
+body.fd-mobile .m-nav a.m-nav-home {
+    background: var(--fd-ref-bar-bg);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(200, 16, 46, .22);
+}
+
+/* 下拉气泡：参考站形态 + 本站品牌红，行高更舒展 */
+body.fd-mobile .fd-nav-drawer-panel {
+    top: 50px;
+    right: 12px;
+    width: min(260px, 80vw);
+    max-height: min(72vh, 540px);
+    border-radius: 12px;
+    background: var(--fd-ref-bar-bg);
+    box-shadow: 0 14px 34px rgba(80, 10, 25, .3);
+}
+body.fd-mobile .fd-nav-drawer-panel::before {
+    top: -8px;
+    right: 20px;
+    border-right-width: 8px;
+    border-bottom-width: 9px;
+    border-left-width: 8px;
+    border-bottom-color: var(--fd-ref-bar-bg);
+}
+body.fd-mobile .fd-nav-drawer-list a {
+    padding: 11px 16px;
+    font-size: 14px;
+    line-height: 44px;
+}
+body.fd-mobile .fd-nav-drawer-group-title { padding: 10px 16px 4px; font-size: 12px; }
+
+/* ---------- 2. 同级走势图：单行横滚，全量可见 ---------- */
+body.fd-mobile .m-sibling-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding-bottom: 2px;
+}
+body.fd-mobile .m-sibling-list::-webkit-scrollbar { display: none; }
+body.fd-mobile .m-sibling-list a {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+/* ---------- 3. 栏目板块：彻底不显示左侧「栏目」字样 ---------- */
+body.fd-mobile .m-board-label { display: none !important; }
+body.fd-mobile .m-board-bar { gap: 0; }
+
+/* ---------- 4. 走势表格：对齐 PC zchart 的表格风格 ---------- */
+body.fd-mobile .m-zc-table-card .m-trend-scroll {
+    border: 1px solid #e5e5e5;
+    border-radius: 0;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .04);
+}
+body.fd-mobile .m-trend-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+}
+body.fd-mobile .m-trend-table th,
+body.fd-mobile .m-trend-table td {
+    box-sizing: border-box;
+    height: 22px;
+    padding: 2px !important;
+    border: 0 !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    line-height: 22px;
+}
+body.fd-mobile .m-trend-table .m-zc-group-row th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 24px;
+    background: #f7f7f7;
+    color: #666;
+    font-weight: 700;
+}
+body.fd-mobile .m-trend-table .m-zc-col-row th {
+    position: sticky;
+    top: 24px;
+    z-index: 4;
+    height: 20px;
+    background: #fafafa;
+    color: #666;
+    font-weight: 600;
+}
+body.fd-mobile .m-trend-table thead .m-trend-issue {
+    z-index: 7;
+    background: #f7f7f7 !important;
+    color: #666 !important;
+}
+body.fd-mobile .m-trend-table tbody .m-trend-issue {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    min-width: 68px;
+    background: #fff;
+    color: #333;
+    font-weight: 700;
+}
+body.fd-mobile .m-trend-table tbody tr:nth-child(even) td { background: #f9f9f9; }
+body.fd-mobile .m-trend-table tbody tr:nth-child(even) .m-trend-issue { background: #f9f9f9; }
+body.fd-mobile .m-trend-table .m-zc-cell.is-hit { background: transparent; }
+body.fd-mobile .m-ball {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    line-height: 20px;
+}
+body.fd-mobile .m-ball--red { background: #e74c3c; }
+body.fd-mobile .m-ball--blue { background: #3498db; }
+body.fd-mobile .m-ball--gray { background: #95a5a6; }
+body.fd-mobile .m-omit { color: #999; font-size: 10px; }
+body.fd-mobile .m-zc-cell--raw .zc-hit-ball,
+body.fd-mobile .m-zc-cell--raw .ball,
+body.fd-mobile .m-zc-cell--raw .cat-drawn,
+body.fd-mobile .m-zc-cell--raw .red-bg,
+body.fd-mobile .m-zc-cell--raw .gray-bg {
+    min-width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e74c3c;
+}
+body.fd-mobile .m-zc-cell--raw .blue-bg,
+body.fd-mobile .m-zc-cell--raw .zc-hit-ball--blue { background: #3498db; }
+body.fd-mobile .m-zc-cell--raw .gray-bg { background: #95a5a6; }
+body.fd-mobile .m-zc-cell--raw .zc-omit-num,
+body.fd-mobile .m-zc-cell--raw .omit { color: #999; font-size: 10px; }
+body.fd-mobile .m-zc-cell--raw .hit-badge { color: #c0392b; }
+
+/* ---------- 5. 遗漏走势空态：明确文案，不再整块隐藏 ---------- */
+body.fd-mobile .m-zc-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    color: var(--fd-ref-muted);
+    font-size: 12px;
+}
+
+/* ============================================================
+   收口层 2026-11-20e：顶部+导航直角融合，菜单项仿参考站（接 2026-11-20d）
+   ------------------------------------------------------------
+   1) 板块改用直角：.m-header / .m-nav / 菜单项 / 汉堡 / LOGO 衬底一律
+      border-radius:0，去掉上一版的 14px 底圆角与胶囊菜单项。
+   2) 菜单项仿参考站 menu_list .item：透明底、纯白字、600 字重、项间细分隔线、
+      末项无分隔线；选中态改为白色下划线指示（参考站无选中态，本站补充）。
+   3) 颜色仍全部取既有 --fd-ref-* 令牌（福彩红 #c8102e 体系），未引入新色。
+   4) 作用域仅 html[data-fd-mobile="1"] body.fd-mobile，PC 站零影响。
+   ============================================================ */
+
+/* 1. 顶栏：承接导航共底，居中标题 + 白字白图标（直角） */
+body.fd-mobile .m-header {
+    gap: 8px;
+    height: 54px;
+    padding: 0 12px;
+    border-bottom: 0;
+    border-radius: 0;
+    background: linear-gradient(180deg, #d2122e 0%, var(--fd-ref-primary) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+    color: #fff;
+}
+body.fd-mobile .m-header::after { display: none; }
+body.fd-mobile .m-logo {
+    position: relative;
+    z-index: 1;
+    max-width: 32vw;
+    color: #fff;
+    font-weight: 800;
+}
+body.fd-mobile .m-logo-img {
+    padding: 2px 5px;
+    border-radius: 0;
+    background: rgba(255, 255, 255, .94);
+}
+body.fd-mobile .m-header-title {
+    height: 54px;
+    padding: 0 66px;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+body.fd-mobile .m-nav-toggle {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 0;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    box-shadow: none;
+}
+body.fd-mobile .m-nav-toggle[aria-expanded="true"] {
+    border-color: rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .28);
+    box-shadow: none;
+}
+body.fd-mobile .m-nav-toggle-bars i { background: #fff; }
+
+/* 2. 导航：承接顶栏底色，直角整条；菜单项仿参考站 menu_list 纯文字 + 分隔线 */
+body.fd-mobile .m-nav {
+    top: 54px;
+    z-index: 29;
+    gap: 0;
+    padding: 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-bottom: 0;
+    border-radius: 0;
+    background: var(--fd-ref-primary);
+    box-shadow: 0 8px 20px rgba(120, 10, 30, .22);
+}
+body.fd-mobile .m-nav a {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 11px 13px;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, .82);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: color .18s ease, background .18s ease;
+}
+body.fd-mobile .m-nav a:last-child { border-right: 0; }
+body.fd-mobile .m-nav a.is-on,
+body.fd-mobile .m-nav a.m-nav-home {
+    color: #fff;
+    box-shadow: inset 0 -2px 0 #fff;
+}
+body.fd-mobile .m-nav a:active {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+}
+
+/* 3. 菜单气泡：参考站气泡本就有圆角故保留；颜色仍走本站品牌红渐变 */
+body.fd-mobile .fd-nav-drawer-panel { top: 58px; }
+
+@media (prefers-reduced-motion: reduce) {
+    body.fd-mobile .m-nav a { transition: none; }
+}
+
+/* ============================================================
+   收口层 2026-11-20f：首页项选中态修正（接 2026-11-20e）
+   ------------------------------------------------------------
+   根因：顶部导航/抽屉的「首页」链接为硬编码 .m-nav-home /
+   .fd-nav-drawer-home，而历代收口层都与 .is-on 并列给选中态，
+   导致非首页时首页项也常驻高亮。
+   修复：模板仅在 headerMode=index 时给首页链接输出 is-on；
+   CSS 用 :not(.is-on) 高特异性复位，压过前几版常驻选中规则。
+   作用域仅手机站，PC 站零影响。
+   ============================================================ */
+body.fd-mobile .m-nav a.m-nav-home:not(.is-on) {
+    background: transparent;
+    color: rgba(255, 255, 255, .82);
+    box-shadow: none;
+}
+body.fd-mobile .fd-nav-drawer-list a.fd-nav-drawer-home:not(.is-on) {
+    color: rgba(255, 255, 255, .92);
+    background: transparent;
+}
+
+/* ============================================================
+   收口层 2026-11-21a：手机站顶栏 LOGO 旁品牌标语（接 2026-11-20f）
+   ------------------------------------------------------------
+   文案节点 .m-header-slogan 位于 LOGO 与汉堡之间，沿用红底白字体系：
+   半透明白字 + 1px 竖向分隔线，窄屏优雅省略，不挤压 LOGO 与菜单按钮。
+   作用域仅 body.fd-mobile（独立移动站），PC 模板与 PC CSS 零改动。
+   ============================================================ */
+body.fd-mobile .m-header-slogan {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: 2px;
+    padding-left: 9px;
+    overflow: hidden;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+    color: rgba(255, 255, 255, .86);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .2px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+@media (max-width: 359px) {
+    body.fd-mobile .m-header-slogan {
+        padding-left: 7px;
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+}
+
+/* ---------- 2026-11-21 移动首页：最新开奖 / 为你推荐 / 三列栏目 ---------- */
+body.fd-mobile .m-latest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+body.fd-mobile .m-draw-card {
+    display: block;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #eceef1;
+    border-radius: 8px;
+    background: #fff;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+body.fd-mobile .m-draw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+body.fd-mobile .m-draw-name {
+    color: #303133;
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.fd-mobile .m-draw-issue { color: #a0a4ac; font-size: 11px; white-space: nowrap; }
+body.fd-mobile .m-draw-balls { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; min-height: 18px; }
+body.fd-mobile .m-draw-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 3px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+body.fd-mobile .m-draw-ball.lip-ball-red { background: linear-gradient(160deg, #ff4b58, #e60012); }
+body.fd-mobile .m-draw-ball.lip-ball-blue { background: linear-gradient(160deg, #5aa9f5, #2a82e4); }
+body.fd-mobile .m-draw-empty { color: #a0a4ac; font-size: 11px; }
+body.fd-mobile .m-recommend-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+body.fd-mobile .m-recommend-list li { min-width: 0; }
+body.fd-mobile .m-recommend-list a {
+    display: block;
+    overflow: hidden;
+    padding: 7px 0;
+    border-bottom: 1px dashed #eef0f2;
+    color: #303133;
+    font-size: 13px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.fd-mobile .m-lottery-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
+body.fd-mobile .m-lottery-col { min-width: 0; padding-bottom: 8px; border-bottom: 1px dashed #eef0f2; }
+body.fd-mobile .m-lottery-col:last-child { padding-bottom: 0; border-bottom: 0; }
+body.fd-mobile .m-lottery-col-title {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fd-ref-primary, #9856d9);
+}
+body.fd-mobile .m-lottery-col-title a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   收口层 2026-11-26a：栏目导航分组网格 / 文章翻页与最新内容 /
+   热点阅读独立板块 / 频道子栏目板块 / 走势工具总览
+   ------------------------------------------------------------
+   设计语言：延续手机站品牌红令牌， white paper 卡片 + 细网格线 +
+   数字序号体系；只作用于 body.fd-mobile（独立移动站），PC 桌面零影响。
+   ============================================================ */
+
+/* ---------- 1. 栏目导航：白底分组横线 + 3 列按钮矩阵（简洁大方） ----------
+   排版对标参考图，配色/字体/令牌沿用手机站既有 --fd-ref-* 体系：
+   面板纯白、头部细线、组名黑色加粗后接一条横线、按钮浅描边、绿角标。 */
+body.fd-mobile .fd-nav-drawer-panel {
+    top: 0;
+    right: 0;
+    left: auto;
+    width: min(100vw, 430px);
+    height: auto;
+    max-height: 100vh;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, .16);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+body.fd-mobile .fd-nav-drawer-panel::before { display: none; }
+body.fd-mobile .fd-nav-drawer-head {
+    position: relative;
+    z-index: 1;
+    padding: 13px 16px;
+    border-bottom: 1px solid #dcdfe6;
+    border-radius: 0;
+    background: #fff;
+    color: var(--fd-ref-ink);
+}
+body.fd-mobile .fd-nav-drawer-head strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+}
+body.fd-mobile .fd-drawer-menu-bars {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 14px;
+    height: 11px;
+}
+body.fd-mobile .fd-drawer-menu-bars i { display: block; height: 2px; border-radius: 1px; background: var(--fd-ref-muted); }
+body.fd-mobile .fd-nav-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--fd-ref-muted);
+    font-size: 14px;
+    line-height: 1;
+}
+body.fd-mobile .fd-nav-drawer-close > span:first-child { font-size: 20px; line-height: .8; }
+body.fd-mobile .fd-nav-drawer-list.m-drawer-list {
+    display: block;
+    margin: 0;
+    padding: 2px 16px 26px;
+    border-radius: 0;
+    background: #fff;
+}
+body.fd-mobile .m-drawer-group {
+    padding: 14px 0 13px;
+}
+body.fd-mobile .m-drawer-group-head {
+    margin-bottom: 11px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e4e6eb;
+}
+body.fd-mobile .m-drawer-group-head h3 {
+    margin: 0;
+    color: var(--fd-ref-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+body.fd-mobile .m-drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+body.fd-mobile .m-drawer-list .m-drawer-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 4px;
+    overflow: hidden;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--fd-ref-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+}
+/* 覆写历代「最后一项去掉下边框」规则：工具是每组最后一项，其按钮四边必须完整 */
+body.fd-mobile .fd-nav-drawer-list.m-drawer-list .m-drawer-link {
+    border-bottom: 1px solid #dcdfe6;
+}
+body.fd-mobile .m-drawer-list .m-drawer-link.is-on {
+    border-color: var(--fd-ref-line);
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-weight: 600;
+}
+body.fd-mobile .m-drawer-list .m-drawer-link:active { background: var(--fd-ref-soft); color: var(--fd-ref-primary); }
+body.fd-mobile .m-drawer-list .m-drawer-link.is-new::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-top: 18px solid #2fb578;
+    border-left: 18px solid transparent;
+    content: "";
+}
+body.fd-mobile .m-drawer-list .m-drawer-link.is-new::after {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    color: #fff;
+    content: attr(data-badge);
+    font-size: 8px;
+    line-height: 1;
+}
+@media (max-width: 359px) {
+    body.fd-mobile .m-drawer-grid { gap: 6px; }
+    body.fd-mobile .m-drawer-list .m-drawer-link { font-size: 12px; }
+}
+
+/* ---------- 2. 文章详情：上一篇 / 下一篇 + 最新内容 ---------- */
+body.fd-mobile .m-article-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #eceef1;
+}
+body.fd-mobile .m-article-nav-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 68px;
+    padding: 10px 11px;
+    border: 1px solid #eceef1;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #fff, #fafbfc);
+    text-decoration: none;
+}
+body.fd-mobile .m-article-nav-item.is-prev { border-left: 3px solid var(--fd-ref-primary); align-items: flex-start; }
+body.fd-mobile .m-article-nav-item.is-next { border-right: 3px solid var(--fd-ref-primary); align-items: flex-end; text-align: right; }
+body.fd-mobile .m-article-nav-item.is-placeholder { background: transparent; border-color: transparent; }
+body.fd-mobile .m-article-nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--fd-ref-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+body.fd-mobile .m-article-nav-label .iconfont { font-size: 10px; }
+body.fd-mobile .m-article-nav-item.is-prev .iconfont { transform: rotate(180deg); }
+body.fd-mobile .m-article-nav-title {
+    display: -webkit-box;
+    width: 100%;
+    overflow: hidden;
+    color: #303133;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+body.fd-mobile .m-article-nav-item:active { border-color: var(--fd-ref-line); background: var(--fd-ref-soft); }
+
+body.fd-mobile .m-latest-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+    background: #fff;
+}
+body.fd-mobile .m-latest-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f1f3;
+}
+body.fd-mobile .m-latest-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #1f2329;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+body.fd-mobile .m-latest-spark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fd-ref-primary);
+    box-shadow: 0 0 0 3px var(--fd-ref-soft);
+}
+body.fd-mobile .m-latest-heading p { margin: 3px 0 0 16px; color: #a0a4ac; font-size: 11px; }
+body.fd-mobile .m-latest-more {
+    flex: none;
+    color: var(--fd-ref-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+body.fd-mobile .m-latest-more .iconfont { margin-left: 2px; font-size: 10px; }
+body.fd-mobile .m-latest-list { margin: 4px 0 0; padding: 0; list-style: none; }
+body.fd-mobile .m-latest-list li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 4px;
+    border-bottom: 1px dashed #eef0f2;
+}
+body.fd-mobile .m-latest-list li:last-child { border-bottom: 0; }
+body.fd-mobile .m-latest-list li.is-first {
+    margin: 4px -4px 0;
+    padding-inline: 8px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--fd-ref-soft), rgba(255, 255, 255, 0));
+}
+body.fd-mobile .m-latest-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #f5f7fa;
+    color: #909399;
+    font-size: 11px;
+    font-weight: 700;
+}
+body.fd-mobile .m-latest-list li.is-first .m-latest-index { background: var(--fd-ref-primary); color: #fff; }
+body.fd-mobile .m-latest-list a {
+    min-width: 0;
+    overflow: hidden;
+    color: #303133;
+    font-size: 13.5px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.fd-mobile .m-latest-list time { flex: none; color: #a0a4ac; font-size: 11px; }
+
+/* ---------- 3. 热点阅读：列表页独立板块 ---------- */
+body.fd-mobile .m-hot-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+    background: #fff;
+}
+body.fd-mobile .m-hot-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--fd-ref-soft);
+}
+body.fd-mobile .m-hot-kicker {
+    display: block;
+    margin-bottom: 2px;
+    color: #c0c4cc;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+body.fd-mobile .m-hot-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #1f2329;
+    font-size: 17px;
+    font-weight: 700;
+}
+body.fd-mobile .m-hot-heading h2 .iconfont { color: var(--fd-ref-primary); font-size: 17px; }
+body.fd-mobile .m-hot-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+body.fd-mobile .m-hot-list { display: block; margin: 4px 0 0; padding: 0; list-style: none; }
+body.fd-mobile .m-hot-panel .m-hot-list li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 12px;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 7px 2px;
+    border-bottom: 1px dashed #eef0f2;
+}
+body.fd-mobile .m-hot-panel .m-hot-list li:last-child { border-bottom: 0; }
+body.fd-mobile .m-hot-list em {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #f5f7fa;
+    color: #909399;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+}
+body.fd-mobile .m-hot-list li.is-top em {
+    background: linear-gradient(145deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(200, 16, 46, .2);
+}
+body.fd-mobile .m-hot-list a {
+    min-width: 0;
+    overflow: hidden;
+    color: #303133;
+    font-size: 13.5px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.fd-mobile .m-hot-list li.is-top a { font-weight: 600; }
+body.fd-mobile .m-hot-list li > .iconfont { color: #c8ccd3; font-size: 10px; text-align: right; }
+
+/* ---------- 4. 大栏目：子栏目独立板块 ---------- */
+/* 子栏目已各自成为独立白卡，外层容器回归透明，避免「白卡套白卡」 */
+body.fd-mobile .m-channel { display: block; padding: 0; background: transparent; border-radius: 0; }
+body.fd-mobile .m-channel-plate {
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+    background: #fff;
+}
+body.fd-mobile .m-channel-plate:last-child { margin-bottom: 0; }
+body.fd-mobile .m-channel-plate-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #f0f1f3;
+}
+body.fd-mobile .m-channel-plate-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+body.fd-mobile .m-channel-plate-head h2 a { color: #1f2329; text-decoration: none; }
+body.fd-mobile .m-channel-plate-mark {
+    width: 4px;
+    height: 15px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+}
+body.fd-mobile .m-channel-plate-more {
+    flex: none;
+    color: #909399;
+    font-size: 11px;
+    text-decoration: none;
+}
+body.fd-mobile .m-channel-plate-more .iconfont { margin-left: 2px; font-size: 9px; }
+body.fd-mobile .m-channel-list li.is-lead a { color: var(--fd-ref-primary); font-weight: 700; }
+body.fd-mobile .m-channel-list li.is-lead a::after {
+    margin-left: 6px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--fd-ref-soft);
+    content: "最新";
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: 1px;
+}
+
+body.fd-mobile .m-hub-hero,
+body.fd-mobile .m-hub-card { box-sizing: border-box; }
+body.fd-mobile .m-hub-hero {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 18px 16px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(140, 10, 30, .18);
+}
+body.fd-mobile .m-hub-hero::after {
+    position: absolute;
+    top: -32px;
+    right: -24px;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    content: "";
+}
+body.fd-mobile .m-hub-kicker { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; opacity: .72; }
+body.fd-mobile .m-hub-hero h1 { margin: 5px 0; font-size: 23px; font-weight: 800; letter-spacing: .5px; }
+body.fd-mobile .m-hub-hero p { margin: 0; font-size: 12px; line-height: 1.6; opacity: .9; }
+body.fd-mobile .m-hub-hero-foot { display: flex; align-items: baseline; gap: 5px; margin-top: 12px; font-size: 11px; opacity: .9; }
+body.fd-mobile .m-hub-hero-foot b { font-size: 20px; line-height: 1; }
+body.fd-mobile .m-hub-hero-foot i { width: 1px; height: 11px; margin: 0 4px; background: rgba(255, 255, 255, .4); }
+body.fd-mobile .m-hub-card {
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+    background: #fff;
+}
+body.fd-mobile .m-hub-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+body.fd-mobile .m-hub-ordinal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--fd-ref-soft);
+    color: var(--fd-ref-primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+body.fd-mobile .m-hub-card-title { flex: 1 1 auto; min-width: 0; }
+body.fd-mobile .m-hub-card-title h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+body.fd-mobile .m-hub-card-title h2 a { color: #1f2329; text-decoration: none; }
+body.fd-mobile .m-hub-card-title p { margin: 2px 0 0; color: #a0a4ac; font-size: 11px; }
+body.fd-mobile .m-hub-entry {
+    flex: none;
+    padding: 5px 9px;
+    border: 1px solid var(--fd-ref-line);
+    border-radius: 999px;
+    color: var(--fd-ref-primary);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+body.fd-mobile .m-hub-entry .iconfont { margin-left: 2px; font-size: 9px; }
+body.fd-mobile .m-hub-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+body.fd-mobile .m-hub-links a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px 6px;
+    border: 1px solid #e9eaed;
+    border-radius: 7px;
+    color: #4a4f58;
+    font-size: 11.5px;
+    text-decoration: none;
+}
+body.fd-mobile .m-hub-links a .iconfont { flex: none; color: var(--fd-ref-primary); font-size: 12px; }
+body.fd-mobile .m-hub-links a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.fd-mobile .m-hub-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+body.fd-mobile .m-hub-tools a {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 2px 7px;
+    min-width: 0;
+    padding: 10px 9px;
+    border: 1px solid #e9eaed;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #fff, #fcfcfd);
+    text-decoration: none;
+}
+body.fd-mobile .m-hub-tools a .iconfont { grid-row: 1 / 3; align-self: center; color: var(--fd-ref-primary); font-size: 19px; }
+/* 工具目录图标兜底：后端沿用的 icon-tool/select/calc/chart/date/list 在 font_web 中
+   没有对应字形，手机站映射到已有 iconfont 字形；PC 桌面端零影响。 */
+body.fd-mobile .iconfont.icon-tool::before { content: "\e603"; }
+body.fd-mobile .iconfont.icon-select::before { content: "\e644"; }
+body.fd-mobile .iconfont.icon-calc::before { content: "\e65f"; }
+body.fd-mobile .iconfont.icon-chart::before { content: "\e601"; }
+body.fd-mobile .iconfont.icon-date::before { content: "\e62f"; }
+body.fd-mobile .iconfont.icon-list::before { content: "\e73d"; }
+body.fd-mobile .m-hub-tool-name { color: #303133; font-size: 12.5px; font-weight: 700; }
+body.fd-mobile .m-hub-tools small {
+    grid-column: 2;
+    overflow: hidden;
+    color: #a0a4ac;
+    font-size: 10px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (max-width: 359px) {
+    body.fd-mobile .m-hub-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.fd-mobile .m-hub-tools { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.fd-mobile .m-drawer-list .m-drawer-link { transition: none; }
+}

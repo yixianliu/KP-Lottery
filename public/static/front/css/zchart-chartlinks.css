@@ -1,0 +1,201 @@
+/* ==========================================================================
+   走势图详情页 · 同级走势图导航 + 工具栏导航按钮
+   作用域：.zoushi-chart-page（仅走势图详情页），不影响入口页 / 其它栏目。
+   加载位置：extraCss 最后一位，覆盖 zchart-ref / 3d 复刻层的通用标题栏样式。
+   ========================================================================== */
+
+/* ── 标题栏：只保留同级走势图切换条 ───────────────────────────────── */
+.zoushi-chart-page .zc-header {
+    gap: 10px;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, #fbf8ff 0%, #fff 46%);
+    border-bottom: 1px solid #efe7f7;
+}
+
+.zoushi-chart-page .zc-chart-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #d9c4ec transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+.zoushi-chart-page .zc-chart-nav::-webkit-scrollbar { height: 5px; }
+.zoushi-chart-page .zc-chart-nav::-webkit-scrollbar-track { background: transparent; }
+.zoushi-chart-page .zc-chart-nav::-webkit-scrollbar-thumb {
+    background: #d9c4ec;
+    border-radius: 99px;
+}
+
+.zoushi-chart-page .zc-chart-nav-title {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #9856d9;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+.zoushi-chart-page .zc-chart-nav-title::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .85;
+}
+
+.zoushi-chart-page .zc-chart-nav-group {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zoushi-chart-page .zc-chart-nav-group + .zc-chart-nav-group {
+    padding-left: 12px;
+    border-left: 1px dashed #e6d9f2;
+}
+
+.zoushi-chart-page .zc-chart-nav-label {
+    flex: 0 0 auto;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #f4eefa;
+    color: #7e46c1;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.zoushi-chart-page .zc-chart-nav-link {
+    flex: 0 0 auto;
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #e8e0f0;
+    border-radius: 6px;
+    background: #fff;
+    color: #5c5566;
+    font-size: 12px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    transition: border-color .16s ease, color .16s ease, background-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.zoushi-chart-page .zc-chart-nav-link:hover {
+    border-color: #c9a7e4;
+    background: #fbf8ff;
+    color: #7e46c1;
+    transform: translateY(-1px);
+}
+
+.zoushi-chart-page .zc-chart-nav-link.is-on {
+    border-color: transparent;
+    background: linear-gradient(180deg, #a663e3 0%, #8b49cf 100%);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(152, 86, 217, .28);
+}
+
+.zoushi-chart-page .zc-chart-nav-link.is-on:hover {
+    transform: none;
+    color: #fff;
+}
+
+.zoushi-chart-page .zc-chart-nav-all {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px 4px 12px;
+    border-left: 1px dashed #d9c4ec;
+    color: #7e46c1;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    scroll-snap-align: end;
+}
+
+.zoushi-chart-page .zc-chart-nav-all::after {
+    content: '›';
+    margin-left: 5px;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.zoushi-chart-page .zc-chart-nav-all:hover { color: #5f2f96; }
+
+.zoushi-chart-page .zc-chart-nav-empty {
+    flex: 1;
+    font-size: 12px;
+    color: #999;
+}
+
+/* ── 工具栏：返回 / 首页 / 全屏 与「清空筛选」同级 ─────────────────── */
+.zoushi-chart-page .zoushi-toolbar .toolbar-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 10px;
+    margin: 0;
+    border: 1px solid #e4d7ef;
+    border-radius: 4px;
+    background: #faf7fd;
+    color: #7e46c1;
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.zoushi-chart-page .zoushi-toolbar .toolbar-nav-btn:hover {
+    background: #f1e7fa;
+    border-color: #c9a7e4;
+    color: #5f2f96;
+}
+
+.zoushi-chart-page .zoushi-toolbar .toolbar-nav-btn.is-on,
+.zoushi-chart-page .toolbar-nav-btn.is-on {
+    background: #9856d9;
+    border-color: #9856d9;
+    color: #fff;
+}
+
+/* ── 键盘聚焦可见 ─────────────────────────────────────────────────── */
+.zoushi-chart-page .zc-chart-nav-link:focus-visible,
+.zoushi-chart-page .zc-chart-nav-all:focus-visible,
+.zoushi-chart-page .toolbar-nav-btn:focus-visible {
+    outline: 2px solid #7e46c1;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zoushi-chart-page .zc-chart-nav-link,
+    .zoushi-chart-page .toolbar-nav-btn { transition: none; }
+    .zoushi-chart-page .zc-chart-nav-link:hover { transform: none; }
+}
+
+@media (max-width: 767px) {
+    .zoushi-chart-page .zc-chart-nav { gap: 8px; }
+    .zoushi-chart-page .zc-chart-nav-title { padding: 4px 7px; font-size: 11px; }
+    .zoushi-chart-page .zc-chart-nav-group + .zc-chart-nav-group { padding-left: 8px; }
+    .zoushi-chart-page .zc-chart-nav-link { padding: 3px 7px; font-size: 11.5px; }
+    .zoushi-chart-page .zoushi-toolbar .toolbar-nav-btn { padding: 0 8px; }
+}

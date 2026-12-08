@@ -1,0 +1,22 @@
+# 福多多内容站（app\front，ThinkPHP8 多应用）Nginx 伪静态规则
+#
+# 宝塔面板用法：站点 → 设置 → 伪静态 → 清空原内容 → 粘贴本文件全部内容 → 保存。
+# 必须同时把「运行目录」设为 /public（不是项目根目录）。
+#
+# 为什么需要：/m、/3d.html、/zoushi/3d/tu-fb 等前台路径都不是物理文件/目录，
+# 缺少下面的回退规则时这些路径会由 Nginx 直接返回 404，请求进不到 public/index.php。
+# 本地 phpstudy 的 vhost 已包含等价回退。
+# 注意：若「其它前台页面正常、只有 /m 404」，则本规则不是根因。
+# 先看 /m/ 是否 404 而 /m/index 正常 —— 那是尾斜杠路由缺陷，已在
+# app/front/route/front.php 修复（group 前注册精确的 m/ 完全匹配规则）。
+# 其次再看 config/app.php 的 app_map 是否被后台入口改名写成 ['m' => 'admin']。
+# 详见 tools/check_m_route.php 与 docs/福多多内容站-模块关系与业务流程梳理.md §11.2.3。
+
+location / {
+    try_files $uri $uri/ /index.php?s=$uri&$args;
+}
+
+# 禁止直接下载敏感文件（宝塔默认站点配置通常已含，保留为防御性规则）
+location ~ ^/(\.user\.ini|\.htaccess|\.env|\.git|\.svn) {
+    deny all;
+}

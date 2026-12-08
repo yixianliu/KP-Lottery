@@ -1,0 +1,197 @@
+/* ==========================================================================
+   FilmCms 前台工具板块统一视觉（2026-11-17）
+   作用域：/tools/{code} 与 /tools/{code}/{tool}
+   契约：只使用 --fc-* 设计令牌，不引入任何外部站点样式；
+        与 extra.css 的 .tools-index-page / .tool-tabs 同构，保持全站一致。
+   ========================================================================== */
+
+.fd-mode-tool .tools-index-page{padding:16px 0 32px}
+.fd-mode-tool .tools-index-intro{margin-bottom:18px;padding:18px 20px;border-radius:12px;background:var(--fc-panel, #fff);border:1px solid var(--fc-line, #e8e8ef)}
+.fd-mode-tool .tools-index-intro h1{font-size:22px;line-height:1.4;margin:0 0 6px;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tools-index-intro p{margin:0;font-size:13px;line-height:1.7;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tools-index-page .tools-section{margin-bottom:18px}
+.fd-mode-tool .tools-index-page .tools-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fd-mode-tool .tools-index-page .tools-card-tool{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:10px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.fd-mode-tool .tools-index-page .tools-card-tool:hover{border-color:var(--fc-primary, #4f46e5);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.fd-mode-tool .tools-card-icon{font-size:22px;color:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tools-card-title{font-size:15px;font-weight:700;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tools-card-desc{font-size:12px;line-height:1.6;color:var(--fc-muted, #6b7280)}
+
+/* ---------- 工具工作台 ---------- */
+.fd-mode-tool .tool-lab{padding:14px 0 40px}
+.fd-mode-tool .tool-lab-head{margin-bottom:14px}
+.fd-mode-tool .tool-lab-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tool-lab-title .iconfont{color:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tool-lab-desc{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tool-lab-quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fd-mode-tool .tool-lab-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--fc-panel, #fff);border:1px solid var(--fc-line, #e8e8ef);color:var(--fc-text, #374151);font-size:13px;text-decoration:none;transition:all .18s}
+.fd-mode-tool .tool-lab-chip:hover{border-color:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tool-lab-chip.is-on{background:var(--fc-primary, #4f46e5);border-color:var(--fc-primary, #4f46e5);color:#fff}
+.fd-mode-tool .tool-lab-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.fd-mode-tool .tool-lab-form,.fd-mode-tool .tool-lab-result{background:var(--fc-panel, #fff);border:1px solid var(--fc-line, #e8e8ef);border-radius:12px;padding:18px}
+.fd-mode-tool .tlab-group{margin-bottom:18px}
+.fd-mode-tool .tlab-group h3{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-tip{margin:0 0 8px;font-size:12px;line-height:1.6;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tlab-methods{display:flex;flex-wrap:wrap;gap:8px}
+.fd-mode-tool .tlab-method{min-width:76px;padding:7px 14px;border:1px solid var(--fc-line, #e8e8ef);border-radius:8px;background:var(--fc-bg, #f8f9fc);color:var(--fc-text, #374151);font-size:13px;cursor:pointer;transition:all .18s}
+.fd-mode-tool .tlab-method.is-on{background:var(--fc-primary, #4f46e5);border-color:var(--fc-primary, #4f46e5);color:#fff}
+.fd-mode-tool .tlab-textarea,.fd-mode-tool .tlab-input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--fc-line, #dfe3ec);border-radius:8px;background:var(--fc-bg, #fff);color:var(--fc-text-strong, #1f2430);font-size:13px;line-height:1.6;font-family:inherit}
+.fd-mode-tool .tlab-textarea:focus,.fd-mode-tool .tlab-input:focus{outline:none;border-color:var(--fc-primary, #4f46e5);box-shadow:0 0 0 3px var(--fc-primary-soft, rgba(79,70,229,.12))}
+.fd-mode-tool .tlab-input-sm{width:90px;display:inline-block}
+.fd-mode-tool .tlab-label{display:inline-flex;align-items:center;gap:6px;margin:8px 16px 0 0;font-size:13px;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tlab-row{display:flex;flex-wrap:wrap;gap:6px}
+.fd-mode-tool .tlab-actions{display:flex;gap:10px;margin-top:18px}
+.fd-mode-tool .tlab-btn{padding:9px 20px;border:1px solid var(--fc-line, #dfe3ec);border-radius:8px;background:var(--fc-bg, #fff);color:var(--fc-text, #374151);font-size:14px;cursor:pointer;transition:all .18s}
+.fd-mode-tool .tlab-btn-primary{background:var(--fc-primary, #4f46e5);border-color:var(--fc-primary, #4f46e5);color:#fff}
+.fd-mode-tool .tlab-btn-primary:hover{opacity:.9}
+.fd-mode-tool .tlab-quick-count,.fd-mode-tool .tlab-pos-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.fd-mode-tool .tlab-pos-row>span{width:38px;font-size:13px;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tlab-count{padding:6px 12px;border:1px solid var(--fc-line, #e8e8ef);border-radius:999px;background:var(--fc-bg, #f8f9fc);color:var(--fc-text, #374151);font-size:12px;cursor:pointer}
+.fd-mode-tool .tlab-count.is-on{background:var(--fc-primary, #4f46e5);border-color:var(--fc-primary, #4f46e5);color:#fff}
+.fd-mode-tool .tlab-balls{display:flex;flex-wrap:wrap;gap:6px}
+.fd-mode-tool .tlab-ball{width:28px;height:28px;line-height:26px;text-align:center;border:1px solid var(--fc-line, #e8e8ef);border-radius:50%;background:#fff;color:var(--fc-text, #374151);font-size:12px;cursor:pointer;user-select:none}
+.fd-mode-tool .tlab-ball.is-on{background:var(--fc-primary, #4f46e5);border-color:var(--fc-primary, #4f46e5);color:#fff}
+.fd-mode-tool .tlab-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.fd-mode-tool .tlab-filter{padding:12px;border:1px solid var(--fc-line, #e8e8ef);border-radius:8px}
+.fd-mode-tool .tlab-filter h4{margin:0 0 8px;font-size:13px;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-filter .tlab-tip{margin:-2px 0 8px}
+.fd-mode-tool .tlab-range{display:flex;align-items:center;gap:6px}
+.fd-mode-tool .tlab-range .tlab-input{width:70px}
+.fd-mode-tool .tlab-choices{display:flex;flex-wrap:wrap;gap:6px}
+.fd-mode-tool .tlab-choice{padding:4px 9px;border:1px solid var(--fc-line, #e8e8ef);border-radius:6px;font-size:12px;cursor:pointer;background:#fff;color:var(--fc-text, #374151)}
+.fd-mode-tool .tlab-choice.is-on{border-color:var(--fc-primary, #4f46e5);color:var(--fc-primary, #4f46e5);background:var(--fc-primary-soft, rgba(79,70,229,.08))}
+
+/* ---------- 龙头凤尾查询 ---------- */
+.fd-mode-tool .tlab-balls-pick .tlab-ball{width:30px;height:30px;line-height:28px}
+.fd-mode-tool .tlab-range-custom{display:none;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--fc-line, #e8e8ef)}
+.fd-mode-tool .tlab-range-custom.is-show{display:flex;flex-wrap:wrap}
+.fd-mode-tool .tlab-te-picked{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px;padding:10px 12px;border-radius:8px;background:var(--fc-bg, #f8f9fc)}
+.fd-mode-tool .tlab-te-label{font-size:13px;font-weight:600;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-te-picked .tlab-numbers{margin:0 12px 0 2px}
+.fd-mode-tool .tlab-te-list{max-height:520px;overflow-y:auto;border:1px solid var(--fc-line, #e8e8ef);border-radius:10px}
+.fd-mode-tool .tlab-te-item{padding:10px 12px;border-bottom:1px solid var(--fc-line, #eceefa)}
+.fd-mode-tool .tlab-te-item:last-child{border-bottom:none}
+.fd-mode-tool .tlab-te-issue{font-size:13px;font-weight:600;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-te-date{margin-left:10px;font-size:12px;font-weight:400;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tlab-te-balls{margin-top:8px}
+.fd-mode-tool .tlab-te-balls .tlab-num-red{background:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tlab-te-balls .tlab-num-red.is-hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--fc-primary, #4f46e5);font-weight:700}
+.fd-mode-tool .tlab-te-balls .tlab-num-blue{background:#2f6fed}
+.fd-mode-tool .tlab-te-plus{margin:0 2px;color:var(--fc-muted, #6b7280);font-size:13px;line-height:26px}
+
+/* ---------- 结果区 ---------- */
+.fd-mode-tool .tlab-empty{padding:48px 10px;text-align:center;color:var(--fc-muted, #9ca3af);font-size:13px}
+.fd-mode-tool .tlab-summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.fd-mode-tool .tlab-stat{flex:1;min-width:110px;padding:12px;border-radius:8px;background:var(--fc-bg, #f8f9fc);text-align:center}
+.fd-mode-tool .tlab-stat-value{display:block;font-size:22px;font-weight:700;color:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tlab-stat-label{display:block;margin-top:4px;font-size:12px;color:var(--fc-muted, #6b7280)}
+.fd-mode-tool .tlab-table-wrap{overflow-x:auto;margin-top:10px}
+.fd-mode-tool .tlab-table{width:100%;border-collapse:collapse;font-size:13px}
+.fd-mode-tool .tlab-table th,.fd-mode-tool .tlab-table td{padding:8px 10px;border-bottom:1px solid var(--fc-line, #eceefa);text-align:left;color:var(--fc-text, #374151)}
+.fd-mode-tool .tlab-table th{background:var(--fc-bg, #f8f9fc);font-weight:600;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-numbers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fd-mode-tool .tlab-num{min-width:26px;height:26px;line-height:24px;padding:0 5px;text-align:center;border-radius:50%;background:var(--fc-primary, #4f46e5);color:#fff;font-size:12px}
+.fd-mode-tool .tlab-num.is-gray{background:#e5e7eb;color:#6b7280}
+.fd-mode-tool .tlab-total{margin-top:14px;padding:12px;border-radius:8px;background:var(--fc-primary-soft, rgba(79,70,229,.08));font-size:15px;font-weight:700;color:var(--fc-primary, #4f46e5)}
+.fd-mode-tool .tlab-pick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;margin-bottom:6px;border:1px solid var(--fc-line, #e8e8ef);border-radius:8px}
+.fd-mode-tool .tlab-pick-num{font-size:15px;font-weight:700;letter-spacing:1px;color:var(--fc-text-strong, #1f2430)}
+.fd-mode-tool .tlab-btn-sm{padding:4px 10px;font-size:12px}
+.fd-mode-tool .tlab-cart-bar{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--fc-line, #e8e8ef);flex-wrap:wrap}
+.fd-mode-tool .tlab-cart-count{font-size:13px;color:var(--fc-primary, #4f46e5);font-weight:600;margin-right:auto}
+
+@media (max-width: 991px){
+    .fd-mode-tool .tool-lab-body{grid-template-columns:1fr}
+}
+/* ---------- 2026-11-23 UX 升级：号码点选 / 条件收纳 / 结果分页 ---------- */
+.fd-mode-tool .tlab-ball-picker{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding:10px;border:1px dashed var(--fc-line,#e8e8ef);border-radius:8px;background:var(--fc-bg,#f8f9fc)}
+.fd-mode-tool .tlab-pick-ball{min-width:30px;height:30px;padding:0;border:1px solid var(--fc-line,#dfe3ec);border-radius:50%;background:var(--fc-panel,#fff);color:var(--fc-text,#374151);font-size:12px;cursor:pointer}
+.fd-mode-tool .tlab-pick-ball.is-on{background:var(--fc-primary,#4f46e5);border-color:var(--fc-primary,#4f46e5);color:#fff}
+.fd-mode-tool .tlab-pick-tools{display:flex;gap:8px;margin-top:8px}
+.fd-mode-tool .tlab-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.fd-mode-tool .tlab-filter-count{font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.fd-mode-tool .tlab-pager-info{font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-loading{color:var(--fc-primary,#4f46e5)}
+.fd-mode-tool .tlab-btn:disabled{opacity:.5;cursor:not-allowed}
+.fd-mode-tool .tlab-ac-count{margin:8px 0 0;font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-ac-count.is-ok{color:var(--fc-primary,#4f46e5);font-weight:600}
+
+@media (max-width: 767px){
+    .fd-mode-tool .tools-index-page .tools-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fd-mode-tool .tool-lab-form,.fd-mode-tool .tool-lab-result{padding:14px}
+    .fd-mode-tool .tlab-filters{grid-template-columns:1fr}
+    .fd-mode-tool .tlab-ball-picker{max-height:160px;overflow-y:auto}
+}
+
+/* ---------- 2026-11-23 奖金计算器：对标站排版 + 本站令牌风格 ---------- */
+.fd-mode-tool .tlab-calc-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fd-mode-tool .tlab-calc-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--fc-line,#dfe3ec);border-radius:8px;background:var(--fc-bg,#fff);color:var(--fc-text-strong,#1f2430);font-size:13px;font-family:inherit}
+.fd-mode-tool .tlab-select:focus{outline:none;border-color:var(--fc-primary,#4f46e5);box-shadow:0 0 0 3px var(--fc-primary-soft,rgba(79,70,229,.12))}
+.fd-mode-tool .tlab-calc-open{margin-bottom:16px;padding:12px 14px;border:1px solid var(--fc-line,#e8e8ef);border-radius:10px;background:var(--fc-bg,#f8f9fc)}
+.fd-mode-tool .tlab-calc-subtitle{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-calc-open .tlab-numbers{margin-top:0}
+.fd-mode-tool .tlab-calc-open .tlab-num{background:var(--fc-primary,#4f46e5)}
+.fd-mode-tool .tlab-calc-playtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fd-mode-tool .tlab-calc-play{padding:7px 16px;border:1px solid var(--fc-line,#e8e8ef);border-radius:8px;background:var(--fc-bg,#f8f9fc);color:var(--fc-text,#374151);font-size:13px;cursor:pointer;transition:all .18s}
+.fd-mode-tool .tlab-calc-play.is-on{background:var(--fc-primary,#4f46e5);border-color:var(--fc-primary,#4f46e5);color:#fff}
+.fd-mode-tool .tlab-calc-count-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.fd-mode-tool .tlab-calc-count-label{flex:0 0 62px;padding-top:8px;font-size:13px;font-weight:600;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-calc-count-fields{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.fd-mode-tool .tlab-calc-count-field{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-calc-select{width:auto;min-width:68px;padding:6px 8px}
+.fd-mode-tool .tlab-calc-advanced{margin-top:18px;padding-top:14px;border-top:1px dashed var(--fc-line,#e8e8ef)}
+.fd-mode-tool .tlab-calc-advanced summary{cursor:pointer;font-size:13px;color:var(--fc-primary,#4f46e5)}
+.fd-mode-tool .tlab-calc-advanced .tlab-group{margin-top:14px}
+.fd-mode-tool .tlab-calc-summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.fd-mode-tool .tlab-calc-sum-item{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--fc-line,#e8e8ef);border-radius:8px;background:var(--fc-bg,#f8f9fc);font-size:13px;color:var(--fc-text,#374151)}
+.fd-mode-tool .tlab-calc-sum-item b{font-size:18px;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-calc-sum-item.is-win{border-color:var(--fc-primary,#4f46e5);background:var(--fc-primary-soft,rgba(79,70,229,.08))}
+.fd-mode-tool .tlab-calc-sum-item.is-win b{color:var(--fc-primary,#4f46e5)}
+.fd-mode-tool .tlab-calc-table td:last-child{font-weight:700;color:var(--fc-primary,#4f46e5)}
+.fd-mode-tool .tlab-calc-note{margin-top:10px}
+@media (max-width: 767px){
+    .fd-mode-tool .tlab-calc-filter{grid-template-columns:1fr}
+    .fd-mode-tool .tlab-calc-count-row{flex-direction:column;gap:4px}
+    .fd-mode-tool .tlab-calc-count-label{flex:auto;padding-top:0}
+}
+
+/* ---------- 2026-11-23 跟随分析：沿用 tlab-* / --fc-* 本站令牌风格 ---------- */
+.fd-mode-tool .tlab-follow-mode{margin-bottom:12px}
+.fd-mode-tool .tlab-follow-origin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.fd-mode-tool .tlab-follow-origin-label{font-size:12px;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-follow-zones{display:flex;flex-direction:column;gap:14px}
+.fd-mode-tool .tlab-follow-zone{padding:12px 14px;border:1px solid var(--fc-line,#e8e8ef);border-radius:10px;background:var(--fc-bg,#f8f9fc)}
+.fd-mode-tool .tlab-follow-zone-title{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-follow-range{display:flex;align-items:center;gap:8px;margin-top:10px}
+.fd-mode-tool .tlab-select-sm{width:auto;min-width:96px;padding:5px 8px}
+.fd-mode-tool .tlab-follow-note{margin-top:14px;line-height:1.7}
+.fd-mode-tool .tlab-follow-detail{margin-top:16px}
+.fd-mode-tool .tlab-follow-detail-title{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-follow-table td:last-child{white-space:nowrap}
+@media (max-width: 767px){
+    .fd-mode-tool .tlab-follow-zone{padding:10px}
+    .fd-mode-tool .tlab-follow-zone .tlab-pick-ball{min-width:26px;height:26px;font-size:11px}
+}
+
+/* ---------- 2026-11-23g 历史同期/未出号：对标站排版 + 本站 --fc-* 令牌 ---------- */
+.fd-mode-tool .tlab-label-grow{flex:1 1 200px}
+.fd-mode-tool .tlab-label-grow .tlab-input{width:100%;box-sizing:border-box}
+.fd-mode-tool .tlab-result-title{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-history-table{font-size:12px;white-space:nowrap}
+.fd-mode-tool .tlab-history-table th,.fd-mode-tool .tlab-history-table td{padding:5px 8px;border:1px solid var(--fc-line,#e5e5e5);text-align:center}
+.fd-mode-tool .tlab-history-table thead tr.tlab-hist-grow th{background:var(--fc-bg,#f0f2f7);font-weight:700;color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-history-table thead tr.tlab-hist-sub th{background:var(--fc-bg,#f8f9fc);font-weight:600;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-history-table tbody tr:nth-child(even) td{background:var(--fc-bg,#fafbfd)}
+.fd-mode-tool .tlab-history-table tbody tr:hover td{background:var(--fc-primary-soft,rgba(79,70,229,.06))}
+.fd-mode-tool .tlab-tips{margin-top:14px;padding:12px 14px;border:1px dashed var(--fc-line,#e8e8ef);border-radius:8px;background:var(--fc-bg,#f8f9fc)}
+.fd-mode-tool .tlab-tips .tlab-tip{margin:0 0 6px;font-size:12px;line-height:1.6;color:var(--fc-muted,#6b7280)}
+.fd-mode-tool .tlab-tips .tlab-tip:last-child{margin-bottom:0}
+.fd-mode-tool .tlab-tips .tlab-tip b{color:var(--fc-text-strong,#1f2430)}
+.fd-mode-tool .tlab-noyet .tlab-result-title,.fd-mode-tool .tlab-noyet .tlab-tip{margin-top:10px}
+.fd-mode-tool .tlab-combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:10px;max-height:420px;overflow-y:auto;padding:10px;border:1px solid var(--fc-line,#e8e8ef);border-radius:8px;background:var(--fc-bg,#f8f9fc)}
+.fd-mode-tool .tlab-combo{padding:5px 0;text-align:center;border-radius:6px;background:var(--fc-panel,#fff);color:var(--fc-primary,#4f46e5);font-size:13px;font-weight:700;letter-spacing:1px;border:1px solid var(--fc-line,#e8e8ef)}
+@media (max-width: 767px){
+    .fd-mode-tool .tlab-combo-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}
+    .fd-mode-tool .tlab-history-table{font-size:11px}
+}

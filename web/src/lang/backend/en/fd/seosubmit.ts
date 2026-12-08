@@ -1,0 +1,25 @@
+export default {
+    title: 'SEO Submissions',
+    guide: 'Unfiled domains cannot use filing-gated push APIs. Generate the URL list, submit it manually, then mark the status here.',
+    quickSearch: 'Engine / result / operator',
+    col: {
+        id: { v: { label: 'ID' } },
+        engine: { v: { label: 'Code' } },
+        engine_name: { v: { label: 'Engine' } },
+        submit_type: { v: { label: 'Type' } },
+        url_count: { v: { label: 'URLs' } },
+        result: { v: { label: 'Result' } },
+        status: { v: { label: 'Status' } },
+        operator: { v: { label: 'Operator' } },
+        create_time: { v: { label: 'Submitted' } },
+    },
+    field: {
+        engine: { v: { label: 'Code' } },
+        engine_name: { v: { label: 'Engine' } },
+        submit_type: { v: { label: 'Type' } },
+        url_count: { v: { label: 'URLs' } },
+        result: { v: { label: 'Result' } },
+        status: { v: { label: 'Status' } },
+        operator: { v: { label: 'Operator' } },
+    },
+}

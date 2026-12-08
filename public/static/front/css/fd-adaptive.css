@@ -1,0 +1,347 @@
+/* ==========================================================================
+ | FilmCms 前台 · 全场景自适应适配收口层 (fd-adaptive.css)
+ | --------------------------------------------------------------------------
+ | 说明：
+ |   1. 本文件是「统一收口层」，在 header.html 中最后加载（fd-nav-bottom.css 之后），
+ |      用 html[data-fd-tpl] 前缀把特异性抬到 (0,3,0)+，稳定压过各模板 style.css 与
+ |      公共层规则，且不改动任何既有 CSS 文件（保持 60+ 套模板一致）。
+ |   2. 目标是「移动优先 640px 网格」下的 320px 起步护栏 + 平板(768-991px)细节收窄，
+ |      重点修复：表格横向溢出、分页挤压、图表容器溢出、图片/媒体防溢出、底部菜单安全区。
+ |   3. 铁律：本层只做「收窄 / 防溢出 / 横滚」，绝不改变业务 DOM、权限校验与交互逻辑。
+ |      断点沿用既有体系：320 / 340 / 480 / 600 / 640 / 767 / 991 / 1024px。
+ | ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ | 0. 全局防溢出护栏
+ | --------------------------------------------------------------------------
+ | flex / grid 子项默认 min-width:auto，在窄屏下会被长内容撑破父容器。
+ | 统一把内容根与主要容器 min-width:0，允许子项收缩而非撑破 320px 视口。
+ | -------------------------------------------------------------------------- */
+html[data-fd-tpl] body {
+    min-width: 0;
+}
+
+html[data-fd-tpl] .fd-page,
+html[data-fd-tpl] .site-main,
+html[data-fd-tpl] .index-main,
+html[data-fd-tpl] main,
+html[data-fd-tpl] .header,
+html[data-fd-tpl] .fd-header,
+html[data-fd-tpl] .footer {
+    min-width: 0;
+}
+
+/* 图片 / 媒体 / iframe 一律不可超出容器（防海报、正文截图、嵌入图表撑破 320px） */
+html[data-fd-tpl] img,
+html[data-fd-tpl] video,
+html[data-fd-tpl] canvas,
+html[data-fd-tpl] iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --------------------------------------------------------------------------
+ | 1. 数据表格横向滚动（核心溢出修复）
+ | --------------------------------------------------------------------------
+ | 开奖列表 / 开奖详情的 .fd-table 无 overflow-x 包裹，窄屏下列内容（期号/日期/
+ | 号码球）会撑破视口。方案：在 2 个使用视图（lottery/list.html、lottery/detail.html）
+ | 为 <table class="fd-table"> 加 <div class="fd-table-wrap"> 包裹容器，让容器
+ | overflow-x:auto 横滚，表格本身保持 <table> 语义（不破坏 thead/tbody 渲染）。
+ | 走势图 .zc-scroll 已有横滚，此处只做兜底防溢出。
+ | -------------------------------------------------------------------------- */
+html[data-fd-tpl] .fd-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--lk-radius, 8px);
+    border: 1px solid var(--lk-line, #f0edf5);
+    background: var(--lk-surface, #fff);
+}
+
+/* 表格本体移除边框/圆角/背景（转移到 .fd-table-wrap 承载，防横滚时圆角被裁切），
+   覆盖 fd-lottery.css 对 .fd-table 的 border/radius/background 声明 */
+html[data-fd-tpl] .lottery-list-page .fd-table,
+html[data-fd-tpl] .lottery-detail-page .fd-table {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+html[data-fd-tpl] .fd-table-wrap .fd-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* 表格列内容不换行，保证列对齐，交给横滚 */
+html[data-fd-tpl] .fd-table-wrap .fd-table th,
+html[data-fd-tpl] .fd-table-wrap .fd-table td {
+    white-space: nowrap;
+}
+
+/* 开奖号码球列允许换行（球本身 22px 小元素，换行不破坏行高一致性） */
+html[data-fd-tpl] .lottery-list-page .fd-table-wrap .fd-table td .ll-row-nums,
+html[data-fd-tpl] .lottery-detail-page .fd-table-wrap .fd-table td .ll-row-nums {
+    white-space: normal;
+}
+
+/* 走势图表容器已有 .zc-scroll 横滚，此处确保其包裹层不撑破视口 */
+html[data-fd-tpl] .zc-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------------------------------
+ | 2. ECharts 分析图表容器防溢出
+ | --------------------------------------------------------------------------
+ | ECharts 容器（.zanalysis / .zchart-echarts 等）通常由 JS 读取父宽初始化；
+ | 若父容器无 min-width:0，图表会被撑破。统一加 min-width:0 与 max-width:100%。
+ | -------------------------------------------------------------------------- */
+html[data-fd-tpl] .zanalysis,
+html[data-fd-tpl] .zchart-box,
+html[data-fd-tpl] .echarts-box,
+html[data-fd-tpl] [class*="echart"] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+ | 3. 分页（.page-list）窄屏护栏
+ | --------------------------------------------------------------------------
+ | .page-list{overflow:hidden} 在页码多时会换行但不裁切；这里在极窄屏收紧按钮
+ | 内边距，并允许容器内换行（white-space:normal），保证不溢出。
+ | -------------------------------------------------------------------------- */
+html[data-fd-tpl] .page-list {
+    overflow: visible;
+    white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+ | 4. 导航 / 搜索 / 底部菜单 · 320px 起步护栏
+ | --------------------------------------------------------------------------
+ | 4.1 搜索框条带：收紧内边距，保证 input 不被挤没。
+ | 4.2 底部快捷菜单：5 个入口在 320px 下用更小字号 + 更窄图标，防横向溢出。
+ | -------------------------------------------------------------------------- */
+@media (max-width: 340px) {
+    html[data-fd-tpl] .fd-searchbar {
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+
+    html[data-fd-tpl] .fd-searchbar input {
+        font-size: 13px;
+    }
+
+    /* 底部菜单：5 项均分（ul 已 flex 均分），图标缩小（实际结构 .fd-bottom-nav li a > i + span） */
+    html[data-fd-tpl] .fd-bottom-nav li a {
+        font-size: 10px;
+        padding: 4px 2px;
+    }
+
+    html[data-fd-tpl] .fd-bottom-nav li a i {
+        font-size: 18px;
+    }
+}
+
+/* 4.3 面包屑在极窄屏允许横向滚动（路径长时不换行撑破） */
+@media (max-width: 480px) {
+    html[data-fd-tpl] .fd-breadcrumb {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    html[data-fd-tpl] .fd-breadcrumb::-webkit-scrollbar {
+        display: none;
+    }
+
+    html[data-fd-tpl] .fd-bc-list {
+        flex-wrap: nowrap;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ | 5. 开奖 hero 区（ll-hero）窄屏护栏
+ | --------------------------------------------------------------------------
+ | ll-hero-balls 的 5-7 个号码球在 320px 下会换行（已有 flex-wrap:wrap），
+ | 但 hero-metrics 三格在 340px 以下需收紧间距，防挤压。
+ | -------------------------------------------------------------------------- */
+@media (max-width: 340px) {
+    html[data-fd-tpl] .lottery-list-page .ll-hero-metrics {
+        gap: 8px;
+    }
+
+    html[data-fd-tpl] .lottery-list-page .ll-metric-val {
+        font-size: 20px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ | 6. 工具页（.sjh-filter）窄屏护栏
+ | --------------------------------------------------------------------------
+ | sjh-filter 已 flex-wrap:wrap，但 input 固定 96px 在 320px 下会与按钮挤在
+ | 一行导致布局局促；收窄到让输入框可收缩。
+ | -------------------------------------------------------------------------- */
+@media (max-width: 340px) {
+    html[data-fd-tpl] .sjh-filter input[type="text"],
+    html[data-fd-tpl] .sjh-filter input[type="number"] {
+        width: 80px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ | 7. 平板端(768-991px)与桌面端(992px+)护栏
+ | --------------------------------------------------------------------------
+ | 全站 html 锁 max-width:640px 移动优先，平板/桌面端看到的都是 640px 居中的
+ | 内容网格（html 已 margin:0 auto 居中），因此平板与桌面端布局本质相同，
+ | 无需差异化栅格。此处仅确保 640px 网格在更宽视口下内容不被过度拉伸，
+ | 以及底部 dock 在桌面端保持 640px 居中（fd-nav-bottom.css 已处理）。
+ | -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+ | 9. 尊重系统「减少动态效果」：本收口层不引入任何动效，无需降级。
+ | -------------------------------------------------------------------------- */
+
+/* ==========================================================================
+ | 10. 首页导航 · 移动端「最后两项」分组磁贴优化（2026-11-18）
+ | --------------------------------------------------------------------------
+ | 背景：首页导航前 8 个彩种直显（2 行 × 4 列），最后两项「开奖大厅 / 走势图」
+ |       是父级分组磁贴（is-group）。移动端 4 列栅格下，第 3 行只有这 2 个磁贴、
+ |       右侧空出 2 个空位，形成孤行；且开奖大厅仅 1 个子项、走势图 8 个子项，
+ |       展开手风琴时子项纵向堆叠，窄屏下过长、不美观。
+ | 方案（仅移动端 ≤767px，作用域 html[data-fd-tpl] body.fd-mode-index）：
+ |   · 磁贴栅格改 5 列：8 彩种 + 开奖大厅 + 走势图 = 10 项 = 恰好 2 行，消除孤行空位；
+ |   · 同步收小图标（40→36px）与字号（12.5→12px）、收窄磁贴内距，保证 320px 不挤；
+ |   · 子菜单（走势图 8 项）改为 4 列网格，开奖大厅 1 项整行单链接，紧凑美观；
+ |   · 展开态磁贴跨 5 列整行（grid-column:1 / -1），与子菜单网格对齐。
+ | 铁律：只加移动端覆盖，不改桌面端；不引入新令牌之外的硬编码色；不改 DOM。
+ | ========================================================================== */
+@media (max-width: 767px) {
+    /* 磁贴栅格：4 列，全站 8 个彩种频道恰两行整，无孤行空位
+       （:not([hidden]) 守卫把特异性抬到 (0,5,2)，稳定压过 fd-front-polish 的 (0,4,2) 栅格） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav > ul:not([hidden]) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px 4px;
+    }
+
+    /* 磁贴内距与图标收小，320px 下 5 列不挤（覆盖 fd-front-polish 的 40px/12.5px） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a {
+        padding: 6px 1px 5px;
+        font-size: 12px;
+        gap: 5px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a i {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        border-radius: calc(var(--fd-card-radius, 12px) - 4px);
+    }
+    /* 走势入口描边芯片同步缩水（与彩种实心芯片一致尺寸） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a i.icon-sort {
+        border-width: 1px;
+    }
+
+    /* 展开态分组磁贴：跨 5 列整行，与子菜单网格同宽（覆盖 fd-nav-bottom 的 1 / -1） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open {
+        grid-column: 1 / -1;
+    }
+
+    /* 子菜单面板：改为网格布局，走势图 8 项 = 4 列 × 2 行，紧凑美观 */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        padding: 8px;
+    }
+    /* 开奖大厅仅 1 个子项：占满整行单链接（保持左对齐行内样式） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub li:only-child {
+        grid-column: 1 / -1;
+    }
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub li a {
+        justify-content: center !important;
+        text-align: center;
+        white-space: normal;
+        padding: 7px 6px;
+        font-size: 12.5px;
+    }
+}
+
+/* 320px 极窄护栏：5 列再收小，保证文案不折行、图标不过溢 */
+@media (max-width: 340px) {
+    html[data-fd-tpl] body.fd-mode-index .index-nav > ul {
+        gap: 6px 3px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a i {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .index-nav li a {
+        font-size: 11.5px;
+    }
+}
+
+/* == 2026-11-18 移动端首页导航板块：展开态手风琴精修（P1 突变 / P2 开奖单行 / P3 高度） ==
+   统一根因：fd-nav-bottom.css 移动端 `.is-open .index-nav-sub { display:block !important }`
+   （特异性 0,6,2=602）压过本文件 `.index-nav-sub { display:grid !important }`（0,4,1=401），
+   导致手风琴展开后子菜单退化为「单列纵向堆叠」——开奖大厅 1 子项单行落在左下方（P2）、
+   走势图 8 子项堆成 8 行超高、白底卡片与内容脱节（P3）；展开瞬间磁贴从 1/5 格宽突变为
+   整行宽（P1）。
+   修复：以更高特异性（0,7,2=702 > 602）在 fd-mode-index 下把展开态子菜单复位为 4 列网格
+   （走势图 8 项=2 行×4 列，高度紧凑、白底贴合）；开奖大厅单子项整行居中；展开态磁贴标题
+   由「竖排图标磁贴」收为「横排标题栏」（图标+文案+箭头一行居中），消除 1/5 格→整行 的
+   磁贴「突然放大」跳动。仅动 fd-mode-index 首页，频道页 fd-mode-page 不受影响。 */
+@media (max-width: 767px) {
+    /* P0 默认（未展开）子菜单：恢复隐藏。
+       根因：本文件 §10 的 `.index-nav-sub { display:grid !important }`（0,4,1）与
+       fd-nav-bottom.css 的 `display:none !important`（0,4,1）同特异性，而本文件加载在后
+       → grid 胜出，子菜单默认就显示为网格，导致「开奖公告」默认露在左下方（P2）、
+       磁贴始终带展开面板（P1）。此处以同特异性、更后位置重置为 none，先夺回默认隐藏。 */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub {
+        display: none !important;
+    }
+    /* P3 展开态子菜单：复位 4 列网格（压过 fd-nav-bottom display:block !important，702>602） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > ul.index-nav-sub:not([hidden]) {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-auto-flow: initial !important;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+    /* P2 开奖大厅单子项：整行居中，不再单列落在左下方 */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > ul.index-nav-sub:not([hidden]) li:only-child {
+        grid-column: 1 / -1;
+    }
+    /* P1 展开态磁贴标题：横排「标题栏」，避免竖排图标磁贴被拉宽成「突然放大」 */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > a.index-nav-group-title {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 8px 10px !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    /* 标题栏内图标收小为行内 18px（不再沿用磁贴大图标） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > a.index-nav-group-title > i {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 18px !important;
+        line-height: 18px !important;
+        margin: 0 !important;
+    }
+    /* 箭头跟随文案行内（去掉绝对定位右上角） */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > a.index-nav-group-title > i.index-nav-caret {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        margin-left: 2px !important;
+    }
+    /* 标题栏文案：加粗、居中，作区块标题 */
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open > a.index-nav-group-title > span {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+}

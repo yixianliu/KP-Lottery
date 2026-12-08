@@ -1,0 +1,1048 @@
+/* ============================================================
+   首页顶部与导航精修收口层 fd-home-refine.css | 2026-11-18a
+   ------------------------------------------------------------
+   1) 宽屏下把首页头部 / 导航 / 搜索条统一到同一网格并真正居中
+      （覆盖 fd-front-polish.css 的固定 gutter margin 与历史 float）。
+   2) 导航悬停改为「文字主色 + 细下划线」，去掉背景块与图标反色，简洁大方。
+   3) 顶部 LOGO 右侧「三」按钮 + 侧滑导航抽屉（数据与首页导航同源）。
+   作用域：仅首页 body.fd-mode-index；<1024px 保持原移动优先体系不变。
+   ============================================================ */
+
+/* ---------- 1. 宽屏居中：三块共用同一内容网格 ---------- */
+@media (min-width: 1024px) {
+    html[data-fd-tpl] body.fd-mode-index > .index-header,
+    html[data-fd-tpl] body.fd-mode-index > .index-nav,
+    html[data-fd-tpl] body.fd-mode-index > .index-search-wrap {
+        box-sizing: border-box;
+        width: calc(100% - var(--fd-desktop-gutter) * 2);
+        max-width: var(--fd-desktop-wrap);
+        margin-left: auto !important;
+        margin-right: auto !important;
+        float: none !important;
+    }
+
+    html[data-fd-tpl] body.fd-mode-index .index-header {
+        position: relative;
+        text-align: center;
+    }
+
+    /* 搜索框占满卡片内宽，与板块宽度严格一致 */
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+/* ---------- 2. 顶部 LOGO 右侧「三」按钮 ---------- */
+html[data-fd-tpl] body.fd-mode-index .index-header {
+    position: relative;
+}
+
+.index-nav-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--fd-border, #e4e6eb);
+    border-radius: 999px;
+    background: var(--fd-surface, #fff);
+    color: var(--fd-accent, #2563eb);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease;
+}
+.index-nav-toggle:hover {
+    border-color: var(--fd-accent, #2563eb);
+    background: var(--fd-accent-soft, #eef3ff);
+}
+.index-nav-toggle:focus-visible {
+    outline: 2px solid var(--fd-accent, #2563eb);
+    outline-offset: 2px;
+}
+.index-nav-toggle-bars {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.index-nav-toggle-bars i {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+/* ---------- 3. 侧滑导航抽屉 ---------- */
+.fd-nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    visibility: hidden;
+    pointer-events: none;
+}
+.fd-nav-drawer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+}
+.fd-nav-drawer-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 18, 25, .45);
+    opacity: 0;
+    transition: opacity .24s ease;
+}
+.fd-nav-drawer.is-open .fd-nav-drawer-mask {
+    opacity: 1;
+}
+.fd-nav-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(340px, 86vw);
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--fd-surface, #fff);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, .14);
+    transform: translateX(100%);
+    transition: transform .26s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.fd-nav-drawer.is-open .fd-nav-drawer-panel {
+    transform: translateX(0);
+}
+.fd-nav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--fd-border, #eceef1);
+    font-size: 16px;
+}
+.fd-nav-drawer-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fd-accent-soft, #eef3ff);
+    color: var(--fd-accent, #2563eb);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.fd-nav-drawer-list {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 24px;
+}
+.fd-nav-drawer-list a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--fd-text, #333);
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, .04);
+}
+.fd-nav-drawer-list a:hover,
+.fd-nav-drawer-list a.is-on {
+    color: var(--fd-accent, #2563eb);
+    background: var(--fd-accent-soft, #eef3ff);
+    font-weight: 600;
+}
+.fd-nav-drawer-list a.fd-nav-drawer-home {
+    color: var(--fd-accent, #2563eb);
+    font-weight: 600;
+}
+.fd-nav-drawer-group {
+    padding: 10px 0 4px;
+}
+.fd-nav-drawer-group-title {
+    display: block;
+    padding: 6px 20px;
+    color: var(--fd-muted, #909399);
+    font-size: 12px;
+    font-weight: 600;
+}
+.fd-nav-drawer-group a {
+    padding-left: 32px;
+    font-size: 13px;
+}
+.fd-nav-drawer-open {
+    overflow: hidden;
+}
+
+/* ---------- 4. 简洁悬停：文字主色 + 细下划线，图标不反色 ---------- */
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--fd-accent, #2563eb);
+}
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover i,
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover i.icon-sort {
+    background: var(--fd-accent-soft, #eef3ff);
+    color: var(--fd-accent, #2563eb);
+}
+html[data-fd-tpl] body.fd-mode-index .index-nav li a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+/* 选中项悬停时保持实心态，不被上面的透明规则冲掉 */
+html[data-fd-tpl] body.fd-mode-index .index-nav li a.active:hover {
+    background: var(--fd-accent, #2563eb);
+    color: #fff;
+}
+html[data-fd-tpl] body.fd-mode-index .index-nav li a.active:hover span {
+    text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fd-nav-drawer-mask,
+    .fd-nav-drawer-panel {
+        transition: none;
+    }
+}
+
+/* ---------- 5. 首页搜索板块升级：等宽卡片 + 胶囊输入 + 聚焦反馈 ---------- */
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap {
+    padding: 14px 16px 16px;
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 6px 0 14px;
+    border: 1px solid var(--fd-border, #e4e6eb);
+    border-radius: 999px;
+    background: var(--fd-bg, #f7f8fa);
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search form:focus-within {
+    border-color: var(--fd-accent, #2563eb);
+    background: var(--fd-surface, #fff);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fd-accent, #2563eb) 14%, transparent);
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fd-text, #333);
+    font-size: 14px;
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search input::placeholder {
+    color: var(--fd-muted, #a0a4ac);
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fd-accent, #2563eb);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: filter .18s ease, transform .18s ease;
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button:hover {
+    filter: brightness(1.06);
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button:active {
+    transform: scale(.98);
+}
+html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button .iconfont {
+    font-size: 16px;
+}
+
+@media (max-width: 767px) {
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap { padding: 12px; }
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search form { height: 42px; }
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search form,
+    html[data-fd-tpl] body.fd-mode-index .index-search-wrap .search button {
+        transition: none;
+    }
+}
+
+/* ============================================================
+   6. 首页内容板块改版（2026-11-21）
+   ------------------------------------------------------------
+   ① 今日更新 + 推荐阅读 合并为「最新开奖」：全彩种最新号码两列卡片；
+   ② 本月热点 改为「为你推荐」：参考 cz89 的纯文字关键词入口；
+   ③ 彩种栏目改为三个子栏目各一列，延续本站主题令牌配色。
+   作用域：仅 body.fd-mode-index。标题选择器带 .list-box 类以压过
+   fd-pc-small.css 在 <=1023px 下的同特异性标题规则。
+   ============================================================ */
+.fd-home-section {
+    margin: 0 0 12px;
+    background: var(--fd-surface, #fff);
+    border: 1px solid var(--fd-border, #eee);
+    border-radius: var(--fd-radius, 10px);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.fd-home-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--fd-border, #eee);
+    box-sizing: border-box;
+}
+.fd-home-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--fd-text, #333);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.fd-home-head h2::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--fd-accent, #9856d9);
+}
+.fd-home-head a {
+    flex: none;
+    color: var(--fd-accent, #9856d9);
+    font-size: 12px;
+    text-decoration: none;
+}
+.fd-home-head a:hover { text-decoration: underline; }
+
+/* 顶部两板块同一行：最新开奖 2/3 + 为你推荐 1/3 */
+.fd-home-top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+.fd-home-top > .fd-home-section { margin-bottom: 0; }
+.fd-home-top > .fd-home-section:only-child { grid-column: 1 / -1; }
+.fd-home-top .fd-draw-grid { gap: 10px; padding: 12px; align-content: start; }
+.fd-home-top .fd-recommend-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 14px 12px;
+}
+.fd-home-top .fd-recommend-list a { padding: 6px 0; }
+
+/* ① 最新开奖：两列号码卡 */
+.fd-draw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 14px 14px;
+}
+.fd-draw-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--fd-border, #eee);
+    border-radius: 8px;
+    background: var(--fd-surface, #fff);
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.fd-draw-card:hover {
+    border-color: var(--fd-accent, #9856d9);
+    box-shadow: 0 6px 18px -12px var(--fd-accent, #9856d9);
+    transform: translateY(-1px);
+}
+/* 整卡覆盖链接在下层，文字与快捷入口在上层，互不遮挡 */
+.fd-draw-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.fd-draw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 2; pointer-events: none; }
+.fd-draw-head a { pointer-events: auto; }
+.fd-draw-name { color: var(--fd-text, #333); font-size: 14px; font-weight: 700; text-decoration: none; }
+.fd-draw-issue { color: var(--fd-muted, #989898); font-size: 12px; white-space: nowrap; }
+.fd-draw-balls { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 24px; margin-top: 8px; color: inherit; text-decoration: none; position: relative; z-index: 2; }
+/* 期号旁的时间 / 快捷入口默认不渲染，仅 PC 收口层放开 */
+.fd-draw-time,
+.fd-draw-link { display: none; }
+.fd-draw-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.fd-draw-ball.lip-ball-red { background: linear-gradient(160deg, #ff4b58, #e60012); }
+.fd-draw-ball.lip-ball-blue { background: linear-gradient(160deg, #5aa9f5, #2a82e4); }
+.fd-draw-empty { color: var(--fd-muted, #999); font-size: 12px; }
+
+/* ② 为你推荐：纯文字关键词入口 */
+.fd-recommend-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 16px;
+    margin: 0;
+    padding: 10px 14px 14px;
+    list-style: none;
+}
+.fd-recommend-list li { min-width: 0; }
+/* 第 13 条起的补充入口仅在 PC 展示，移动端保持原有 12 条口径 */
+.fd-recommend-extra { display: none; }
+.fd-recommend-list a {
+    display: block;
+    overflow: hidden;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--fd-border, #eee);
+    color: var(--fd-text, #333);
+    font-size: 13px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fd-recommend-list a:hover { color: var(--fd-accent, #9856d9); }
+
+/* ③ 彩种板块：三个子栏目各占一列 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 12px;
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--fd-surface, #fff);
+    border: 1px solid var(--fd-border, #eee);
+    border-radius: var(--fd-radius, 10px);
+    overflow: hidden;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-title {
+    display: block;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--fd-border, #eee);
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-title > span {
+    float: none;
+    border: 0;
+    color: var(--fd-text, #333);
+    font-size: 17px;
+    font-weight: 700;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-title > span a {
+    color: var(--fd-text, #333);
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-line {
+    position: static;
+    float: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 10px;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    text-align: right;
+    white-space: normal;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-line a {
+    float: none;
+    margin: 0;
+    color: var(--fd-muted, #989898);
+    font-size: 12px;
+}
+.fd-lottery-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 12px 8px 14px;
+}
+.fd-lottery-col {
+    min-width: 0;
+    padding: 0 10px;
+    border-right: 1px solid var(--fd-border, #eee);
+    box-sizing: border-box;
+}
+.fd-lottery-col:last-child { border-right: 0; }
+.fd-lottery-col-title { margin: 0 0 6px; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.fd-lottery-col-title a { color: var(--fd-accent, #9856d9); text-decoration: none; }
+.fd-lottery-col-list { margin: 0; padding: 0; list-style: none; }
+.fd-lottery-col-list li {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    border-bottom: 1px solid var(--fd-border, #eee);
+}
+.fd-lottery-col-list li:last-child { border-bottom: 0; }
+.fd-lottery-col-list li::before {
+    content: '';
+    flex: 0 0 4px;
+    width: 4px;
+    height: 4px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--fd-accent-soft, #f1e8ff);
+}
+.fd-lottery-col-list li a {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fd-text, #333);
+    font-size: 13px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fd-lottery-col-list li a:hover { color: var(--fd-accent, #9856d9); }
+.fd-lottery-col-empty { padding: 8px 0; color: var(--fd-muted, #999); font-size: 12px; }
+
+@media (max-width: 991px) {
+    .fd-recommend-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .fd-draw-grid { gap: 8px; padding: 10px; }
+    .fd-draw-card { padding: 8px; }
+    .fd-draw-ball { min-width: 19px; height: 19px; font-size: 10px; }
+    .fd-recommend-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fd-lottery-cols { grid-template-columns: 1fr; gap: 10px; padding: 10px 14px 14px; }
+    .fd-lottery-col { padding: 0 0 8px; border-right: 0; border-bottom: 1px dashed var(--fd-border, #eee); }
+    .fd-lottery-col:last-child { padding-bottom: 0; border-bottom: 0; }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .list-box.fd-lottery-box .list-box-line { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fd-draw-card { transition: none; }
+}
+/* == /6. 首页内容板块改版 == */
+
+/* ============================================================
+   7. 首页板块 PC 精修收口（2026-11-21d）
+   ------------------------------------------------------------
+   ① 最新开奖 / 为你推荐 与下方彩种板块之间补足留白；
+   ② 期号旁补开奖时间与「走势图 / 开奖公告」快捷入口（默认隐藏，仅 PC 放开）；
+   ③ 号码球锁定 24×24 正圆：front-upgrade.css 的 .lip-ball 给出 width:24px，
+      旧 .fd-draw-ball 只声明 min-width + padding，实际算出 24×22 椭圆；
+   ④ 「为你推荐」由单列改为两列关键词入口。
+   铁律：全部规则位于 @media (min-width:1024px)，<1024px 与移动零改动。
+   ============================================================ */
+@media (min-width: 1024px) {
+    /* ① 顶部板块与下方彩种板块之间留白 */
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-top {
+        margin-bottom: 20px;
+    }
+
+    /* ② 期号旁的时间 + 快捷入口 */
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-head {
+        gap: 6px;
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-meta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 6px;
+        min-width: 0;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-time {
+        display: inline-flex;
+        align-items: center;
+        padding-left: 7px;
+        border-left: 1px solid var(--fd-border, #eee);
+        color: var(--fd-muted, #989898);
+        font-size: 11px;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--fd-accent, #c8102e);
+        font-size: 11px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-link:hover,
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-name:hover {
+        color: var(--fd-accent-ink, var(--fd-accent, #c8102e));
+        text-decoration: underline;
+    }
+
+    /* ③ 号码球正圆 + 细高光，消除宽高不一致导致的变形 */
+    html[data-fd-tpl] body.fd-mode-index .fd-draw-balls .fd-draw-ball {
+        box-sizing: border-box;
+        display: inline-flex;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        max-width: 24px;
+        padding: 0;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: -0.3px;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, .32), inset 0 -2px 3px rgba(0, 0, 0, .16);
+    }
+
+    /* ④ 为你推荐：两列关键词入口 + 补充入口铺满板块高度 */
+    html[data-fd-tpl] body.fd-mode-index .fd-home-top .fd-recommend-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-home-top .fd-recommend-list .fd-recommend-extra {
+        display: block;
+    }
+}
+/* == /7. 首页板块 PC 精修收口 == */
+
+
+/* == 9. cz89 风格彩种文章列表栏目（1:1 复刻 www.cz89.com 首页 mainListStyle） ==
+   结构：.mainListStyle.mainList > .flot-3-{1,2,3} > (.commentitle.bg-e5 + .f-left > ul.list)
+   1:1 搬运 cz89 index.css 的 commentitle / flot-3-x / mainListStyle .list 规则；
+   三列等宽自适应（cz89 原版固定 324/325px，本站用 grid/fr 保持响应式），
+   标题栏白底 + 主色下划线、文章列表 hover 主色，配色走 --fd-accent 主题令牌。 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 12px;
+    background: transparent;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .flot-3-1,
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .flot-3-2,
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .flot-3-3 {
+    float: none;
+    width: auto;
+    margin: 0;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* 标题栏 commentitle.bg-e5：左侧栏目名（加粗 16px）+ 右侧「更多>>」+ 中部子链接 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 38px;
+    border-bottom: 1px solid #e5e5e5;
+    float: left;
+    width: 100%;
+    height: 39px;
+    box-sizing: border-box;
+    background: #e5e5e5;
+    overflow: hidden;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle .midda {
+    float: right;
+    color: #aaa;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 55%;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle .midda a {
+    margin: 0 3px;
+    float: none;
+    color: #323232;
+    font-size: 12px;
+    line-height: 38px;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle .midda a:hover { color: #0281c9; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a {
+    float: right;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 38px;
+    margin: 0 10px;
+    color: #666;
+    text-decoration: none;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a.title {
+    float: left;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0 0 0 10px;
+    color: #323232;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a.title:hover { color: #0281c9; text-decoration: none; }
+/* 文章列表：两列浮动（每 li 约半列宽），hover 主色 + 下划线，单行省略号 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list {
+    padding: 10px 0;
+    float: left;
+    clear: both;
+    width: 100%;
+    margin: 0;
+    list-style: none;
+    box-sizing: border-box;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li {
+    line-height: 20px;
+    padding: 6px 10px;
+    font-weight: normal;
+    width: 100%;
+    float: left;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a {
+    float: left;
+    height: 20px;
+    line-height: 20px;
+    display: inline-block;
+    overflow: hidden;
+    max-width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #333;
+    text-decoration: none;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a:visited { color: #888; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li:hover,
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a:hover { color: #0281c9; text-decoration: underline; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .fd-cz89-empty { padding: 10px; color: #999; font-size: 12px; }
+@media (max-width: 991px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist { grid-template-columns: minmax(0, 1fr); }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle .midda { display: none; }
+}
+/* == /9. cz89 风格彩种文章列表栏目 == */
+
+
+/* == 10. cz89 风格彩种标题栏 Dsimple（仿 cz89 首页 dTitle，flex 排版提质） ==
+   保留 cz89 核心识别：彩种名加粗 + 主色下划线 + 竖线分隔子栏目 + 右侧「全部>>」。
+   提质点：float 改 flex 垂直居中；淡底圆角卡片与下方灰底列表形成整体；
+   图标增强彩种辨识；子栏目 flex-wrap 自适应、分隔线弱化，整体简洁大方。 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    margin: 0 0 8px;
+    background: #fafbfc;
+    border: 1px solid var(--fd-border, #e5e5e5);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+/* 彩种名：19px 加粗 + 图标 + 底部 3px 主色线，作为板块视觉锚点 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle {
+    order: 1;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.3;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: .5px;
+    padding: 2px 3px 7px;
+    border-bottom: 3px solid var(--fd-accent, #4597e3);
+    color: var(--fd-accent, #4597e3);
+    text-decoration: none;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle .iconfont {
+    font-size: 19px;
+    line-height: 1;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle:hover { text-decoration: none; opacity: .82; }
+/* 右侧「全部>>」：弱化入口，hover 主色下划线 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more {
+    order: 3;
+    flex: none;
+    font-size: 13px;
+    line-height: 20px;
+    color: #999;
+    text-decoration: none;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more:hover { color: var(--fd-accent, #4597e3); text-decoration: underline; }
+/* 中部子栏目：自适应 flex-wrap、居中对齐，竖线分隔弱化 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a {
+    display: inline-block;
+    line-height: 18px;
+    margin: 0;
+    border-right: 1px solid #e8e8e8;
+    padding: 0 11px;
+    color: #666;
+    font-size: 12.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a:last-child { border-right: 0; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a:hover { color: var(--fd-accent, #4597e3); }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a.text-red { color: #df413f; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a.text-blue { color: #4597e3; }
+@media (max-width: 900px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple { gap: 8px; padding: 8px 10px; }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more { order: 2; margin-left: auto; }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox { order: 3; flex: 1 1 100%; }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a { padding: 0 8px; font-size: 12px; }
+}
+/* == /10. cz89 风格彩种标题栏 Dsimple == */
+
+
+/* ============================================================
+   11. cz89 首页 1:1 精确复刻收口（2026-11-23e）
+   ------------------------------------------------------------
+   基准：http://www.cz89.com/ 线上 commen.css?v=20221227
+        + index.css?v=20221227（快照见 tools/cz89_home_live.html）。
+   把 §9/§10 的「本站提质」偏差拉回对标站原值：
+   ① 首页 body 背景 → #fff（cz89 html,body{} 未设背景，浏览器默认白）；
+      :not(.fd-mode-page) 抬特异性，压过加载更晚的 fd-header-refine
+      (min-width:1024 灰 #f1f3f4) 与 fd-pc-small (max-width:1023 灰 #f4f5f7)。
+   ② 彩种标题 .dTitle → cz89 .Dsimple .dTitle 排版原值：18px/700、
+      padding 10px 15px 10px 5px、float:left；去掉 §10 的灰底圆角卡片与
+      图标（对标站是纯文字标题）。
+      【2026-11-23f 产品要求】颜色不再照搬对标站 #4597E3 蓝色，改为延续
+      本站品牌色：var(--fd-ref-primary, #c8102e)，下划线/文字/hover 同源，
+      与全站导航、列表标题（fd-color-red.css）保持一致；仅改颜色，排版不动。
+   ③ 栏目头 .commentitle → 40px 高 / #e5e5e5 灰底；
+      a.title #222（hover #323232 无下划线）、「更多>>」#888；
+      列表文字 #222、visited #888、hover #0281c9 + 下划线。
+   作用域仅首页 body.fd-mode-index，其它页面与主题令牌零改动。
+   ============================================================ */
+
+/* ① 首页背景：cz89 纯白 */
+html[data-fd-tpl] body.fd-mode-index:not(.fd-mode-page) {
+    background: #fff;
+}
+
+/* ② 彩种标题栏：还原 cz89 .Dsimple（无卡片底、无圆角，仅底部 1px 灰线） */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple {
+    display: flow-root;
+    position: relative;
+    gap: 0;
+    padding: 0;
+    margin: 0 0 10px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #e5e5e5;
+    border-radius: 0;
+    overflow: visible;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle {
+    order: 0;
+    float: left;
+    display: inline-block;
+    gap: 0;
+    padding: 10px 15px 10px 5px;
+    margin: 0;
+    border: 0;
+    border-bottom: 2px solid var(--fd-ref-primary, #c8102e);
+    border-radius: 0;
+    background: transparent;
+    color: var(--fd-ref-primary, #c8102e);
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 20px;
+    letter-spacing: normal;
+    vertical-align: middle;
+    white-space: nowrap;
+    text-decoration: none;
+}
+/* 对标站标题为纯文字，隐藏模板里的图标节点 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle .iconfont { display: none; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle:hover {
+    color: var(--fd-ref-hover, #c8102e);
+    text-decoration: none;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more {
+    order: 0;
+    float: right;
+    display: block;
+    padding: 10px 0;
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more:hover {
+    color: #007bed;
+    text-decoration: underline;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox {
+    order: 0;
+    float: right;
+    display: block;
+    width: 80%;
+    min-width: 0;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info {
+    display: block;
+    padding: 7px 0;
+    text-align: center;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a {
+    display: inline-block;
+    line-height: 16px;
+    margin: 4px 0 4px -5px;
+    padding: 0 10px;
+    border-right: 1px solid #e5e5e5;
+    color: #222;
+    font-size: 14px;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a:last-child { border-right: 0; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a:hover { color: #007bed; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a.text-red { color: #df413f; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a.text-blue { color: #4597e3; }
+@media (max-width: 900px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox {
+        float: none;
+        width: auto;
+        clear: both;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info { text-align: left; }
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .dTitle {
+        padding: 8px 10px 8px 2px;
+        font-size: 16px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .more {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-dsimple .DInfobox .info a {
+        padding: 0 7px;
+        font-size: 12px;
+    }
+}
+
+/* ③ 文章列表栏目：栏目头 / 标题 / 更多 / 列表文字精确对齐 cz89 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle {
+    line-height: 20px;
+    height: 40px;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a {
+    line-height: 40px;
+    color: #888;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a:hover {
+    color: #007bed;
+    text-decoration: underline;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a.title {
+    line-height: 40px;
+    color: #222;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .commentitle a.title:hover {
+    color: #323232;
+    text-decoration: none;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a { color: #222; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a:visited { color: #888; }
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li:hover,
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-cz89-mainlist .list li a:hover {
+    color: #0281c9;
+    text-decoration: underline;
+}
+/* == /11. cz89 首页 1:1 精确复刻收口 == */
+
+
+/* ============================================================
+   12. 首页彩种网格（2026-11-25b）
+   ------------------------------------------------------------
+   排版：3D / 双色球 / 排列三保持原「整行 + 三列栏目」；大乐透 /
+   七星彩 / 排列五 / 七乐彩 / 快乐8 与「最近更新」组成 3 列 × 2 行网格。
+   风格：网格栏目补齐与基准相同的 bb-1 / Dsimple / mainListStyle /
+   mainList 语义 class；栏目列表（.flot-3-1 / commentitle / list）完全
+   继承 §9/§11 基准三彩种口径——1px 浅灰边框整列带框、灰底子标题在框内、
+   列表字号与 hover 同源，不再另设独立的白框样式。
+   仅因每格只显示一列，把 §9 的三列 grid 复位为块级；.flot-3-1 用
+   flow-root 建立 BFC 包住浮动的 ul.list（不再是 grid item，需自行 BFC）。
+   ============================================================ */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+    margin: 0 0 12px;
+}
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid-cell {
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* 白色线条框：与基准彩种 Dsimple.bb-1 同款标题下灰线 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid-cell .fd-cz89-dsimple {
+    border-bottom: 1px solid #e5e5e5;
+}
+/* 每格仅一列：把 §9 的三列 grid 复位为块级，其余视觉全部继承 §9/§11 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid-cell .fd-cz89-mainlist {
+    display: block;
+    margin: 0;
+    background: transparent;
+}
+/* 栏目卡片完全继承 §9 基准 .flot-3-x：1px 浅灰边框 + 白底，子标题在框内；
+   仅补 flow-root 建立 BFC 包住浮动列表，其余边框/底色/字号/hover 一律
+   不做覆盖，与 3D / 双色球 / 排列三栏目列表保持同一套视觉口径。 */
+html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid-cell .fd-cz89-mainlist > .flot-3-1 {
+    display: flow-root;
+}
+@media (max-width: 991px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl] body.fd-mode-index .fd-page .fd-home-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* == /12. 首页彩种网格 == */

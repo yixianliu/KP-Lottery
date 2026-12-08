@@ -1,0 +1,1251 @@
+/* ==========================================================================
+   双色球走势图 · 对标站 3d345.com StatTable 表格图表样式 1:1 复刻层
+   来源：https://www.3d345.com/zoushi-chart/ssq/fb 页面内联 <style>（逐条原样保留），
+   仅把 CSS 变量作用域由 :root 收敛到 .zoushi-chart-page，避免污染其它页面。
+   作用域：所有 /zoushi-chart/ssq/* 字段契约页；加载顺序在 zchart.css 之后。
+   ========================================================================== */
+
+    /* ═══ CSS 变量（Vue 全局定义） ═══ */
+    .zoushi-chart-page {
+        --red: #e74c3c;
+        --blue: #3498db;
+        --green: #27ae60;
+        --purple: #8e44ad;
+        --yellow: #f1c40f;
+        --orange: #e67e22;
+        --gray: #95a5a6;
+        --yellow-dark: #d4ac0d;
+        --st-row-even: #f9f9f9;
+        --st-row-odd: #fff;
+        --st-line-color: #bbb;
+    }
+
+    /* ═══ 页面换肤 ═══ */
+    [x-cloak] { display: none !important; }
+    .zoushi-chart-page {
+        background: #ededed;
+        color: #333;
+        font-size: 13px;
+        line-height: 1.4;
+        padding: 0 0 16px;
+        box-sizing: border-box;
+    }
+
+    /* ═══ 工具栏 ═══ */
+    .zoushi-chart-page .zoushi-toolbar {
+        background: #fff;
+        padding: 8px 12px;
+        border-bottom: 1px solid #ededed;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zoushi-toolbar .toolbar-btn {
+        height: 30px;
+        padding: 0 12px;
+        background: #9856d9;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zoushi-toolbar .toolbar-btn:hover { background: #7e46c1; }
+
+    /* ═══ 标题栏（返回 + 标题 + 主页） ═══ */
+    .zoushi-chart-page .zc-header {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+    }
+    .zoushi-chart-page .zc-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #333;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-back {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-right: 10px;
+    }
+    .zoushi-chart-page .zc-back i { font-size: 16px; }
+    .zoushi-chart-page .zc-home {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 10px;
+    }
+    .zoushi-chart-page .zc-home i { font-size: 16px; }
+    .zoushi-chart-page .zc-fullscreen {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zc-fullscreen i { font-size: 16px; }
+    /* 页内全屏：表格容器 fixed 布满视口（不走浏览器 Fullscreen API）。
+       不用 inset 简写（旧 Safari 不支持会失效导致无法滚动），四边显式声明 */
+    .zoushi-chart-page .table-wrap.zc-full {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        margin: 0;
+        max-height: none;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #fff;
+    }
+    /* 全屏态浮动还原按钮（图标不透明，圆圈背景半透明，hover 背景实心） */
+    .zc-full-exit {
+        display: none;
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 10000;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        color: #9856d9;
+        font-size: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s ease;
+    }
+    .zc-full-exit:hover { background: rgba(255, 255, 255, 1); }
+    body.zc-full-on .zc-full-exit { display: flex; }
+    .zoushi-chart-page:fullscreen {
+        background: #f5f5f5;
+        overflow: auto;
+    }
+
+    /* ═══ 筛选器 ═══ */
+    .zoushi-chart-page .zc-filters {
+        background: #fff;
+        padding: 10px 12px;
+        border-bottom: 1px solid #ededed;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zc-filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .zoushi-chart-page .zc-filter input,
+    .zoushi-chart-page .zc-filter select {
+        height: 30px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 0 6px;
+        font-size: 12px;
+        background: #fff;
+        color: #333;
+        min-width: 64px;
+    }
+    .zoushi-chart-page .zc-filter input[type="text"] { min-width: 90px; }
+    .zoushi-chart-page .zc-filter .filter-label {
+        font-size: 12px;
+        color: #666;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-submit {
+        height: 30px;
+        padding: 0 12px;
+        background: #9856d9;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zc-submit:hover { background: #7e46c1; }
+
+    /* ═══ 表格容器（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .table-wrap {
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+        background: #fff;
+        margin: 8px 0;
+        width: 100%;
+        max-height: calc(100vh - 200px);
+        overflow: auto;
+        /* 自定义滚动条：透明黑色，不占用空间 */
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,0,0,0.3) transparent;
+    }
+    /* WebKit 滚动条样式 */
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.3);
+        border-radius: 3px;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-thumb:hover {
+        background: rgba(0,0,0,0.5);
+    }
+    .zoushi-chart-page table {
+        border-collapse: collapse;
+        table-layout: auto;
+        width: 100%;
+        font-size: 12px;
+        text-align: center;
+    }
+    .zoushi-chart-page th,
+    .zoushi-chart-page td {
+        /* border: 1px solid #e5e5e5;  */
+        border: none;
+        padding: 2px;
+        height: 18px;
+        line-height: 18px;
+        vertical-align: middle;
+        position: relative;
+        box-shadow: inset 0 0 0 0.5px #e5e5e5;
+        white-space: nowrap;
+        /* overflow: hidden; */
+        text-overflow: ellipsis;
+        min-width: 1.2rem;
+    }
+
+    /* ═══ 分割线（逐条翻译自 StatTable.vue） ═══ */
+    /* 左侧粗竖线 */
+    .zoushi-chart-page .l-line::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--st-line-color, #bbb);
+    }
+    /* 右侧粗竖线 */
+    .zoushi-chart-page .r-line::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--st-line-color, #bbb);
+    }
+
+    /* ═══ 表头/表尾（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page thead th,
+    .zoushi-chart-page tfoot th {
+        background: #f7f7f7;
+        color: #666;
+        font-weight: normal;
+    }
+
+    /* ═══ 固定列（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .sticky-col {
+        position: sticky;
+        z-index: 10;
+        left: 0;
+    }
+    .zoushi-chart-page .sticky-col-1 {
+        width: 68px;
+        min-width: 68px;
+    }
+    .zoushi-chart-page .sticky-col-2 {
+        width: 44px;
+        min-width: 44px;
+    }
+    .zoushi-chart-page .sticky-col-3 {
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* ═══ 列宽（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .col-digit,
+    .zoushi-chart-page .digit {
+        width: 22px;
+    }
+    .zoushi-chart-page .col-cat {
+        width: 36px;
+    }
+
+    /* ═══ 分组间交替背景色（波色走势图等多组并排场景） ═══ */
+    .zoushi-chart-page .grp-even { background-color: #f0f7ff; }
+    .zoushi-chart-page .grp-odd { background-color: #fff; }
+
+    /* ═══ section 标题色（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .section-0_9 { color: var(--red); }
+    .zoushi-chart-page .section-type { color: var(--red); }
+    .zoushi-chart-page .section-shape { color: var(--blue); }
+
+    /* ═══ 隔行条纹（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page tbody tr:nth-of-type(even) td {
+        background: var(--st-row-even);
+    }
+    .zoushi-chart-page tbody tr:nth-of-type(odd) td {
+        background: var(--st-row-odd, #fff);
+    }
+
+    /* ═══ tbody td 内元素 z-index（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page tbody td .omit,
+    .zoushi-chart-page tbody td .ball,
+    .zoushi-chart-page tbody td .mark-bg {
+        position: relative;
+        z-index: 3;
+    }
+
+    /* ═══ 颜色类（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .red-bg {
+        background: var(--red) !important;
+        color: #fff !important;
+        border-color: #e74c3c !important;
+    }
+    .zoushi-chart-page .blue-bg {
+        background: var(--blue) !important;
+        color: #fff !important;
+        border-color: #3498db !important;
+    }
+    .zoushi-chart-page .green-bg {
+        background: var(--green) !important;
+        color: #fff !important;
+        border-color: #52a374 !important;
+    }
+    .zoushi-chart-page .purple-bg {
+        background: var(--purple) !important;
+        color: #fff !important;
+        border-color: #9256ac !important;
+    }
+    .zoushi-chart-page .yellow-bg {
+        background: var(--yellow) !important;
+        color: #fff !important;
+        border-color: var(--yellow-dark) !important;
+    }
+    .zoushi-chart-page .gray-bg {
+        background: var(--gray) !important;
+        color: #fff !important;
+        border-color: #7f8c8d !important;
+    }
+    .zoushi-chart-page .orange-bg {
+        background: var(--orange) !important;
+        color: #fff !important;
+        border-color: #e67e22 !important;
+    }
+    .zoushi-chart-page .text-red { color: var(--red); }
+    .zoushi-chart-page .text-blue { color: var(--blue); }
+    .zoushi-chart-page .text-gray { color: #999; }
+
+    /* ═══ 单元格渲染（逐条翻译自 CellRenderer.vue） ═══ */
+    /* ball 渲染（digit-ball 模式） */
+    .zoushi-chart-page .ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+    }
+    .zoushi-chart-page .ball.mark-square {
+        border-radius: 3px;
+    }
+
+    /* mark-bg 渲染（digit-bg 模式） */
+    .zoushi-chart-page .mark-bg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    /* hit-badge（命中角标） */
+    .zoushi-chart-page .hit-badge {
+        position: absolute;
+        top: -2px;
+        right: -4px;
+        /* min-width: 14px; */
+        height: 14px;
+        line-height: 14px;
+        padding: 0 3px;
+        /* border-radius: 0 0 0 8px; */
+        border-radius: 10px 10px 10px 0;
+        background: var(--green);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        z-index: 4;
+    }
+
+    /* omit（遗漏值） */
+    .zoushi-chart-page .omit {
+        color: var(--blue);
+        font-size: 11px;
+    }
+
+    /* ═══ value 模式（纯文本 KPI） ═══ */
+    .zoushi-chart-page .kpi-text {
+        display: inline-block;
+        text-align: center;
+        font-size: 12px;
+        color: #333;
+        line-height: 26px;
+    }
+
+    /* ═══ cells 模式（描述单元格） ═══ */
+    .zoushi-chart-page .dyn-text {
+        display: inline-block;
+        font-size: 12px;
+        color: #333;
+        line-height: 26px;
+    }
+
+    /* cat-drawn / shape-drawn（逐条翻译自 StatTable.vue） */
+    .zoushi-chart-page .cat-drawn {
+        display: inline-block;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: #8e44ad;
+        color: #fff;
+        font-size: 11px;
+    }
+    .zoushi-chart-page .shape-drawn {
+        display: inline-block;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: #3498db;
+        color: #fff;
+        font-size: 11px;
+    }
+
+    /* ═══ 统计行（逐条翻译自 StatRow.vue） ═══ */
+    .zoushi-chart-page .stat-row td {
+        vertical-align: bottom;
+        padding-bottom: 4px;
+    }
+    .zoushi-chart-page .stat-label {
+        text-align: center;
+        font-size: 11px;
+        color: #666;
+    }
+    .zoushi-chart-page .stat-count {
+        margin: 0 0 4px;
+        font-size: 11px;
+    }
+    .zoushi-chart-page .stat-bar-cell {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    /* count 行需要显式行高，否则行高只够数字文本、柱状图区域≈0 不可见 */
+    .zoushi-chart-page .stat-bar-td { height: 60px; }
+    .zoushi-chart-page .stat-bar-wrap {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .zoushi-chart-page .zz {
+        display: inline-block;
+        width: 6px;
+        border-radius: 2px 2px 0 0;
+    }
+    .zoushi-chart-page .zz-red { background: var(--red); }
+    .zoushi-chart-page .zz-blue { background: var(--blue); }
+    .zoushi-chart-page .zz-green { background: var(--green); }
+    .zoushi-chart-page .zz-purple { background: var(--purple); }
+    .zoushi-chart-page .zz-yellow { background: var(--yellow); }
+
+    /* ═══ barCompare 并排双柱（Vue StatRow.vue 样式） ═══ */
+    .zoushi-chart-page .stat-label-parts { font-weight: normal; line-height: 1.6; }
+    .zoushi-chart-page .legend-item { display: block; white-space: nowrap; }
+    .zoushi-chart-page .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+    .zoushi-chart-page .legend-dot.red { background: #ef5350; }
+    .zoushi-chart-page .legend-dot.blue { background: #42a5f5; }
+
+    .zoushi-chart-page .side-bar-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+        padding: 2px 0;
+    }
+    .zoushi-chart-page .side-bar-wrap {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+    }
+    .zoushi-chart-page .side-bar {
+        width: 10px;
+        border-radius: 2px 2px 0 0;
+    }
+    .zoushi-chart-page .side-bar.red { background: #ef5350; }
+    .zoushi-chart-page .side-bar.blue { background: #42a5f5; }
+    .zoushi-chart-page .side-bar-vals {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+    .zoushi-chart-page .val.red { color: #d32f2f; }
+    .zoushi-chart-page .val.blue { color: #1976d2; }
+
+    /* ═══ 标记行（逐条翻译自 MarkRow.vue） ═══ */
+    .zoushi-chart-page .marker-row td {
+        color: #666;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .marker-row td:active {
+        background: #eee;
+    }
+    .zoushi-chart-page .marker-label {
+        text-align: center;
+        font-weight: 700;
+    }
+    .zoushi-chart-page .mark-active {
+        color: #fff !important;
+    }
+    .zoushi-chart-page .marker-label-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 4px;
+    }
+    .zoushi-chart-page .add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px; height: 16px;
+        line-height: 1;
+        border: none; border-radius: 2px;
+        background: transparent;
+        color: #1678ff;
+        font-size: 14px; font-weight: bold;
+        cursor: pointer; padding: 0;
+    }
+    .zoushi-chart-page .add-btn:hover { background: #e6f0ff; }
+    .zoushi-chart-page .remove-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px; height: 16px;
+        line-height: 1;
+        border: none; border-radius: 2px;
+        background: transparent;
+        color: #999;
+        font-size: 14px; font-weight: bold;
+        cursor: pointer; padding: 0;
+    }
+    .zoushi-chart-page .remove-btn:hover { background: #f0f0f0; color: #e74c3c; }
+    .zoushi-chart-page .menu-wrap {
+        position: relative;
+        display: inline-flex;
+        z-index: 20;
+    }
+    .zoushi-chart-page .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        line-height: 1;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: #888;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 0;
+        transition: all .15s ease;
+    }
+    .zoushi-chart-page .menu-btn:hover {
+        background: #f0f0f0;
+        color: #333;
+    }
+    .zoushi-chart-page .menu-btn:active {
+        background: #e0e0e0;
+    }
+    .zoushi-chart-page .menu-pop {
+        min-width: 80px;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        padding: 4px 0;
+        animation: menuFadeIn .15s ease;
+    }
+    @keyframes menuFadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .zoushi-chart-page .table-wrap-flat {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* ═══ DigitSorter 排序面板（class 化替代 inline style） ═══ */
+    .zoushi-chart-page .sort-group { margin-bottom: 8px; }
+    .zoushi-chart-page .sort-group-label { font-size: 13px; color: #666; padding: 4px 2px 0; }
+    .zoushi-chart-page .sort-tip { margin: 0; padding: 0 2px; color: #999; font-size: 12px; }
+    .zoushi-chart-page .sort-tip-icon {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 1px solid #bbb;
+        color: #bbb;
+        text-align: center;
+        font-size: 9px;
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+    .zoushi-chart-page .sort-actions { display: flex; justify-content: center; gap: 10px; padding: 8px 0 2px; }
+    .zoushi-chart-page .sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .sort-btn-primary { background: #1678ff; color: #fff; border: 1px solid transparent; }
+    .zoushi-chart-page .sort-btn-ghost { background: #fff; color: #555; border: 1px solid #ddd; }
+    .zoushi-chart-page .menu-pop-fixed {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        margin: 0;
+    }
+    .zoushi-chart-page .menu-item {
+        padding: 8px 16px;
+        font-size: 13px;
+        color: #333;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .15s ease;
+    }
+    .zoushi-chart-page .menu-item:hover {
+        background: #f5f5f5;
+    }
+    .zoushi-chart-page .menu-item:active {
+        background: #eee;
+    }
+
+    /* ═══ 使用说明（逐条翻译自 InfoBox.vue） ═══ */
+    .zoushi-chart-page .info-box {
+        margin: 10px 0;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        background: #f9f9f9;
+        overflow: hidden;
+    }
+    .zoushi-chart-page .info-title {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        font-size: 14px;
+        color: #1678ff;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .info-title .arrow {
+        margin-right: 6px;
+        transition: transform .2s;
+        color: #999;
+    }
+    .zoushi-chart-page .info-title .arrow.down { transform: rotate(180deg); }
+    .zoushi-chart-page .info-title i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #1678ff;
+        color: #fff;
+        font-style: normal;
+        font-size: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 6px;
+    }
+    .zoushi-chart-page .info-content {
+        padding: 0 10px 10px;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.6;
+    }
+    .zoushi-chart-page .info-content li { list-style: none; }
+
+    /* ═══ 加载遮罩 ═══ */
+    .zoushi-chart-page .loading-mask {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+    .zoushi-chart-page .loading-spinner {
+        width: 40px; height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #9856d9;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* ═══ issue/date 切换（逐条翻译自 TableHeader.vue） ═══ */
+    .zoushi-chart-page .issue-date-switch {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 11px;
+        font-weight: normal;
+    }
+    .zoushi-chart-page .switch-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #333;
+        padding: 2px 0;
+        background: linear-gradient(to bottom, #fdfdfd, #e8e8e8);
+        border: 1px solid #ccc;
+        transition: all .15s;
+    }
+    .zoushi-chart-page .switch-btn:first-child { border-radius: 3px 0 0 3px; border-right: none; }
+    .zoushi-chart-page .switch-btn:last-child { border-radius: 0 3px 3px 0; }
+    .zoushi-chart-page .switch-btn.active {
+        color: var(--blue);
+        background: linear-gradient(to bottom, #e8e8e8, #fdfdfd);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1);
+        font-weight: 500;
+    }
+
+    /* ═══ 折线图 SVG overlay ═══ */
+    .zoushi-chart-page .trend-lines {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* ═══ 分类导航组件 ═══ */
+    .zoushi-chart-page .zc-nav {
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        font-size: 13px;
+    }
+    /* 缩进状态：三栏布局 — 分类名(固定) + 图表列表(滚动) + 展开按钮(固定) */
+    .zoushi-chart-page .zc-nav-collapsed {
+        display: flex;
+        align-items: center;
+        height: 36px;
+    }
+    .zoushi-chart-page .zc-nav-category-fixed {
+        flex-shrink: 0;
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #9856d9;
+        white-space: nowrap;
+        border-right: 1px solid #eee;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+    .zoushi-chart-page .zc-nav-scroll {
+        flex: 1;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 8px;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .zoushi-chart-page .zc-nav-scroll::-webkit-scrollbar { display: none; }
+    .zoushi-chart-page .zc-nav-expand-btn {
+        flex-shrink: 0;
+        width: 28px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        color: #999;
+        font-size: 12px;
+        cursor: pointer;
+        border-left: 1px solid #eee;
+    }
+    .zoushi-chart-page .zc-nav-expand-btn:hover {
+        background: #f0f0f0;
+        color: #333;
+    }
+    .zoushi-chart-page .zc-nav-category {
+        color: #999;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-divider {
+        color: #ccc;
+        margin: 0 2px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-item {
+        color: #333;
+        text-decoration: none;
+        padding: 2px 6px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        transition: all .15s ease;
+    }
+    .zoushi-chart-page .zc-nav-item:hover {
+        background: #f0f0f0;
+    }
+    .zoushi-chart-page .zc-nav-item.is-current {
+        color: #9856d9;
+        font-weight: 700;
+        background: rgba(152, 86, 217, 0.08);
+    }
+    .zoushi-chart-page .zc-nav-expand-icon,
+    .zoushi-chart-page .zc-nav-collapse-icon {
+        color: #999;
+        font-size: 12px;
+        margin-left: 4px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-expanded {
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    .zoushi-chart-page .zc-nav-expanded-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-bottom: 1px solid #ededed;
+        cursor: pointer;
+        font-weight: 700;
+        color: #333;
+    }
+    .zoushi-chart-page .zc-nav-row {
+        display: flex;
+        align-items: baseline;
+        padding: 6px 12px;
+        border-bottom: 1px solid #f5f5f5;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zc-nav-row:last-child {
+        border-bottom: none;
+    }
+    .zoushi-chart-page .zc-nav-row.is-current {
+        background: rgba(152, 86, 217, 0.04);
+    }
+    .zoushi-chart-page .zc-nav-row-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #9856d9;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-nav-row-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    /* ═══ Sorter（列排序组件 — 翻译自 Vue DigitSorter.vue） ═══ */
+    .zoushi-sorter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #f5f5f5;
+        border-radius: 4px;
+        margin: 0 8px;
+        flex-wrap: wrap;
+    }
+    .zoushi-sorter .sorter-label {
+        font-size: 13px;
+        color: #333;
+        white-space: nowrap;
+    }
+    .zoushi-sorter .sorter-row {
+        flex: 1;
+        min-width: 0;
+    }
+    .zoushi-sorter .sorter-ball-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+    }
+    .zoushi-sorter .sorter-ball {
+        flex: none;
+        aspect-ratio: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #666;
+        font-size: clamp(11px, 3vw, 14px);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        transition: all .15s ease;
+        box-shadow: 0 1px 2px rgba(0,0,0,.15);
+    }
+    .zoushi-sorter .sorter-ball.active {
+        color: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    }
+    .zoushi-sorter .sorter-btns {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    .zoushi-sorter .sorter-confirm,
+    .zoushi-sorter .sorter-reset {
+        height: 28px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-sorter .sorter-confirm {
+        background: #9856d9;
+        color: #fff;
+    }
+    .zoushi-sorter .sorter-confirm:hover { background: #7e46c1; }
+    .zoushi-sorter .sorter-reset {
+        background: #fff;
+        color: #555;
+        border: 1px solid #ddd;
+    }
+    .zoushi-sorter .sorter-reset:hover { background: #f0f0f0; }
+
+    /* ═══ NumGrid（号码盘组件 — 翻译自 Vue NumGrid.vue） ═══ */
+    .zoushi-chart-page .num-grid {
+        border-collapse: collapse;
+        margin: 0 auto;
+        background: #fff;
+    }
+    .zoushi-chart-page .num-grid td {
+        width: 19px;
+        min-width: 19px;
+        height: 19px;
+        padding: 0;
+        border: 1px solid #e8e8e8;
+        text-align: center;
+        font-size: 11px;
+        line-height: 19px;
+    }
+    /* 源站 light-square 主题色：b-2 浅黄 / b-3 浅蓝 */
+    .zoushi-chart-page .num-grid .ng-b2 { background: #ffffd9 !important; color: #caa65b; }
+    .zoushi-chart-page .num-grid .ng-b3 { background: #d3ecfe !important; color: #8ca7b7; }
+    /* 命中格（源站 q-1）：红底白字 */
+    .zoushi-chart-page .num-grid .ng-hit { background: #c00 !important; color: #fff; }
+    /* 选中格（标记行手动点选）：与命中格同色系色块 */
+    .zoushi-chart-page .num-grid .ng-sel { background: #c00 !important; color: #fff; }
+    .zoushi-chart-page .num-grid td.ng-clickable { cursor: pointer; }
+
+    /* NumGrid 布局收口：宽表左对齐、固定「期号」列不被 19px 单元格宽度压窄 */
+    .zoushi-chart-page .num-grid { margin: 0; }
+    .zoushi-chart-page .num-grid .sticky-col-1 {
+        width: 74px;
+        min-width: 74px;
+        font-size: 11px;
+        white-space: nowrap;
+        font-weight: 700;
+        color: #333;
+    }
+    .zoushi-chart-page .num-grid th.sticky-col-1 {
+        width: 74px;
+        min-width: 74px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #333;
+    }
+    /* 表尾「出现次数」：弱化字号、浅灰底，与对标站统计行一致 */
+    .zoushi-chart-page .num-grid .ng-stat {
+        font-size: 10px;
+        color: #666;
+        background: #f7f7f7;
+    }
+    .zoushi-chart-page .num-grid .stat-row td.stat-label {
+        font-size: 11px;
+        color: #666;
+        background: #f7f7f7;
+        font-weight: 700;
+    }
+    /* 行悬停高亮（替代 StatTable 隔行变色，贴合 NumGrid 区间配色节奏） */
+    .zoushi-chart-page .num-grid tbody tr.data-row:hover td {
+        box-shadow: inset 0 0 0 1px #9856d9;
+    }
+    .zoushi-chart-page .num-grid tbody tr.data-row:hover td.ng-hit,
+    .zoushi-chart-page .num-grid tbody tr.data-row:hover td.ng-sel {
+        box-shadow: inset 0 0 0 1px #fff;
+    }
+
+    /* ═══ CollapsePanel（折叠面板组件 — 翻译自 Vue CollapsePanel.vue） ═══ */
+    .zoushi-chart-page .collapse-panel { width: 100%; }
+    .zoushi-chart-page .collapse-panel .panel-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 2px 0;
+        color: #1678ff;
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .zoushi-chart-page .collapse-panel .chevs {
+        display: inline-flex;
+        flex-direction: column;
+        line-height: 0;
+    }
+    .zoushi-chart-page .collapse-panel .chevs svg {
+        margin: -2px 0;
+        transition: transform .15s;
+    }
+    .zoushi-chart-page .collapse-panel .chevs.down svg {
+        transform: rotate(180deg);
+    }
+    .zoushi-chart-page .collapse-panel .panel-btns {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 0 2px;
+    }
+    .zoushi-chart-page .collapse-panel .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+    .zoushi-chart-page .collapse-panel .btn.primary {
+        background: #1678ff;
+        color: #fff;
+    }
+    .zoushi-chart-page .collapse-panel .btn.ghost {
+        background: #fff;
+        color: #555;
+        border-color: #ddd;
+    }
+
+    /* ═══ 行条纹：rowStripe 配置色覆盖 CSS 变量（无配置则沿用 :root 默认），
+           由既有 tbody tr:nth-of-type(odd/even) td 规则统一作用于
+           数据行/标记行/统计行（nth-of-type 只数 tr，
+           x-if 的 template 锚点元素不参与计数），JS 动态增删行无需处理 ═══ */
+    .zoushi-chart-page {
+        --st-row-odd: #fff;
+        --st-row-even: #f9f9f9;
+    }
+
+    /* ═══ 出号个数 2×2 象限小表（kl8HmtjZones，class 化替代逐格 inline style） ═══ */
+    .zoushi-chart-page .zone-quad {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        background: #2f7dd1;
+        color: #fff;
+        border-radius: 3px;
+        overflow: hidden;
+        line-height: 1.2;
+        text-align: center;
+        min-width: 2.6em;
+    }
+
+/* ==========================================================================
+   2026-11-15d 快乐8 号码分布图 NumGrid 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/kl8/hmfb 内联 <style>
+         （翻译自 Vue kl8/hmfb.vue scoped 样式），逐条原样保留。
+   对标站该页并非「单行一期 × 80 列」宽表，而是每期一张 8 行 × 10 列数字盘：
+   灰蓝 #a7b5be 边框、白底、命中格 #e53935 红底白字、盘下方期号文字。
+   作用域仅 .kl8-grid-page（kl8 gridMode 页面），晚于上方通用 NumGrid 规则加载，
+   因此覆盖 margin:0 / border-collapse:collapse / #c00 / 紫色 hover 等本地收口，
+   ssq 的 hlqlx / lqsh 矩阵与其它彩种完全不受影响。
+   ========================================================================== */
+.kl8-grid-page ul,
+.kl8-grid-page li {
+    list-style: none outside none;
+    margin: 0;
+    padding: 0;
+}
+.kl8-grid-page .grid-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    background: #fff;
+}
+.kl8-grid-page .grid-list > li {
+    flex: 0 0 25%;
+    box-sizing: border-box;
+    padding: 4px;
+}
+@media screen and (max-width: 900px) {
+    .kl8-grid-page .grid-list > li {
+        flex: 0 0 50%;
+    }
+}
+.kl8-grid-page .num-grid {
+    margin: 0 auto;
+    border-spacing: 0;
+    border-collapse: separate;
+    border-top: .2rem solid #a7b5be;
+    border-left: .2rem solid #a7b5be;
+    border-right: 1px solid #a7b5be;
+    border-bottom: 1px solid #a7b5be;
+    width: 100%;
+    background: #fff;
+}
+.kl8-grid-page .num-grid td {
+    width: auto;
+    min-width: 1.8rem;
+    border-top-color: #fff;
+    border-left-color: #fff;
+    border-right-color: #a7b5be;
+    border-bottom-color: #a7b5be;
+    background-color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    border-width: 1px;
+    border-style: solid;
+    box-sizing: border-box;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    height: 22px;
+    padding: 0;
+    color: #333;
+}
+.kl8-grid-page .num-grid .ng-hit {
+    display: table-cell;
+    width: 100%;
+    height: 100%;
+    background: #e53935 !important;
+    color: #fff;
+}
+.kl8-grid-page .grid-issue {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 13px;
+    color: #333;
+}
+/* == /2026-11-15d 快乐8 号码分布图 NumGrid 1:1 复刻收口层 == */
+
+/* == 2026-12-02 江恩螺旋图：3d345.com/7lc/hqlx 与 ssq/hqlx、ssq/hlqlx 同构网格 == */
+.zc-page--grid[data-code="qlc"] .grid-list,
+.zc-page--grid[data-code="ssq"] .grid-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    background: #fff;
+    list-style: none outside none;
+    margin: 0;
+}
+.zc-page--grid[data-code="qlc"] .grid-list > li,
+.zc-page--grid[data-code="ssq"] .grid-list > li {
+    flex: 0 0 33.333%;
+    box-sizing: border-box;
+    padding: 4px;
+    list-style: none;
+    margin: 0;
+}
+.zc-page--grid[data-code="qlc"] .num-grid,
+.zc-page--grid[data-code="ssq"] .num-grid {
+    margin: 0 auto;
+    border-spacing: 0;
+    border-collapse: separate;
+    border-top: .2rem solid #a7b5be;
+    border-left: .2rem solid #a7b5be;
+    border-right: 1px solid #a7b5be;
+    border-bottom: 1px solid #a7b5be;
+    width: 100%;
+}
+.zc-page--grid[data-code="qlc"] .num-grid th,
+.zc-page--grid[data-code="ssq"] .num-grid th {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+.zc-page--grid[data-code="qlc"] .num-grid td,
+.zc-page--grid[data-code="ssq"] .num-grid td {
+    min-width: 1.6rem;
+    border: 1px solid #a7b5be;
+    background-color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    height: 20px;
+    padding: 0;
+}
+.zc-page--grid[data-code="qlc"] .num-grid td.ng-hit,
+.zc-page--grid[data-code="ssq"] .num-grid td.ng-hit {
+    background: #e53935 !important;
+    color: #fff;
+}
+.zc-page--grid[data-code="ssq"] .num-grid td.ng-hit-blue {
+    background: #1976d2 !important;
+    color: #fff;
+}
+@media (max-width: 767px) {
+    .zc-page--grid[data-code="qlc"] .grid-list > li,
+    .zc-page--grid[data-code="ssq"] .grid-list > li { flex: 0 0 50%; }
+}
+

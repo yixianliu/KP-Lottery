@@ -1,0 +1,76 @@
+<div class="m-article">
+    <h1 class="m-article-title">{$article.title}</h1>
+    <div class="m-article-meta">
+        <span>{$article.date}</span>
+        {if condition="isset($article.views)"}<span>{$article.views} 次阅读</span>{/if}
+        <span>{$article.category.name}</span>
+    </div>
+    <div class="m-article-body">
+        {if condition="isset($article.content) && $article.content"}{$article.content|raw}{else /}<p class="m-empty">正文内容加载中，请稍后刷新。</p>{/if}
+    </div>
+
+    {if condition="!empty($article['prev']) || !empty($article['next'])"}
+    <nav class="m-article-nav" aria-label="文章翻页导航">
+        {notempty name="article.prev"}
+        <a class="m-article-nav-item is-prev" href="{$article.prev.url}" target="_self">
+            <span class="m-article-nav-label"><i class="iconfont icon-jiantou" aria-hidden="true"></i>上一篇</span>
+            <span class="m-article-nav-title">{$article.prev.short}</span>
+        </a>
+        {else /}
+        <span class="m-article-nav-item is-placeholder" aria-hidden="true"></span>
+        {/notempty}
+        {notempty name="article.next"}
+        <a class="m-article-nav-item is-next" href="{$article.next.url}" target="_self">
+            <span class="m-article-nav-label">下一篇<i class="iconfont icon-jiantou" aria-hidden="true"></i></span>
+            <span class="m-article-nav-title">{$article.next.short}</span>
+        </a>
+        {else /}
+        <span class="m-article-nav-item is-placeholder" aria-hidden="true"></span>
+        {/notempty}
+    </nav>
+    {/if}
+</div>
+
+{notempty name="article.alsoViewed"}
+<!-- 2026-11-29：「其它人还看过」独立板块置于「最新内容」上方，仅手机端；样式复用 m-latest 系列 -->
+<section class="m-latest-panel m-also-panel" aria-labelledby="m-also-title">
+    <div class="m-latest-head">
+        <div class="m-latest-heading">
+            <h2 id="m-also-title"><span class="m-latest-spark" aria-hidden="true"></span>其它人还看过</h2>
+            <p>{$article.lottery.name} · 大家都在看</p>
+        </div>
+        <a class="m-latest-more" href="/m{$article.lotteryUrl}" target="_self">更多<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+    </div>
+    <ul class="m-latest-list">
+        {volist name="article.alsoViewed" id="av" key="avIdx"}
+        <li class="{if condition="$avIdx eq 1"}is-first{/if}">
+            <span class="m-latest-index">{$avIdx}</span>
+            <a href="{$av.url}" target="_self" title="{$av.title}">{$av.title}</a>
+            <time>{$av.date}</time>
+        </li>
+        {/volist}
+    </ul>
+</section>
+{/notempty}
+
+{notempty name="article.sameCategoryLatest"}
+<!-- 2026-11-26：文章内容下方独立「最新内容」板块 -->
+<section class="m-latest-panel" aria-labelledby="m-latest-title">
+    <div class="m-latest-head">
+        <div class="m-latest-heading">
+            <h2 id="m-latest-title"><span class="m-latest-spark" aria-hidden="true"></span>最新内容</h2>
+            <p>{$article.lottery.name} · 持续更新</p>
+        </div>
+        <a class="m-latest-more" href="/m{$article.lotteryUrl}" target="_self">更多<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+    </div>
+    <ul class="m-latest-list">
+        {volist name="article.sameCategoryLatest" id="lt" key="ltIdx"}
+        <li class="{if condition="$ltIdx eq 1"}is-first{/if}">
+            <span class="m-latest-index">{$ltIdx}</span>
+            <a href="{$lt.url}" target="_self" title="{$lt.title}">{$lt.title}</a>
+            <time>{$lt.date}</time>
+        </li>
+        {/volist}
+    </ul>
+</section>
+{/notempty}

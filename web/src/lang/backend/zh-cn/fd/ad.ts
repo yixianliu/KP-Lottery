@@ -1,0 +1,18 @@
+export default {
+    title: '广告位',
+    ID: 'ID',
+    Position: '展示位置',
+    'Ad title': '广告标题',
+    Image: '图片地址',
+    'Jump link': '跳转链接',
+    Weigh: '权重',
+    Status: '状态',
+    Enable: '启用',
+    Disable: '禁用',
+    'Batch operation': '批量操作',
+    'Batch enable': '批量启用',
+    'Batch disable': '批量禁用',
+    'Please select data': '请先选择数据',
+    'Operation failed': '操作失败',
+    'Batch success': '批量操作成功',
+}

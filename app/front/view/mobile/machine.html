@@ -1,0 +1,87 @@
+<div class="m-machine">
+    <div class="m-page-title">{$lottery.name}{$machineName}</div>
+
+    <!-- 当期号码：3 位彩用红/蓝球，大彩种用带蓝色尾号的球 -->
+    {notempty name="machineFirst.issue"}
+    <div class="m-machine-current">
+        <div class="m-machine-current-head">
+            <strong>第 {$machineFirst.issue} 期</strong>
+            <span>{$machineFirst.date}</span>
+        </div>
+        <div class="m-machine-current-balls">
+            {volist name="machineFirst.current_digits" id="d" key="k"}
+            <span class="m-ball {if condition="($machineType eq 'trial') || (!$machine.is_digit && $k gt 5)"}m-ball--blue{else /}m-ball--red{/if}">{$d}</span>
+            {/volist}
+        </div>
+    </div>
+    {/notempty}
+
+    <!-- 独立板块互链：开奖结果 / 开机号 / 试机号 -->
+    <div class="m-machine-links">
+        <a href="{$machineLink.list}">开奖结果</a>
+        {if condition="!empty($machine.config.kaiji)"}<a href="{$machineLink.kaiji}" class="{if condition="$machineType eq 'kaiji'"}is-on{/if}">开机号</a>{/if}
+        {if condition="!empty($machine.config.trial)"}<a href="{$machineLink.trial}" class="{if condition="$machineType eq 'trial'"}is-on{/if}">试机号</a>{/if}
+    </div>
+
+    <div class="m-section-title">{$lottery.name}{$machineName}历史列表</div>
+
+    <!-- 3 位彩：开机号（含试机号/奖号/同号） -->
+    {if condition="$machine.is_digit && $machineType eq 'kaiji'"}
+    <div class="m-machine-table-wrap">
+        <table class="m-machine-table">
+            <thead><tr><th>期数</th><th>开机号</th><th>试机号</th><th>奖号</th><th>同号</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td>
+                <td class="is-kaiji">{notempty name="mr.kaiji_balls"}{volist name="mr.kaiji_balls" id="kb" key="kk"}<span class="m-machine-mini">{$kb}</span>{/volist}{else /}-{/notempty}</td>
+                <td>{notempty name="mr.trial_balls"}{volist name="mr.trial_balls" id="tb" key="tk"}<span class="m-machine-mini is-trial">{$tb}</span>{/volist}{else /}-{/notempty}</td>
+                <td class="is-prize">{$mr.prize}</td>
+                <td>{notempty name="mr.same_kaiji"}{$mr.same_kaiji}{else /}0{/notempty}</td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+    </div>
+    <!-- 3 位彩：试机号（含大小比/奇偶比） -->
+    {elseif condition="$machine.is_digit && $machineType eq 'trial'" /}
+    <div class="m-machine-table-wrap">
+        <table class="m-machine-table">
+            <thead><tr><th>期数</th><th>试机号</th><th>奖号</th><th>同号</th><th>大小</th><th>奇偶</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td>
+                <td class="is-kaiji">{notempty name="mr.trial_balls"}{volist name="mr.trial_balls" id="tb" key="tk"}<span class="m-machine-mini is-trial">{$tb}</span>{/volist}{else /}-{/notempty}</td>
+                <td class="is-prize">{$mr.prize}</td>
+                <td>{$mr.same}</td>
+                <td>{$mr.big}:{$mr.small}</td>
+                <td>{$mr.odd}:{$mr.even}</td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+    </div>
+    <!-- 大彩种开机号：6+1 / 5+2 + 奇偶/大小/跨度 -->
+    {else /}
+    <div class="m-machine-table-wrap">
+        <table class="m-machine-table">
+            <thead><tr><th>期数</th><th>开机号</th><th>奇偶</th><th>大小</th><th>跨度</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td>
+                <td class="is-kaiji">{volist name="mr.kaiji_balls" id="b" key="k"}<span class="m-machine-mini {if condition="$k gt 5"}is-blue{/if}">{$b}</span>{/volist}</td>
+                <td>{$mr.odd}:{$mr.even}</td>
+                <td>{$mr.big}:{$mr.small}</td>
+                <td>{$mr.span}</td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+    </div>
+    {/if}
+
+    {empty name="machine.list"}<p class="m-empty">{$machine.msg}</p>{/empty}
+    <p class="m-machine-note">数据来自开奖记录，与开奖结果、自动采集实时联动；仅供参考，理性购彩。</p>
+</div>

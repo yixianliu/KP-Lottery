@@ -1,0 +1,302 @@
+<!--
+    号码分布图（NumGrid）1:1 复刻模板（对标站 3d345.com 同构 DOM）
+    字段：LotteryChartCatalogService::buildRefGridModel() 取自逐页采集的字段契约
+    kl8：ul.grid-list > li × 每期一张 8 行 × 10 列数字盘（1-80）+ p.grid-issue，
+         样式为 zchart-ref.css 末尾「2026-11-15d 快乐8 号码分布图 NumGrid 收口层」
+         （对标站 kl8/hmfb.vue scoped 内联样式原样本地化）。
+    其它彩种：保留原「单行一期 × N 列 + 表尾出现次数」矩阵与 light-square 皮肤。
+-->
+<div class="zc-page zc-page--legacy zc-page--ref zc-page--grid"
+     data-chart="{$chartName}"
+     data-code="{$ocode}"
+     data-ref-skin="1"
+     data-ref-kind="grid"
+     data-period="{$chartModel.limit}"
+     data-available="{$chartModel.rowCount}"
+     data-latest-issue="{$chartModel.latestIssue}">
+
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title">{$lottery.name} · {$chartTitle}</h1>
+            <p class="zc-desc">{$chartModel.description}</p>
+        </div>
+        <div class="zc-head-tools">
+            <span class="zc-live">共 {$chartModel.rowCount} 期 · 最新 {$chartModel.latestIssue}</span>
+            <button type="button" class="zc-tool" data-act="help" aria-expanded="false" aria-controls="zc-help">使用说明</button>
+        </div>
+    </header>
+
+    <section class="zc-help" id="zc-help" hidden>
+        <div class="zc-help-grid">
+            <div class="zc-help-card">
+                <h3>号码矩阵</h3>
+                <p>每行一期，每列一个号码（01-{$chartModel.columnCount}）；当期开出的号码红底白字高亮，其余按 10 号段交替浅黄 / 浅蓝。</p>
+            </div>
+            <div class="zc-help-card">
+                <h3>选中态</h3>
+                <p>点击任意号码格可标记 / 取消标记（红底），便于手动圈选关注号码；点击表头期号可对比。</p>
+            </div>
+            <div class="zc-help-card">
+                <h3>出现次数</h3>
+                <p>表尾统计每个号码在所选期数内的出现次数，辅助判断冷热。</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="zc-ctrl" role="toolbar" aria-label="走势图控制栏">
+        <div class="zc-ctrl-item">
+            <span class="zc-ctrl-label">期数</span>
+            <div class="zc-seg" data-ctrl="period" role="group" aria-label="选择期数">
+                {volist name="chartModel.periods" id="p" key="pk"}
+                <a class="zc-seg-btn {if condition="$p.value eq $chartModel.defaultPeriod"}on{/if}"
+                   href="?limit={$p.value}">{$p.value}</a>
+                {/volist}
+            </div>
+        </div>
+        <div class="zc-ctrl-item zc-ctrl-item--week">
+            <span class="zc-ctrl-label">星期</span>
+            <div class="zc-seg zc-seg--sm" data-ctrl="weekday" role="group" aria-label="按星期筛选">
+                <button type="button" data-weekday="" class="on">全周</button>
+                <button type="button" data-weekday="一">一</button>
+                <button type="button" data-weekday="二">二</button>
+                <button type="button" data-weekday="三">三</button>
+                <button type="button" data-weekday="四">四</button>
+                <button type="button" data-weekday="五">五</button>
+                <button type="button" data-weekday="六">六</button>
+                <button type="button" data-weekday="日">日</button>
+            </div>
+        </div>
+        <div class="zc-ctrl-item zc-ctrl-item--search">
+            <label class="zc-search">
+                <input type="search" data-ctrl="search" placeholder="按期号查找" aria-label="按期号查找" autocomplete="off">
+            </label>
+        </div>
+        <label class="zc-switch"><input type="checkbox" data-ctrl="omit" checked><span>显示遗漏</span></label>
+    </div>
+
+    <div class="zoushi-chart-page zc-legacy-chart {if condition="$chartModel.gridMode eq 'kl8'"}kl8-grid-page{/if}">
+        <div class="zc-header">
+            <nav class="zc-chart-nav" aria-label="{$lottery.name}同级走势图">
+                <span class="zc-chart-nav-title">同级走势</span>
+                {volist name="chartSections" id="sec" key="sidx"}
+                <div class="zc-chart-nav-group">
+                    <span class="zc-chart-nav-label">{$sec.title}</span>
+                    {volist name="sec.links" id="sib"}
+                    <a class="zc-chart-nav-link {if condition="$sib.on"}is-on{/if}" href="{$sib.url}" target="_self" {if condition="$sib.on"}aria-current="page"{/if}>{$sib.name}</a>
+                    {/volist}
+                </div>
+                {/volist}
+                {empty name="chartSections"}<span class="zc-chart-nav-empty">暂无同级走势图</span>{/empty}
+                <a class="zc-chart-nav-all" href="/zoushi/{$ocode}" target="_self">全部走势</a>
+            </nav>
+        </div>
+
+        <div class="zoushi-toolbar">
+        </div>
+
+        <div class="table-wrap" data-role="scroll">
+            <div class="loading-mask" style="display:none"><div class="loading-spinner"></div></div>
+            {if condition="$chartModel.gridMode eq 'spiral'"}
+            <!-- 七乐彩江恩螺旋图：对标站每期一张 5 行 × 6 列螺旋数字盘，期号在表头 -->
+            <ul class="grid-list">
+                {volist name="chartModel.gridCards" id="card" key="ck"}
+                <li data-issue="{$card.issue}" data-weekday="{$card.weekday}">
+                    <table class="num-grid"><thead><tr><th colspan="6">第 {$card.issue} 期</th></tr></thead><tbody>
+                        {volist name="card.rows" id="gr" key="grk"}
+                        <tr>
+                            {volist name="gr.cells" id="gc" key="gck"}
+                            <td class="{$gc.cls}">{$gc.html|raw}</td>
+                            {/volist}
+                        </tr>
+                        {/volist}
+                    </tbody></table>
+                </li>
+                {/volist}
+            </ul>
+            {elseif condition="$chartModel.gridMode eq 'lqsh'"}
+            <!-- 双色球六行 lice：对标站每期一张 4 行 × 4 列数字盘，期号在表头 -->
+            <ul class="grid-list">
+                {volist name="chartModel.gridCards" id="card" key="ck"}
+                <li data-issue="{$card.issue}" data-weekday="{$card.weekday}">
+                    <table class="num-grid"><thead><tr><th colspan="4">第 {$card.issue} 期</th></tr></thead><tbody>
+                        {volist name="card.rows" id="gr" key="grk"}
+                        <tr>
+                            {volist name="gr.cells" id="gc" key="gck"}
+                            <td class="{$gc.cls}">{$gc.html|raw}</td>
+                            {/volist}
+                        </tr>
+                        {/volist}
+                    </tbody></table>
+                </li>
+                {/volist}
+            </ul>
+            {elseif condition="$chartModel.gridMode eq 'kl8'"}
+            <!-- 对标站 kl8/hmfb.vue 同构 DOM：每期一张 8 行 × 10 列数字盘 -->
+            <ul class="grid-list">
+                {volist name="chartModel.gridCards" id="card" key="ck"}
+                <li data-issue="{$card.issue}" data-weekday="{$card.weekday}">
+                    <table class="num-grid"><tbody>
+                        {volist name="card.rows" id="gr" key="grk"}
+                        <tr>
+                            {volist name="gr.cells" id="gc" key="gck"}
+                            <td class="{$gc.cls}">{$gc.html|raw}</td>
+                            {/volist}
+                        </tr>
+                        {/volist}
+                    </tbody></table>
+                    <p class="grid-issue">第 {$card.issue} 期</p>
+                </li>
+                {/volist}
+            </ul>
+            {else /}
+            <table class="num-grid" data-col-count="{$chartModel.columnCount}">
+                <thead>
+                    <tr class="ng-head-row">
+                        <th class="sticky-col sticky-col-1 ng-th-issue">期号</th>
+                        {volist name="chartModel.columns" id="col" key="ck"}
+                        <th class="ng-th">{php}echo str_pad((string)((int)($col['value'] ?? 0)),2,'0',STR_PAD_LEFT);{/php}</th>
+                        {/volist}
+                    </tr>
+                </thead>
+                <tbody data-role="tbody">
+                    {volist name="chartModel.rows" id="row" key="ri"}
+                    <tr class="data-row" data-row-index="{$ri-1}" data-issue="{$row.issue}" data-weekday="{$row.weekday}">
+                        <td class="sticky-col sticky-col-1 ng-issue">{$row.issue}</td>
+                        {volist name="row.cells" id="cell" key="ci"}
+                        <td class="{$cell.cls}">{$cell.html|raw}</td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                    <tr class="stat-row">
+                        <td colspan="1" class="sticky-col sticky-col-1 stat-label">出现次数</td>
+                        {volist name="chartModel.statCells" id="sc" key="sci"}
+                        <td class="{$sc.cls}">{$sc.html|raw}</td>
+                        {/volist}
+                    </tr>
+                </tbody>
+            </table>
+            {/if}
+        </div>
+
+        <div class="info-box">
+            <div class="info-title" data-act="info"><span class="arrow down">&#9660;</span><i>i</i>使用说明</div>
+            <div class="info-content" data-role="info-content">
+                <p>{$chartModel.description}</p>
+                <p>{$chartModel.legend}</p>
+                <p>{$chartModel.tip}</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="zc-foot">
+        <p class="zc-foot-legend">{$chartModel.legend}</p>
+        <p class="zc-foot-tip">{$chartModel.tip}</p>
+    </footer>
+</div>
+
+<script>
+(function () {
+    var page = document.querySelector('.zc-page--grid');
+    if (!page) { return; }
+    var tbody = page.querySelector('tbody[data-role="tbody"]');
+    // 星期 / 期号筛选
+    function applyFilter() {
+        var wd = (page.querySelector('[data-ctrl="weekday"] .on') || {}).getAttribute
+            ? page.querySelector('[data-ctrl="weekday"] .on').getAttribute('data-weekday') : '';
+        var q = (page.querySelector('[data-ctrl="search"]') || {}).value || '';
+        q = q.trim();
+        var rows = tbody ? tbody.querySelectorAll('tr.data-row') : [];
+        rows.forEach(function (tr) {
+            var okW = !wd || tr.getAttribute('data-weekday') === wd;
+            var okQ = !q || (tr.getAttribute('data-issue') || '').indexOf(q) >= 0;
+            tr.style.display = (okW && okQ) ? '' : 'none';
+        });
+        // kl8 数字盘：每个 li 是一期，筛选作用于卡片而非表格行
+        page.querySelectorAll('.grid-list > li').forEach(function (li) {
+            var okW = !wd || li.getAttribute('data-weekday') === wd;
+            var okQ = !q || (li.getAttribute('data-issue') || '').indexOf(q) >= 0;
+            li.style.display = (okW && okQ) ? '' : 'none';
+        });
+    }
+    page.querySelectorAll('[data-ctrl="weekday"] button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            page.querySelectorAll('[data-ctrl="weekday"] button').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+            applyFilter();
+        });
+    });
+    var search = page.querySelector('[data-ctrl="search"]');
+    if (search) { search.addEventListener('input', applyFilter); }
+    // 选中态：点击号码格切换标记
+    if (tbody) {
+        tbody.addEventListener('click', function (e) {
+            var td = e.target.closest('td.ng-clickable');
+            if (!td) { return; }
+            td.classList.toggle('ng-sel');
+        });
+    }
+
+    // 【2026-11-16 按钮可用性修复】号码盘页不加载 zchart-legacy.js，
+    // 页头「使用说明 / 复制数据 / 全屏」与信息盒此前均无 JS 接管，点击毫无反应。
+    // 此处按 legacy 语义补齐，且只在本页 (.zc-page--grid) 生效，避免影响其它皮肤。
+    var wrap = page.querySelector('.table-wrap');
+    function toggleFullscreen() {
+        if (!wrap) { return; }
+        var on = !wrap.classList.contains('zc-full');
+        wrap.classList.toggle('zc-full', on);
+        document.body.classList.toggle('zc-full-on', on);
+    }
+    function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+    page.addEventListener('click', function (e) {
+        var actEl = e.target.closest('[data-act]');
+        if (!actEl || !page.contains(actEl)) { return; }
+        switch (actEl.getAttribute('data-act')) {
+            case 'help':
+                var help = page.querySelector('#zc-help');
+                if (help) {
+                    help.hidden = !help.hidden;
+                    actEl.setAttribute('aria-expanded', help.hidden ? 'false' : 'true');
+                    actEl.classList.toggle('is-on', !help.hidden);
+                }
+                break;
+            case 'copy':
+                var lines = [];
+                var rows = page.querySelectorAll('.grid-list > li, tbody tr.data-row');
+                rows.forEach(function (r) {
+                    if (r.style.display === 'none') { return; }
+                    lines.push(Array.prototype.map.call(r.querySelectorAll('th, td, .grid-issue'), function (c) {
+                        return (c.textContent || '').replace(/\s+/g, ' ').trim();
+                    }).join('\t'));
+                });
+                var text = lines.join('\n');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)['catch'](function () { fallbackCopy(text); });
+                } else { fallbackCopy(text); }
+                break;
+            case 'fullscreen':
+                toggleFullscreen();
+                break;
+            case 'info':
+                var content = page.querySelector('[data-role="info-content"]');
+                var arrow = actEl.querySelector('.arrow');
+                if (content) { content.hidden = !content.hidden; }
+                if (arrow) { arrow.classList.toggle('down', content && !content.hidden); }
+                break;
+            default:
+                break;
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (wrap) { wrap.classList.remove('zc-full'); }
+            document.body.classList.remove('zc-full-on');
+        }
+    });
+})();
+</script>

@@ -1,0 +1,435 @@
+/* ==========================================================================
+   排列三 / 排列五走势图 · 对标站 3d345.com 表格图表 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   加载顺序：zchart.css → zchart-ref.css → zchart-ref-adapter.css → 本文件。
+   zchart-ref.css 是对标站内联 <style> 的原样本地化（变量、边框、行高列宽、
+   球号、遗漏、连线、统计柱图），本文件只做两件事：
+     ① 用 [data-replica-skin="1"] 把特异性抬高，抵消 zchart.css 外壳与旧字段
+        契约皮肤对 th/td/球号/遗漏值的覆盖，保证逐像素沿用对标站口径；
+     ② 收口 pl3 / p5 与 ssq 的彩种差异（单位号奖号列 44px、无前导零、
+        表头分区名），并把本站 ECharts 增强面板隔离在 1:1 表格之外。
+   仅作用于 /zoushi-chart/pl3/* 与 /zoushi-chart/p5/*；其它彩种零影响。
+   ========================================================================== */
+
+.zc-page[data-replica-skin="1"] {
+    padding: 0;
+    background: #ededed;
+}
+
+.zc-page[data-replica-skin="1"] .zoushi-chart-page {
+    --red: #e74c3c;
+    --blue: #3498db;
+    --green: #27ae60;
+    --purple: #8e44ad;
+    --yellow: #f1c40f;
+    --orange: #e67e22;
+    --gray: #95a5a6;
+    --yellow-dark: #d4ac0d;
+    --st-row-even: #f9f9f9;
+    --st-row-odd: #fff;
+    --st-line-color: #bbb;
+    background: #ededed;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 0 0 16px;
+    box-sizing: border-box;
+}
+
+/* ── 表格骨架：对标站 table / th / td 口径 ───────────────────────────── */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    width: 100% !important;
+    font-size: 12px !important;
+    text-align: center !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] th,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] td {
+    border: none !important;
+    padding: 2px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+    vertical-align: middle !important;
+    position: relative;
+    box-shadow: inset 0 0 0 0.5px #e5e5e5 !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 1.2rem;
+    font-size: 12px;
+    font-weight: normal !important;
+    color: #333;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead th,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    text-align: center !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr:nth-of-type(even) td {
+    background: var(--st-row-even) !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr:nth-of-type(odd) td {
+    background: var(--st-row-odd) !important;
+}
+
+/* ── 固定列 / 列宽：对标站 colgroup 全为 width:auto，由 CSS 锁定 ───── */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .sticky-col {
+    position: sticky;
+    z-index: 10;
+    left: 0;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .sticky-col-1 {
+    width: 68px !important;
+    min-width: 68px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .sticky-col-2,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .sticky-col-3 {
+    width: 44px !important;
+    min-width: 44px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-2,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-3 {
+    width: 44px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .col-digit,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .digit {
+    width: 22px !important;
+    min-width: 22px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .col-cat {
+    width: 36px !important;
+    min-width: 36px !important;
+}
+/* 指定 PL3 子版块：大小/奇偶/质合/012路/升平降/大中小六个属性区间继续收窄
+   （36px -> 28px，每组 200px -> 160px）；仅服务层标记的 zc-col-narrow 列生效。 */
+.zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] .zc-col-narrow {
+    width: 28px !important;
+    min-width: 28px !important;
+}
+/* ── hz 和值/宫数页：对标站 col-cat 实测 23-26px（1-2 字符内容宽，
+   由单元格 min-width 撑底），本站 min-width:36px 会把宫数列撑到 40px，
+   比相邻 col-digit(26px) 宽 14px，宫数命中折线被横向拉伸而显错位。
+   收窄到内容宽（min-width:1.2rem 与单元格同源），与 col-digit 对齐。
+   col-digit 同步放开 22px 定宽（对标站 1 字符列 23px，本站恒 26px，
+   导致宫数区整体右移约 35px），使表格总宽与宫数折线逐点贴合对标站。 */
+.zc-page[data-replica-skin="1"][data-chart="hz"] .zoushi-chart-page .col-cat {
+    width: auto !important;
+    min-width: 1.2rem !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="hz"] .zoushi-chart-page .col-digit {
+    width: auto !important;
+    min-width: 1.2rem !important;
+}
+
+/* ── tu-lh 连号分布：紧凑前导列 + 宽连号区 ───────────────────────────
+   本站刻意偏离目标：前导「期号日期/奖号」收窄到 100/80px，把剩余宽度
+   全部让给连号区的三个 col-digit 列（table-layout:fixed 下 colgroup 的
+   col 宽度优先于首行单元格，故 col 与 cell 需同步覆盖）。 */
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page table[data-zoushi-chart-table] {
+    table-layout: fixed !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-1 {
+    width: 100px !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-2 {
+    width: 80px !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page .sticky-col-1 {
+    width: 100px !important;
+    min-width: 100px !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page .sticky-col-2 {
+    width: 80px !important;
+    min-width: 80px !important;
+}
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page .col-digit {
+    width: auto !important;
+    min-width: 22px !important;
+}
+
+/* ── tu-cd 成对走势：铺满容器（前端刻意偏离对标站的 640px 上限）──────
+   对标站页面 html{max-width:640px}，成对三列各 86px、表格总宽 630px；
+   本站页面容器约 1300px。为消除右侧大面积留白，改 table-layout:fixed +
+   width:100% 让表格铺满容器，前导两列（期号日期/奖号）锁定为对标站实测
+   绝对值 218/144px，剩余宽度由成对三列弹性吸收（与 tu-lh 全宽规约一致）。 */
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page table[data-zoushi-chart-table] {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-1 {
+    width: 218px !important;
+}
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-2 {
+    width: 144px !important;
+}
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page .sticky-col-1 {
+    width: 218px !important;
+    min-width: 218px !important;
+}
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page .sticky-col-2 {
+    width: 144px !important;
+    min-width: 144px !important;
+}
+/* 成对三列：弹性吸收剩余宽度（fixed 布局下未显式定宽列平分余宽），
+   窄屏（容器 <700px）退化为 82px 紧凑间距避免压扁 */
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-leaf-cd {
+    width: auto !important;
+    min-width: 82px !important;
+}
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-cd"] .zoushi-chart-page .col-digit {
+    width: auto !important;
+    min-width: 82px !important;
+}
+
+/* ── 分区线 / 分组底色 / 分区标题色 ─────────────────────────────────── */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .l-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--st-line-color, #bbb);
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .r-line::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--st-line-color, #bbb);
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .grp-even { background-color: #f0f7ff; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .grp-odd  { background-color: #fff; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .section-0_9,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .section-type { color: var(--red); }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .section-shape { color: var(--blue); }
+
+/* ── 命中球 / 遗漏值 / 属性标记 ─────────────────────────────────────── */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page tbody td .omit,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page tbody td .ball,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page tbody td .mark-bg {
+    position: relative;
+    z-index: 3;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .ball {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    border-radius: 50% !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-indent: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .ball.mark-square { border-radius: 3px !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .mark-bg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .omit {
+    color: var(--blue) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .red-bg   { background: var(--red) !important;   color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .blue-bg  { background: var(--blue) !important;  color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .green-bg { background: var(--green) !important; color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .purple-bg{ background: var(--purple) !important;color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .yellow-bg{ background: var(--yellow) !important;color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .gray-bg  { background: var(--gray) !important;  color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .orange-bg{ background: var(--orange) !important;color: #fff !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .kpi-text,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .dyn-text {
+    display: inline-block;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    line-height: 26px;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .cat-drawn {
+    display: inline-block; padding: 0 4px; border-radius: 2px;
+    background: #8e44ad; color: #fff; font-size: 11px;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .shape-drawn {
+    display: inline-block; padding: 0 4px; border-radius: 2px;
+    background: #3498db; color: #fff; font-size: 11px;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .hit-badge {
+    position: absolute; top: -2px; right: -4px; height: 14px; line-height: 14px;
+    padding: 0 3px; border-radius: 10px 10px 10px 0;
+    background: var(--green); color: #fff; font-size: 9px; font-weight: 700; z-index: 4;
+}
+/* 自定义顺序组选：脚标紧跟命中数字右上角，不再落在整格最右侧 */
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="zdysx"] .zoushi-chart-page .hit-badge {
+    right: auto !important;
+    left: calc(50% + 14px) !important;
+}
+/* tu-zx 组选分布：本站页面容器全宽（约 1300px），组选 col-digit 列被
+   弹性撑宽到约 88px，命中球居中后默认 right:-4px 会把角标钉在整格最右
+   侧（距球心约 36px）。对标站 html 上限 640px，组选列窄（约 26px），
+   同样 right:-4px 的角标天然贴着球的右上角。故按 zdysx 同规约改为
+   以球心（单元格 50%）为基准右移 14px，让角标紧跟命中数字右上角。 */
+.zc-page[data-replica-skin="1"][data-code="pl3"][data-chart="tu-zx"] .zoushi-chart-page .hit-badge {
+    right: auto !important;
+    left: calc(50% + 14px) !important;
+}
+
+/* ── 表尾统计行与柱状图 ────────────────────────────────────────────── */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-row td {
+    vertical-align: bottom;
+    padding-bottom: 4px;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-label {
+    text-align: center; font-size: 11px; color: #666;
+    background: #f7f7f7 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-count { margin: 0 0 4px; font-size: 11px; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-bar-td { height: 60px !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-bar-cell {
+    display: flex; flex-direction: column; height: 100%;
+    align-items: center; justify-content: flex-end;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .stat-bar-wrap {
+    flex: 1; min-height: 0; width: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz {
+    display: inline-block; width: 6px; border-radius: 2px 2px 0 0;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz-red    { background: var(--red); }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz-blue   { background: var(--blue); }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz-green  { background: var(--green); }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz-purple { background: var(--purple); }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zz-yellow { background: var(--yellow); }
+
+/* ── 奖号 / 期号：对标站 sticky-col 内为 12px 纯文本，无胶囊与粗体 ───
+   【2026-12-05】:not([data-cell]) 排除期号/日期切换跨度——否则该规则
+   display:inline !important 会压过 [data-cell="date"]{display:none} /
+   .show-date [data-cell="issue"]{display:none}，切换控件视觉失效。 */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-prize-text,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .sticky-col-2 span:not([data-cell]) {
+    display: inline !important;
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #333 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    letter-spacing: 0 !important;
+    line-height: 18px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page [data-cell="date"] { display: none; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.show-date [data-cell="issue"] { display: none; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.show-date [data-cell="date"] { display: inline; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.hide-omit .omit { visibility: hidden; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.hide-lines .l-line::before,
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.hide-lines .r-line::before { display: none; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page.hide-lines svg.trend-lines { visibility: hidden; }
+
+/* ── 本站外壳与 1:1 表格之间的隔离 ─────────────────────────────────── */
+.zc-page[data-replica-skin="1"] > .zc-head,
+.zc-page[data-replica-skin="1"] > .zc-ctrl {
+    background: #fff;
+    border-bottom: 1px solid #ededed;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .table-wrap {
+    position: relative;
+    background: #fff;
+    margin: 8px 0;
+    width: 100%;
+    max-height: calc(100vh - 200px);
+    overflow: auto;
+}
+.zc-page[data-replica-skin="1"] .zc-replica-extras {
+    background: #fff;
+    margin: 8px 0 0;
+    padding: 12px;
+    border-top: 1px solid #ededed;
+}
+.zc-page[data-replica-skin="1"] .zc-replica-extras .zc-echarts { height: 260px; }
+.zc-page[data-replica-skin="1"] .zc-replica-extras .zc-echarts--bars { height: 220px; }
+.zc-page[data-replica-skin="1"] > .zc-foot { background: #fff; }
+
+/* ── 中和 zchart.css 对 .zc-hit-ball / .zc-omit-num 的 !important 锁死 ───
+   zchart.css:1633 起把 [data-field-contract="1"] 下所有命中球强制成
+   22px 红色正圆（border-radius/background 均为 !important），会把对标站
+   的蓝色球与方形 mark-bg 全部抹平。此处用更高特异性把形状/配色交还给
+   单元格自身的 red-bg / blue-bg / ball / mark-bg class。            */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 18px !important;
+    text-indent: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.red-bg  { background: var(--red) !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.blue-bg { background: var(--blue) !important; }
+/* ding 定位指标页橙底实心框；基础中和规则把 orange-bg 一并置透明，需补回。
+   缺这条时橙底命中格显示为透明（只有数字、没有实心框），与 red/blue 不一致。 */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.orange-bg { background: var(--orange) !important; }
+/* 趋势页质合组用绿底实心框；基础中和规则会把 green-bg 一并置透明，需在这里补回。 */
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.green-bg { background: var(--green) !important; }
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.ball {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    line-height: 22px !important;
+}
+/* tu-lh 连号命中框：本站刻意偏离目标（正圆），改为明显加宽的圆角长方形，
+   四周留白不占满格子（格子宽约 346px，框宽 56px）；仅作用于 pl3 tu-lh
+   复刻皮肤，不影响其他页的 22px 正圆。选择器按 data-dim="connect" 单元格
+   内的 .ball 定位，兼容两种类形态：服务端渲染的 zc-hit-ball ball 与
+   增量追加行（zchart.js 走 TrendFieldContractService）只输出的 ball。 */
+.zc-page[data-replica-skin="1"][data-chart="tu-lh"] .zoushi-chart-page [data-dim="connect"] .ball {
+    box-sizing: border-box !important;
+    width: 56px !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    border-radius: 3px !important;
+    padding: 0 4px !important;
+    font-size: 11px !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-hit-ball.mark-bg {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+}
+.zc-page[data-replica-skin="1"] .zoushi-chart-page .zc-omit-num {
+    color: var(--blue) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+}
+/* 排列三使用说明：目标站由 Alpine x-show 控制开合，本地用等价 CSS/JS 保持 DOM 与交互一致 */
+.zc-page[data-code="pl3"] .info-box[x-data] .info-content[x-show] { display: none; }
+.zc-page[data-code="pl3"] .info-box[x-data][data-open] .info-content[x-show] { display: block; }
+.zc-page[data-code="pl3"] .info-box[x-data][data-open] .info-title .arrow { transform: rotate(180deg); }
+/* == /排列三 / 排列五 1:1 复刻收口层 == */

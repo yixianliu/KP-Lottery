@@ -1,0 +1,26 @@
+<div class="m-hub m-hub--trend">
+    <header class="m-hub-hero">
+        <span class="m-hub-kicker">CHART DIRECTORY</span>
+        <h1>{$hubTitle}</h1>
+        <p>{$hubSubtitle}</p>
+        <div class="m-hub-hero-foot"><b>08</b><span>个彩种</span><i aria-hidden="true"></i><span>全部图表一页直达</span></div>
+    </header>
+
+    {volist name="lotteries" id="lg" key="lgi"}
+    <section class="m-hub-card">
+        <div class="m-hub-card-head">
+            <span class="m-hub-ordinal" aria-hidden="true">{$lgi}</span>
+            <div class="m-hub-card-title">
+                <h2><a href="{$lg.url}" target="_self">{$lg.name}</a></h2>
+                <p>共 {$lg.count} 个图表入口</p>
+            </div>
+            <a class="m-hub-entry" href="{$lg.url}" target="_self">进入<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+        </div>
+        <div class="m-hub-links">
+            {volist name="lg.links" id="lk"}
+            <a href="{$lk.url}" target="_self" title="{$lk.name}"><i class="iconfont {$lk.icon}" aria-hidden="true"></i><span>{$lk.name}</span></a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+</div>

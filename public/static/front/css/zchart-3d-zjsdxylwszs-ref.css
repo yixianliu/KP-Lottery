@@ -1,0 +1,50 @@
+/* ═══ 福彩3D 中间数定位遗漏走势（zjsdxylwszs）收口层 ═══
+   对标站 3d345.com/zoushi-chart/pl3/zjsdxylwszs（StatTable 遗留结构，
+   table[data-zoushi-chart-table]）。本页走 legacyChart() 链路，加载
+   zchart-legacy.css + zchart-guide-lines.css；本层最后加载，精确作用域
+   [data-chart="zjsdxylwszs"]，其它彩种 / 子版块零影响。
+
+   ① 表头边框灰：sticky 列（期号日期 / 奖号）右侧分隔线由 hmfb 同款的
+      1px #ddd 收为统一 0.5px #e5e5e5 发丝网格，与参考页 StatTable 的
+      box-shadow 同口径（参考页无 #ddd 分隔线）。
+   ② 列宽减少：期号日期列 sticky-col-1 68px（桌面）→ 62px，issue-date-switch
+      （flex 均分按钮）随之收窄，期号/日期按钮各 29px 仍容纳 2 字标签；
+      奖号列 sticky-col-2 44px（移动 42px）→ 40px，奖号内容「9,0,7」约 27px
+      仍留裕量。col-2 的 left 偏移随 col-1 宽度同步（62px）。
+   ③ 每 5 条数字数据一条横线沿用 zchart-guide-lines.css §17.3 的 1px #ccc，
+      本层不动（已对齐 hmfb 口径）。 */
+
+/* ① 表头 / 数据 sticky 列分隔线统一浅灰发丝（移除 1px #ddd） */
+.zc-page--legacy[data-code="3d"][data-chart="zjsdxylwszs"]
+.zoushi-chart-page .sticky-col {
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+}
+
+/* ② 列宽减少（桌面）：期号日期 68→62px，奖号 44→40px，col-2 left 同步 62px */
+.zc-page--legacy[data-code="3d"][data-chart="zjsdxylwszs"]
+.zoushi-chart-page .sticky-col-1 {
+    width: 62px !important;
+    min-width: 62px !important;
+}
+.zc-page--legacy[data-code="3d"][data-chart="zjsdxylwszs"]
+.zoushi-chart-page .sticky-col-2 {
+    width: 40px !important;
+    min-width: 40px !important;
+    left: 62px !important;
+}
+
+/* ② 列宽减少（移动，覆盖 zchart-legacy.css 的 60/42px）：期号日期 60→58px，
+   奖号 42→40px，col-2 left 同步 58px */
+@media (max-width: 767px) {
+    .zc-page--legacy[data-code="3d"][data-chart="zjsdxylwszs"]
+    .zoushi-chart-page .sticky-col-1 {
+        width: 58px !important;
+        min-width: 58px !important;
+    }
+    .zc-page--legacy[data-code="3d"][data-chart="zjsdxylwszs"]
+    .zoushi-chart-page .sticky-col-2 {
+        width: 40px !important;
+        min-width: 40px !important;
+        left: 58px !important;
+    }
+}

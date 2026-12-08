@@ -1,0 +1,13 @@
+<div class="m-simple">
+    <div class="m-page-title">{$simpleTitle}</div>
+    {if condition="isset($simpleTip) && $simpleTip"}<p class="m-meta">{$simpleTip}</p>{/if}
+    {if condition="isset($simpleRows) && $simpleRows"}
+    <ul class="m-link-list">
+        {volist name="simpleRows" id="row"}
+        <li><a href="{$row.url}">{if condition="isset($row.icon)"}<i class="iconfont {$row.icon} m-simple-icon"></i>{/if}<span>{$row.name}</span></a></li>
+        {/volist}
+    </ul>
+    {else /}
+    <p class="m-empty">该板块内容与 PC 站数据同源，可通过顶部导航返回首页继续浏览。</p>
+    {/if}
+</div>

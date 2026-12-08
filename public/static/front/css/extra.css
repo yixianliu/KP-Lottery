@@ -1,0 +1,2428 @@
+/* ===== from 3d345_home.html ===== */
+.friend-links { padding: 12px 15px; background: #fff; margin-bottom: 8px; }
+.friend-links-title { font-size: 15px; color: #333; margin-bottom: 8px; font-weight: 600; }
+.friend-links-list a { display: inline-block; margin: 0 10px 6px 0; font-size: 13px; color: #666; }
+.friend-links-list a:hover { color: #f60; }
+#back-to-top { display: none !important; }
+.article-ads { margin: 12px 0; }
+.article-ads .article-ad-row { margin-bottom: 10px; }
+.article-ads .article-ad-row img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.index-header .index-logo { display: block; text-align: center; font-size: 24px; font-weight: bold; color: #8e44ad; text-decoration: none; padding: 10px 0; }
+/* ===== 工具页彩种切换条公共样式（tool_tabs 组件，全工具共享） ===== */
+.tool-tabs { display: flex; overflow-x: auto; overflow-y: hidden; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; background: #fff; border-bottom: 1px solid #ededed; margin: 0; padding: 6px 4px 0; }
+.tool-tabs::-webkit-scrollbar { display: none; }
+.tool-tab { position: relative; flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; width: 64px; margin: 0 2px; padding: 4px 0 6px; color: #555; text-decoration: none; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+.tool-tab-icon { width: 24px; height: 24px; margin-bottom: 2px; border-radius: 50%; object-fit: cover; display: block; }
+.tool-tab-icon-fallback { display: block; width: 24px; height: 24px; line-height: 24px; margin-bottom: 2px; text-align: center; color: #9856d9; font-size: 20px; box-sizing: border-box; }
+.tool-tab-name { font-size: 12px; line-height: 1.2; }
+.tool-tab.is-active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: #9856d9; border-radius: 1px; }
+.tool-tab.is-active .tool-tab-name { color: #9856d9; font-weight: 700; }
+.copyright a { white-space: nowrap; display: inline-block; margin: 0 5px; }
+.footer .copyright { line-height: 1.8; padding: 10px 5px; }
+.lottery-official-links { clear: both; background: #fff; padding: 12px 15px; margin-bottom: 8px; }
+.lottery-official-links .lo-row { display: flex; align-items: flex-start; margin-bottom: 12px; }
+.lottery-official-links .lo-row:last-child { margin-bottom: 0; }
+.lottery-official-links .lo-logo { flex: 0 0 90px; margin-right: 12px; }
+.lottery-official-links .lo-logo img { display: block; width: 90px; height: auto; }
+.lottery-official-links .lo-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.7; color: #666; }
+.lottery-official-links .lo-line { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 4px; }
+.lottery-official-links .lo-line:last-child { margin-bottom: 0; }
+.lottery-official-links .lo-label { color: #999; white-space: nowrap; margin-right: 6px; }
+.lottery-official-links .lo-links { display: flex; flex-wrap: wrap; }
+.lottery-official-links .lo-links a { color: #666; white-space: nowrap; margin-right: 8px; margin-bottom: 2px; }
+.lottery-official-links .lo-links a:hover { color: #f60; }
+.lottery-official-links .lo-links a::after { content: '|'; color: #ccc; margin-left: 8px; }
+.lottery-official-links .lo-links a:last-child::after { display: none; }
+@media (max-width: 360px) {
+    .lottery-official-links .lo-logo { flex: 0 0 70px; }
+    .lottery-official-links .lo-logo img { width: 70px; }
+    .lottery-official-links .lo-body { font-size: 12px; }
+}
+.index-search-wrap { background: #fff; float: left; width: 100%; padding: 10px 0 15px; }
+.index-search-wrap .search { margin-top: 0; margin-bottom: 0; }
+
+/* ===== from 3d345_home.html ===== */
+.index-header { position: relative; }
+        .list-box .list-box-title { position: relative; }
+        .list-box .list-box-line {
+            top: 0;
+            max-width: 62%;
+            height: 34px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            text-align: right;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .list-box .list-box-line::-webkit-scrollbar { display: none; }
+        .list-box .list-box-line a {
+            float: none;
+            display: inline-block;
+        }
+
+/* ===== from 3d345_home.html ===== */
+.index-nav li a.active {
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+.index-nav li a.active span {
+    color: #9856d9;
+    font-weight: bold;
+}
+.index-nav li a.active i {
+    opacity: 0.9;
+}
+
+/* ===== from cat3d.txt ===== */
+.list-box-more-text {
+	float: right;
+	color: #9856d9;
+	/* width: 30%; */
+	display: block,
+    margin-top: 10px;
+}
+
+/* ===== from article.txt ===== */
+.article .info .author-actions { float: right; }
+    .article .info .author-actions .edit-btn {
+        display: inline-block; padding: 2px 10px; background: #9856d9; color: #fff;
+        border-radius: 3px; font-size: 13px; line-height: 1.5;
+    }
+    .article .info .author-actions .edit-btn i { display: inline; width: auto; margin-right: 3px; font-size: 12px; }
+
+/* ===== from lotteries.txt ===== */
+/* ===== News 局部换肤：仅作用于 .lotteries-index-page 根 ===== */
+    .lotteries-index-page {
+        background: #ededed;
+        color: #333;
+        font-size: 14px;
+        padding: 0 0 12px;
+        /* 兜底，避免父级覆盖 */
+        box-sizing: border-box;
+        line-height: 1.4;
+    }
+
+    /* 大神推荐横幅（紫色强调） */
+    .lotteries-index-page .lip-banner {
+        display: block;
+        background: #9856d9;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .lotteries-index-page .lip-banner-inner {
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .lotteries-index-page .lip-banner-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+    }
+    .lotteries-index-page .lip-banner-tag {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1px 6px;
+        font-size: 11px;
+        line-height: 1.4;
+        border-radius: 0;
+        white-space: nowrap;
+    }
+    .lotteries-index-page .lip-banner-text {
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .lotteries-index-page .lip-banner-arrow {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.85);
+        flex-shrink: 0;
+    }
+
+    /* 彩票卡片 */
+    .lotteries-index-page .lip-card {
+        background: #fff;
+        padding: 10px 18px 0;
+        border-radius: 0;
+        box-shadow: none;
+        margin-bottom: 4px;
+    }
+    .lotteries-index-page .lip-main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .lotteries-index-page .lip-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .lotteries-index-page .lip-main-right {
+        flex: 1;
+        min-width: 0;
+    }
+    .lotteries-index-page .lip-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+    .lotteries-index-page .lip-card-title {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+        flex: 1;
+        min-width: 0;
+    }
+    .lotteries-index-page .lip-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #333;
+    }
+    .lotteries-index-page .lip-meta {
+        font-size: 12px;
+        color: #888;
+        white-space: nowrap;
+    }
+    .lotteries-index-page .lip-video {
+        color: #f5a623;
+        font-size: 18px;
+        line-height: 1;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    /* 号码区 */
+    .lotteries-index-page .lip-numbers {
+        min-height: 24px;
+        padding: 2px 0 6px;
+        display: block;
+    }
+    .lotteries-index-page .lip-numbers-body {
+        flex: 1;
+        min-width: 0;
+        display: block;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .lotteries-index-page .lip-numbers-entry {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-right: -6px;
+        border-radius: 50%;
+        background: #f5f5f5;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .lotteries-index-page .lip-numbers-entry::after {
+        content: '';
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-top: 2px solid #9856d9;
+        border-right: 2px solid #9856d9;
+        transform: rotate(45deg);
+        margin-left: -3px;
+    }
+    .lotteries-index-page .lip-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+    }
+    .lotteries-index-page .lip-grid {
+        /* display: grid;
+        grid-template-columns: repeat(10, 1fr); */
+        gap: 5px 4px;
+        max-width: 100%;
+    }
+    .lotteries-index-page .lip-ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    .lotteries-index-page .lip-ball-red  { background: #e60012; }
+    .lotteries-index-page .lip-ball-blue { background: #2a82e4; }
+    .lotteries-index-page .lip-pending {
+        display: inline-block;
+        font-size: 12px;
+        color: #999;
+        padding: 4px 0;
+    }
+
+    /* 操作按钮行 */
+    .lotteries-index-page .lip-actions {
+        display: flex;
+        align-items: center;
+        margin: 6px -12px 0;
+        padding: 6px 0;
+        border-top: 1px solid #f0f0f0;
+    }
+    .lotteries-index-page .lip-action {
+        flex: 1;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        padding: 4px 0;
+        text-decoration: none;
+        line-height: 1.4;
+    }
+    .lotteries-index-page .lip-action-accent { color: #9856d9; }
+    .lotteries-index-page .lip-action-disabled {
+        color: #ccc;
+        cursor: default;
+        pointer-events: none;
+    }
+    .lotteries-index-page .lip-sep {
+        width: 1px;
+        height: 12px;
+        background: #e5e5e5;
+        flex-shrink: 0;
+    }
+
+    /* 小屏收敛：300-360 极窄屏 */
+    @media (max-width: 340px) {
+        .lotteries-index-page .lip-banner { margin-left: 6px; margin-right: 6px; }
+        .lotteries-index-page .lip-card   { margin-left: 6px; margin-right: 6px; padding: 8px 10px 0; }
+        .lotteries-index-page .lip-ball   { width: 20px; height: 20px; font-size: 10.5px; }
+        .lotteries-index-page .lip-banner-text { font-size: 12px; }
+    }
+
+/* ===== from zoushi.html ===== */
+/* ===== News 局部换肤：仅作用于 .zoushi-index-page 根 ===== */
+    .zoushi-index-page {
+        background: #ededed;
+        color: #333;
+        font-size: 14px;
+        line-height: 1.4;
+        box-sizing: border-box;
+        padding: 0 0 16px;
+    }
+
+    /* 顶部彩种 tabs：白底、紫色激活下划线（#9856d9，2px）、横向滚动、自动居中 */
+    .zoushi-index-page .zoushi-tabs {
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;          /* Firefox */
+        -ms-overflow-style: none;       /* IE/Edge legacy */
+        scroll-behavior: smooth;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 50%;
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        margin: 0;
+        padding: 6px 4px 0;
+    }
+    .zoushi-index-page .zoushi-tabs::-webkit-scrollbar { display: none; }
+    .zoushi-index-page .zoushi-tab {
+        position: relative;
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        width: 64px;
+        margin: 0 2px;
+        padding: 4px 0 6px;
+        color: #555;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        box-sizing: border-box;
+    }
+    .zoushi-index-page .zoushi-tab:focus { outline: none; }
+    .zoushi-index-page .zoushi-tab-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 2px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+    .zoushi-index-page .zoushi-tab-icon-fallback {
+        display: block;            /* 与 .zoushi-tab-icon 保持一致：消除行内基线差 */
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        margin-bottom: 2px;
+        text-align: center;
+        color: #9856d9;            /* 默认即与激活态同色，符合本轮规约 */
+        font-size: 20px;
+        box-sizing: border-box;
+    }
+    .zoushi-index-page .zoushi-tab-name {
+        font-size: 12px;
+        line-height: 1.2;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    /* 激活下划线：紫色 2px */
+    .zoushi-index-page .zoushi-tab.is-active::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 2px;
+        background: #9856d9;
+        border-radius: 1px;
+    }
+    .zoushi-index-page .zoushi-tab.is-active .zoushi-tab-name {
+        color: #9856d9;
+        font-weight: 700;
+    }
+    .zoushi-index-page .zoushi-tab.is-active .zoushi-tab-icon-fallback {
+        color: #9856d9;
+    }
+
+    /* section 通用：白底卡 + 浅灰 1px 分隔线 */
+    .zoushi-index-page .zoushi-section {
+        background: #fff;
+        margin: 8px 0px;
+        overflow: hidden;
+    }
+    .zoushi-index-page .zoushi-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        height: 44px;
+        border-bottom: 1px solid #ededed;
+        background: #fff;
+    }
+    .zoushi-index-page .zoushi-section-head.is-clickable {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .zoushi-index-page .zoushi-section-head-title {
+        display: inline-flex;       /* 与标题文字基线对齐 */
+        align-items: center;
+        gap: 6px;
+        /* color: #9856d9; */
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    .zoushi-index-page .zoushi-section-head-title i {
+        color: #9856d9;
+        font-size: 14px;            /* 与标题同号，基线自然对齐 */
+        line-height: 1;
+    }
+    .zoushi-index-page .zoushi-section-head-title span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-index-page .zoushi-section-arrow {
+        color: #9856d9;
+        font-size: 14px;
+        transition: transform 0.2s;
+        flex-shrink: 0;
+    }
+
+    /* icon-grid：5 列大图标（24px 紫色 FA），底部留白 */
+    .zoushi-index-page .zoushi-icon-grid {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 4px 0 6px;
+    }
+    .zoushi-index-page .zoushi-icon-item {
+        position: relative;
+        flex: 0 0 20%;
+        max-width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 4px 6px;       /* 顶部留更多空位给 NEW 角标，避免遮挡图标 */
+        color: #333;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+    .zoushi-index-page .zoushi-icon-item i {
+        font-size: 22px;             /* FA 字形在 24px 时视觉偏胖，改 22px 更精致 */
+        color: #9856d9;
+        margin-bottom: 6px;
+        line-height: 1;
+    }
+    .zoushi-index-page .zoushi-icon-item-title {
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: center;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-index-page .zoushi-icon-item.is-disabled {
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    /* card-grid：3 列，左上小标题 + 副标题 */
+    .zoushi-index-page .zoushi-card-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .zoushi-index-page .zoushi-card-item {
+        position: relative;
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;     /* 左对齐标题与副标题 */
+        height: 56px;
+        padding: 0 12px;             /* 统一左右内边距 12px，标题左对齐 */
+        border-right: 1px solid #ededed;
+        border-bottom: 1px solid #ededed;
+        color: #333;
+        text-decoration: none;
+        box-sizing: border-box;
+        /* overflow: hidden; */
+    }
+    .zoushi-index-page .zoushi-card-item-title {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 2px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-index-page .zoushi-card-item-subtitle {
+        font-size: 11px;
+        color: #999;
+        line-height: 1.3;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-index-page .zoushi-card-item.is-disabled {
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    /* link-grid：3 列普通链接 */
+    .zoushi-index-page .zoushi-link-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .zoushi-index-page .zoushi-link-item {
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 4px;
+        border-right: 1px solid #ededed;
+        border-bottom: 1px solid #ededed;
+        color: #333;
+        text-decoration: none;
+        font-size: 12px;
+        line-height: 1.3;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .zoushi-index-page .zoushi-link-item-title {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: center;
+    }
+    .zoushi-index-page .zoushi-link-item.is-disabled {
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    /* NEW 角标：紫色实色小圆点，定位到 icon-item 右上角并上推/右推避免遮挡图标 */
+    .zoushi-index-page .zoushi-new-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: #9856d9;
+        color: #fff;
+        font-size: 9px;
+        line-height: 12px;
+        padding: 0 4px;
+        border-radius: 9999px;
+        font-weight: 700;
+        z-index: 1;
+        pointer-events: none;
+        transform: translate(35%, -25%);   /* 推到右上角外侧，不压图标 */
+    }
+
+    /* 极窄屏 (300-340px) */
+    @media (max-width: 340px) {
+        .zoushi-index-page .zoushi-tab { width: 56px; }
+        .zoushi-index-page .zoushi-icon-item { flex: 0 0 25%; max-width: 25%; }
+        .zoushi-index-page .zoushi-icon-item i { font-size: 20px; }
+        .zoushi-index-page .zoushi-card-item { height: 52px; padding: 0 10px; }
+        .zoushi-index-page .zoushi-card-item-title { font-size: 12px; }
+        .zoushi-index-page .zoushi-link-item { height: 36px; }
+    }
+
+/* ===== from zoushi.html ===== */
+.lottery-top-nav {
+            background: #fff;
+            margin-bottom: 10px;
+        }
+        .lottery-top-nav .ltn-row {
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;          /* Firefox */
+            -ms-overflow-style: none;       /* IE/Edge legacy */
+            padding: 6px 8px;
+        }
+        .lottery-top-nav .ltn-row::-webkit-scrollbar { display: none; }
+        .lottery-top-nav .ltn-row + .ltn-row { border-top: 1px solid #f0f0f0; }
+        .lottery-top-nav .ltn-chip {
+            flex: 0 0 auto;
+            margin-right: 6px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 12px;
+            line-height: 1.4;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .lottery-top-nav .ltn-chip:last-child { margin-right: 0; }
+
+/* ===== from tool.txt ===== */
+/* ===== 试机号分析（news 本地主题：通栏方角内容块 + 主题紫 #9856d9；后端接口 /api/tools/sjh） ===== */
+    .sjh-page { background: #ededed; color: #333; font-size: 14px; line-height: 1.4; padding-bottom: 16px; }
+    .sjh-page .sjh-block { background: #fff; padding: 12px; margin-bottom: 10px; }
+
+    .sjh-page .sjh-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .sjh-page .sjh-filter select, .sjh-page .sjh-filter input {
+        height: 32px; box-sizing: border-box; border: 1px solid #e0d6ee; border-radius: 6px;
+        padding: 0 6px; font-size: 13px; color: #333; outline: none; background: #faf8fd;
+    }
+    .sjh-page .sjh-filter input { width: 96px; text-align: center; }
+    .sjh-page .sjh-filter select { width: 70px; }
+    .sjh-page .sjh-search {
+        display: inline-block; height: 32px; line-height: 32px; padding: 0 14px; border-radius: 16px;
+        background: #9856d9; color: #fff; font-size: 13px; text-decoration: none; -webkit-tap-highlight-color: transparent;
+    }
+    .sjh-page .sjh-search:active { filter: brightness(.93); }
+    .sjh-page .sjh-hint { font-size: 12px; color: #999; margin-top: 8px; }
+    .sjh-page .sjh-hint i { margin-right: 4px; }
+
+    .sjh-page .sjh-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #f0f0f0; border-radius: 8px; background: #fff; }
+    .sjh-page .sjh-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .sjh-page .sjh-table th, .sjh-page .sjh-table td { padding: 6px 5px; text-align: center; border: 1px solid #f0f0f0; white-space: nowrap; min-width: 34px; }
+    .sjh-page .sjh-table th { color: #666; background: #faf7fc; font-weight: 400; }
+    .sjh-page .sjh-table td { color: #333; }
+    .sjh-page .sjh-table .sjh-issue { color: #9856d9; }
+    .sjh-page .sjh-table .sjh-date { color: #999; }
+    .sjh-page .sjh-table .sjh-red { color: #e74c3c; }
+    .sjh-page .sjh-table .sjh-same { background: #fde2e2; color: #e74c3c; font-weight: 700; }
+    .sjh-page .sjh-table .sjh-group { background: #e6f0ff; color: #3b82f6; font-weight: 700; }
+    .sjh-page .sjh-table .sjh-link { color: #9856d9; text-decoration: none; }
+
+    .sjh-page .sjh-empty { color: #999; font-size: 13px; text-align: center; padding: 24px 0; }
+    .sjh-page .sjh-tip { text-align: center; color: #c8c8c8; font-size: 10px; margin-top: 10px; }
+
+    .sjh-page .sjh-toast {
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        z-index: 9999; display: none; align-items: center; max-width: 80%;
+        background: rgba(0,0,0,.75); color: #fff; font-size: 13px;
+        padding: 10px 18px; border-radius: 8px; pointer-events: none;
+        opacity: 0; transition: opacity .18s ease-out;
+    }
+    .sjh-page .sjh-toast.sjh-toast-show { opacity: 1; }
+    .sjh-page .sjh-toast i { margin-right: 6px; font-size: 15px; }
+
+/* ===== from tools3d.html ===== */
+/* ===== 工具数据导航页：视觉语言对齐 zoushi-index，仅作用于 .tools-index-page 根 ===== */
+    .tools-index-page {
+        background: #ededed;
+        color: #333;
+        font-size: 14px;
+        line-height: 1.4;
+        box-sizing: border-box;
+        padding: 0 0 16px;
+    }
+
+    /* 顶部彩种 tabs：白底、紫色激活下划线（#9856d9，2px）、横向滚动、自动居中 */
+    .tools-index-page .tools-tabs {
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-behavior: smooth;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 50%;
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        margin: 0;
+        padding: 6px 4px 0;
+    }
+    .tools-index-page .tools-tabs::-webkit-scrollbar { display: none; }
+    .tools-index-page .tools-tab {
+        position: relative;
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        width: 64px;
+        margin: 0 2px;
+        padding: 4px 0 6px;
+        color: #555;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        box-sizing: border-box;
+    }
+    .tools-index-page .tools-tab:focus { outline: none; }
+    .tools-index-page .tools-tab-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 2px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+    .tools-index-page .tools-tab-icon-fallback {
+        display: block;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        margin-bottom: 2px;
+        text-align: center;
+        color: #9856d9;
+        font-size: 20px;
+        box-sizing: border-box;
+    }
+    .tools-index-page .tools-tab-name {
+        font-size: 12px;
+        line-height: 1.2;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .tools-index-page .tools-tab.is-active::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 2px;
+        background: #9856d9;
+        border-radius: 1px;
+    }
+    .tools-index-page .tools-tab.is-active .tools-tab-name {
+        color: #9856d9;
+        font-weight: 700;
+    }
+
+    /* section 通用：白底卡 + 浅灰 1px 分隔线 */
+    .tools-index-page .tools-section {
+        background: #fff;
+        margin: 8px 0px;
+        overflow: hidden;
+    }
+    .tools-index-page .tools-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        height: 44px;
+        border-bottom: 1px solid #ededed;
+        background: #fff;
+    }
+    .tools-index-page .tools-section-head.is-clickable {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .tools-index-page .tools-section-head-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    .tools-index-page .tools-section-head-title i {
+        color: #9856d9;
+        font-size: 14px;
+        line-height: 1;
+    }
+    .tools-index-page .tools-section-head-title span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .tools-index-page .tools-section-head-title em {
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 400;
+        color: #bbb;
+    }
+    .tools-index-page .tools-section-arrow {
+        color: #9856d9;
+        font-size: 14px;
+        transition: transform 0.2s;
+        flex-shrink: 0;
+    }
+
+    /* card-grid：3 列，左上小标题 + 副标题 */
+    .tools-index-page .tools-card-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .tools-index-page .tools-card-item {
+        position: relative;
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        height: 56px;
+        padding: 0 12px;
+        border-right: 1px solid #ededed;
+        border-bottom: 1px solid #ededed;
+        color: #333;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+    .tools-index-page .tools-card-item-title {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 2px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .tools-index-page .tools-card-item-subtitle {
+        font-size: 11px;
+        color: #999;
+        line-height: 1.3;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* link-grid：3 列普通链接 */
+    .tools-index-page .tools-link-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .tools-index-page .tools-link-item {
+        position: relative;
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 4px;
+        border-right: 1px solid #ededed;
+        border-bottom: 1px solid #ededed;
+        color: #333;
+        text-decoration: none;
+        font-size: 12px;
+        line-height: 1.3;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .tools-index-page .tools-link-item-title {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    /* NEW 角标：紫色实色小圆点（同 zoushi-new-badge） */
+    .tools-index-page .tools-new-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: #9856d9;
+        color: #fff;
+        font-size: 9px;
+        line-height: 12px;
+        padding: 0 4px;
+        border-radius: 9999px;
+        font-weight: 700;
+        z-index: 1;
+        pointer-events: none;
+        transform: translate(35%, -25%);
+    }
+    .tools-index-page .tools-link-item .tools-new-badge {
+        transform: translate(0, 0);
+        top: 2px;
+        right: 2px;
+    }
+
+    /* 空态 */
+    .tools-index-page .tools-empty {
+        background: #fff;
+        margin: 8px 0;
+        padding: 40px 12px;
+        text-align: center;
+        color: #999;
+        font-size: 13px;
+    }
+
+    /* 极窄屏 (300-340px) */
+    @media (max-width: 340px) {
+        .tools-index-page .tools-tab { width: 56px; }
+        .tools-index-page .tools-card-item { height: 52px; padding: 0 10px; }
+        .tools-index-page .tools-card-item-title { font-size: 12px; }
+        .tools-index-page .tools-link-item { height: 36px; }
+    }
+
+/* ===== from lotdetail.html ===== */
+.lottery-detail-page {
+        background: #ededed;
+        color: #333;
+        font-size: 14px;
+        padding: 0 0 12px;
+        box-sizing: border-box;
+        line-height: 1.4;
+    }
+    .lottery-detail-page .ld-card {
+        background: #fff;
+        margin: 0 0 10px;
+        padding: 12px 14px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .lottery-detail-page .ld-card:first-child { margin-top: 10px; }
+
+    /* 头部：图标 + 彩种名 + 开奖时间 */
+    .lottery-detail-page .ld-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .lottery-detail-page .ld-title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+    .lottery-detail-page .ld-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .lottery-detail-page .ld-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #333;
+    }
+    .lottery-detail-page .ld-draw-info {
+        font-size: 12px;
+        color: #999;
+        white-space: nowrap;
+    }
+
+    /* 期号 + 切换 */
+    .lottery-detail-page .ld-period-line {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    .lottery-detail-page .ld-period-select {
+        font-size: 13px;
+        color: #9856d9;
+        border: 1px solid #e0ccf5;
+        border-radius: 4px;
+        padding: 1px 4px;
+        margin: 0 2px;
+        background: #faf5ff;
+    }
+    .lottery-detail-page .ld-draw-date {
+        font-size: 12px;
+        color: #999;
+        margin-left: 6px;
+    }
+
+    /* 号码球 */
+    .lottery-detail-page .ld-balls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+    .lottery-detail-page .ld-ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+    }
+    .lottery-detail-page .ld-ball-red  { background: linear-gradient(180deg, #f13042, #e60012); }
+    .lottery-detail-page .ld-ball-blue { background: linear-gradient(180deg, #4b97ec, #2a82e4); }
+
+    /* 形态统计 */
+    .lottery-detail-page .ld-stats {
+        border-top: 1px dashed #f0f0f0;
+        padding-top: 8px;
+    }
+    .lottery-detail-page .ld-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 4px 0;
+    }
+    .lottery-detail-page .ld-stat {
+        flex: 1 1 33%;
+        min-width: 30%;
+        font-size: 13px;
+        color: #888;
+        padding: 2px 0;
+    }
+    .lottery-detail-page .ld-stat span {
+        color: #e60012;
+        font-weight: 600;
+        margin-left: 2px;
+    }
+
+    /* 投注总额 / 滚动奖池 */
+    .lottery-detail-page .ld-sales {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        padding: 6px 0 2px;
+        font-size: 13px;
+        color: #888;
+    }
+    .lottery-detail-page .ld-sales-item em {
+        font-style: normal;
+        color: #e60012;
+        font-weight: 600;
+    }
+
+    /* 快捷入口 */
+    .lottery-detail-page .ld-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 0;
+        margin-top: 10px;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 10px;
+    }
+    .lottery-detail-page .ld-links a {
+        flex: 1 1 33%;
+        min-width: 30%;
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+        text-decoration: none;
+        padding: 4px 0;
+    }
+    .lottery-detail-page .ld-links a:active { color: #9856d9; }
+
+    /* 开奖详情表 */
+    .lottery-detail-page .ld-section-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    .lottery-detail-page .ld-section-title strong { color: #e60012; }
+    .lottery-detail-page .ld-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .lottery-detail-page .ld-table th,
+    .lottery-detail-page .ld-table td {
+        border: 1px solid #f0e6fa;
+        padding: 7px 6px;
+        text-align: center;
+    }
+    .lottery-detail-page .ld-table th {
+        background: #9856d9;
+        color: #fff;
+        font-weight: 500;
+    }
+    .lottery-detail-page .ld-table td:last-child { color: #e60012; }
+
+    /* 消息推荐 */
+    .lottery-detail-page .ld-sec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    .lottery-detail-page .ld-sec-name {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #333;
+    }
+    .lottery-detail-page .ld-sec-name::before {
+        content: '';
+        display: block;
+        width: 3px;
+        height: 14px;
+        background: #9856d9;
+        border-radius: 2px;
+        margin-right: 6px;
+    }
+    .lottery-detail-page .ld-sec-more {
+        font-size: 12px;
+        color: #999;
+        text-decoration: none;
+    }
+    .lottery-detail-page .ld-article {
+        display: block;
+        font-size: 13px;
+        color: #555;
+        text-decoration: none;
+        padding: 8px 0;
+        border-bottom: 1px dashed #f0f0f0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .lottery-detail-page .ld-article:last-child { border-bottom: none; }
+    .lottery-detail-page .ld-article:active { color: #9856d9; }
+
+    /* 热门工具 */
+    .lottery-detail-page .ld-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .lottery-detail-page .ld-tool {
+        flex: 0 0 calc(33.333% - 6px);
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+        text-decoration: none;
+        background: #faf5ff;
+        border-radius: 6px;
+        padding: 8px 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .lottery-detail-page .ld-tool:active { color: #9856d9; }
+
+    .lottery-detail-page .ld-empty {
+        background: #fff;
+        margin-top: 10px;
+        padding: 40px 12px;
+        text-align: center;
+        color: #999;
+        font-size: 13px;
+    }
+
+/* ===== from lotlist.html ===== */
+.lottery-history-page {
+        background: #ededed;
+        color: #333;
+        font-size: 14px;
+        padding: 0 0 12px;
+        box-sizing: border-box;
+        line-height: 1.4;
+    }
+    .lottery-history-page .lh-row {
+        position: relative;
+        background: #fff;
+        padding: 12px 14px;
+        margin: 0 0px 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .lottery-history-page .lh-row:first-child {
+        margin-top: 10px;
+    }
+    .lottery-history-page .lh-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #f0f0f0;
+    }
+    .lottery-history-page .lh-period {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+    }
+    .lottery-history-page .lh-period em {
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 400;
+        color: #999;
+        margin-left: 2px;
+    }
+    .lottery-history-page .lh-copy {
+        font-size: 11px;
+        color: #9856d9;
+        background: #f6efff;
+        border: none;
+        border-radius: 10px;
+        padding: 2px 8px;
+        margin-left: 6px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .lottery-history-page .lh-date {
+        font-size: 12px;
+        color: #999;
+        white-space: nowrap;
+    }
+    .lottery-history-page .lh-balls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .lottery-history-page .lh-ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+    }
+    .lottery-history-page .lh-ball-red  { background: linear-gradient(180deg, #f13042, #e60012); }
+    .lottery-history-page .lh-ball-blue { background: linear-gradient(180deg, #4b97ec, #2a82e4); }
+    .lottery-history-page .lh-trial {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+        padding: 6px 8px;
+        background: #fafafa;
+        border-radius: 6px;
+        font-size: 12px;
+        color: #999;
+    }
+    .lottery-history-page .lh-trial-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 3px;
+        border: 1px solid #e60012;
+        border-radius: 4px;
+        background: #fff;
+        color: #e60012;
+        font-size: 12px;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        box-sizing: border-box;
+    }
+    .lottery-history-page .lh-empty {
+        background: #fff;
+        margin: 10px;
+        border-radius: 8px;
+        padding: 40px 12px;
+        text-align: center;
+        color: #999;
+        font-size: 13px;
+    }
+    .lottery-history-page .lh-toggle {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .lottery-history-page .lh-toggle::after {
+        content: '';
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-left: 2px solid #bbb;
+        border-bottom: 2px solid #bbb;
+        transform: rotate(135deg);
+        transition: transform 0.2s;
+    }
+    .lottery-history-page .lh-row.lh-collapsed .lh-toggle::after {
+        transform: rotate(-45deg);
+    }
+    .lottery-history-page .lh-row.lh-collapsed .lh-trial {
+        display: none;
+    }
+    .lottery-history-page .lh-pagination {
+        padding: 4px 12px;
+    }
+
+/* ===== from zoushichart.html ===== */
+/* ═══ CSS 变量（Vue 全局定义） ═══ */
+    :root {
+        --red: #e74c3c;
+        --blue: #3498db;
+        --green: #27ae60;
+        --purple: #8e44ad;
+        --yellow: #f1c40f;
+        --orange: #e67e22;
+        --gray: #95a5a6;
+        --yellow-dark: #d4ac0d;
+        --st-row-even: #f9f9f9;
+        --st-row-odd: #fff;
+        --st-line-color: #bbb;
+    }
+
+    /* ═══ 页面换肤 ═══ */
+    [x-cloak] { display: none !important; }
+    .zoushi-chart-page {
+        background: #ededed;
+        color: #333;
+        font-size: 13px;
+        line-height: 1.4;
+        padding: 0 0 16px;
+        box-sizing: border-box;
+    }
+
+    /* ═══ 工具栏 ═══ */
+    .zoushi-chart-page .zoushi-toolbar {
+        background: #fff;
+        padding: 8px 12px;
+        border-bottom: 1px solid #ededed;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zoushi-toolbar .toolbar-btn {
+        height: 30px;
+        padding: 0 12px;
+        background: #9856d9;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zoushi-toolbar .toolbar-btn:hover { background: #7e46c1; }
+
+    /* ═══ 标题栏（返回 + 标题 + 主页） ═══ */
+    .zoushi-chart-page .zc-header {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+    }
+    .zoushi-chart-page .zc-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #333;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-back {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-right: 10px;
+    }
+    .zoushi-chart-page .zc-back i { font-size: 16px; }
+    .zoushi-chart-page .zc-home {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 10px;
+    }
+    .zoushi-chart-page .zc-home i { font-size: 16px; }
+    .zoushi-chart-page .zc-fullscreen {
+        color: #9856d9;
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zc-fullscreen i { font-size: 16px; }
+    /* 页内全屏：表格容器 fixed 布满视口（不走浏览器 Fullscreen API）。
+       不用 inset 简写（旧 Safari 不支持会失效导致无法滚动），四边显式声明 */
+    .zoushi-chart-page .table-wrap.zc-full {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        margin: 0;
+        max-height: none;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #fff;
+    }
+    /* 全屏态浮动还原按钮（图标不透明，圆圈背景半透明，hover 背景实心） */
+    .zc-full-exit {
+        display: none;
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 10000;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        color: #9856d9;
+        font-size: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s ease;
+    }
+    .zc-full-exit:hover { background: rgba(255, 255, 255, 1); }
+    body.zc-full-on .zc-full-exit { display: flex; }
+    .zoushi-chart-page:fullscreen {
+        background: #f5f5f5;
+        overflow: auto;
+    }
+
+    /* ═══ 筛选器 ═══ */
+    .zoushi-chart-page .zc-filters {
+        background: #fff;
+        padding: 10px 12px;
+        border-bottom: 1px solid #ededed;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zc-filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .zoushi-chart-page .zc-filter input,
+    .zoushi-chart-page .zc-filter select {
+        height: 30px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 0 6px;
+        font-size: 12px;
+        background: #fff;
+        color: #333;
+        min-width: 64px;
+    }
+    .zoushi-chart-page .zc-filter input[type="text"] { min-width: 90px; }
+    .zoushi-chart-page .zc-filter .filter-label {
+        font-size: 12px;
+        color: #666;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-submit {
+        height: 30px;
+        padding: 0 12px;
+        background: #9856d9;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .zc-submit:hover { background: #7e46c1; }
+
+    /* ═══ 表格容器（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .table-wrap {
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+        background: #fff;
+        margin: 8px 0;
+        width: 100%;
+        max-height: calc(100vh - 200px);
+        overflow: auto;
+        /* 自定义滚动条：透明黑色，不占用空间 */
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,0,0,0.3) transparent;
+    }
+    /* WebKit 滚动条样式 */
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.3);
+        border-radius: 3px;
+    }
+    .zoushi-chart-page .table-wrap::-webkit-scrollbar-thumb:hover {
+        background: rgba(0,0,0,0.5);
+    }
+    .zoushi-chart-page table {
+        border-collapse: collapse;
+        table-layout: auto;
+        width: 100%;
+        font-size: 12px;
+        text-align: center;
+    }
+    .zoushi-chart-page th,
+    .zoushi-chart-page td {
+        /* border: 1px solid #e5e5e5;  */
+        border: none;
+        padding: 2px;
+        height: 18px;
+        line-height: 18px;
+        vertical-align: middle;
+        position: relative;
+        box-shadow: inset 0 0 0 0.5px #e5e5e5;
+        white-space: nowrap;
+        /* overflow: hidden; */
+        text-overflow: ellipsis;
+        min-width: 1.2rem;
+    }
+
+    /* ═══ 分割线（逐条翻译自 StatTable.vue） ═══ */
+    /* 左侧粗竖线 */
+    .zoushi-chart-page .l-line::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--st-line-color, #bbb);
+    }
+    /* 右侧粗竖线 */
+    .zoushi-chart-page .r-line::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--st-line-color, #bbb);
+    }
+
+    /* ═══ 表头/表尾（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page thead th,
+    .zoushi-chart-page tfoot th {
+        background: #f7f7f7;
+        color: #666;
+        font-weight: normal;
+    }
+
+    /* ═══ 固定列（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .sticky-col {
+        position: sticky;
+        z-index: 10;
+        left: 0;
+    }
+    .zoushi-chart-page .sticky-col-1 {
+        width: 68px;
+        min-width: 68px;
+    }
+    .zoushi-chart-page .sticky-col-2 {
+        width: 44px;
+        min-width: 44px;
+    }
+    .zoushi-chart-page .sticky-col-3 {
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* ═══ 列宽（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .col-digit,
+    .zoushi-chart-page .digit {
+        width: 22px;
+    }
+    .zoushi-chart-page .col-cat {
+        width: 36px;
+    }
+
+    /* ═══ 分组间交替背景色（波色走势图等多组并排场景） ═══ */
+    .zoushi-chart-page .grp-even { background-color: #f0f7ff; }
+    .zoushi-chart-page .grp-odd { background-color: #fff; }
+
+    /* ═══ section 标题色（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .section-0_9 { color: var(--red); }
+    .zoushi-chart-page .section-type { color: var(--red); }
+    .zoushi-chart-page .section-shape { color: var(--blue); }
+
+    /* ═══ 隔行条纹（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page tbody tr:nth-of-type(even) td {
+        background: var(--st-row-even);
+    }
+    .zoushi-chart-page tbody tr:nth-of-type(odd) td {
+        background: var(--st-row-odd, #fff);
+    }
+
+    /* ═══ tbody td 内元素 z-index（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page tbody td .omit,
+    .zoushi-chart-page tbody td .ball,
+    .zoushi-chart-page tbody td .mark-bg {
+        position: relative;
+        z-index: 3;
+    }
+
+    /* ═══ 颜色类（逐条翻译自 StatTable.vue） ═══ */
+    .zoushi-chart-page .red-bg {
+        background: var(--red) !important;
+        color: #fff !important;
+        border-color: #e74c3c !important;
+    }
+    .zoushi-chart-page .blue-bg {
+        background: var(--blue) !important;
+        color: #fff !important;
+        border-color: #3498db !important;
+    }
+    .zoushi-chart-page .green-bg {
+        background: var(--green) !important;
+        color: #fff !important;
+        border-color: #52a374 !important;
+    }
+    .zoushi-chart-page .purple-bg {
+        background: var(--purple) !important;
+        color: #fff !important;
+        border-color: #9256ac !important;
+    }
+    .zoushi-chart-page .yellow-bg {
+        background: var(--yellow) !important;
+        color: #fff !important;
+        border-color: var(--yellow-dark) !important;
+    }
+    .zoushi-chart-page .gray-bg {
+        background: var(--gray) !important;
+        color: #fff !important;
+        border-color: #7f8c8d !important;
+    }
+    .zoushi-chart-page .orange-bg {
+        background: var(--orange) !important;
+        color: #fff !important;
+        border-color: #e67e22 !important;
+    }
+    .zoushi-chart-page .text-red { color: var(--red); }
+    .zoushi-chart-page .text-blue { color: var(--blue); }
+    .zoushi-chart-page .text-gray { color: #999; }
+
+    /* ═══ 单元格渲染（逐条翻译自 CellRenderer.vue） ═══ */
+    /* ball 渲染（digit-ball 模式） */
+    .zoushi-chart-page .ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+    }
+    .zoushi-chart-page .ball.mark-square {
+        border-radius: 3px;
+    }
+
+    /* mark-bg 渲染（digit-bg 模式） */
+    .zoushi-chart-page .mark-bg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    /* hit-badge（命中角标） */
+    .zoushi-chart-page .hit-badge {
+        position: absolute;
+        top: -2px;
+        right: -4px;
+        /* min-width: 14px; */
+        height: 14px;
+        line-height: 14px;
+        padding: 0 3px;
+        /* border-radius: 0 0 0 8px; */
+        border-radius: 10px 10px 10px 0;
+        background: var(--green);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        z-index: 4;
+    }
+
+    /* omit（遗漏值） */
+    .zoushi-chart-page .omit {
+        color: var(--blue);
+        font-size: 11px;
+    }
+
+    /* ═══ value 模式（纯文本 KPI） ═══ */
+    .zoushi-chart-page .kpi-text {
+        display: inline-block;
+        text-align: center;
+        font-size: 12px;
+        color: #333;
+        line-height: 26px;
+    }
+
+    /* ═══ cells 模式（描述单元格） ═══ */
+    .zoushi-chart-page .dyn-text {
+        display: inline-block;
+        font-size: 12px;
+        color: #333;
+        line-height: 26px;
+    }
+
+    /* cat-drawn / shape-drawn（逐条翻译自 StatTable.vue） */
+    .zoushi-chart-page .cat-drawn {
+        display: inline-block;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: #8e44ad;
+        color: #fff;
+        font-size: 11px;
+    }
+    .zoushi-chart-page .shape-drawn {
+        display: inline-block;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: #3498db;
+        color: #fff;
+        font-size: 11px;
+    }
+
+    /* ═══ 统计行（逐条翻译自 StatRow.vue） ═══ */
+    .zoushi-chart-page .stat-row td {
+        vertical-align: bottom;
+        padding-bottom: 4px;
+    }
+    .zoushi-chart-page .stat-label {
+        text-align: center;
+        font-size: 11px;
+        color: #666;
+    }
+    .zoushi-chart-page .stat-count {
+        margin: 0 0 4px;
+        font-size: 11px;
+    }
+    .zoushi-chart-page .stat-bar-cell {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    /* count 行需要显式行高，否则行高只够数字文本、柱状图区域≈0 不可见 */
+    .zoushi-chart-page .stat-bar-td { height: 60px; }
+    .zoushi-chart-page .stat-bar-wrap {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .zoushi-chart-page .zz {
+        display: inline-block;
+        width: 6px;
+        border-radius: 2px 2px 0 0;
+    }
+    .zoushi-chart-page .zz-red { background: var(--red); }
+    .zoushi-chart-page .zz-blue { background: var(--blue); }
+    .zoushi-chart-page .zz-orange { background: var(--orange); }
+    .zoushi-chart-page .zz-green { background: var(--green); }
+    .zoushi-chart-page .zz-purple { background: var(--purple); }
+    .zoushi-chart-page .zz-yellow { background: var(--yellow); }
+
+    /* ═══ barCompare 并排双柱（Vue StatRow.vue 样式） ═══ */
+    .zoushi-chart-page .stat-label-parts { font-weight: normal; line-height: 1.6; }
+    .zoushi-chart-page .legend-item { display: block; white-space: nowrap; }
+    .zoushi-chart-page .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+    .zoushi-chart-page .legend-dot.red { background: #ef5350; }
+    .zoushi-chart-page .legend-dot.blue { background: #42a5f5; }
+
+    .zoushi-chart-page .side-bar-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+        padding: 2px 0;
+    }
+    .zoushi-chart-page .side-bar-wrap {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+    }
+    .zoushi-chart-page .side-bar {
+        width: 10px;
+        border-radius: 2px 2px 0 0;
+    }
+    .zoushi-chart-page .side-bar.red { background: #ef5350; }
+    .zoushi-chart-page .side-bar.blue { background: #42a5f5; }
+    .zoushi-chart-page .side-bar-vals {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+    .zoushi-chart-page .val.red { color: #d32f2f; }
+    .zoushi-chart-page .val.blue { color: #1976d2; }
+
+    /* ═══ 标记行（逐条翻译自 MarkRow.vue） ═══ */
+    .zoushi-chart-page .marker-row td {
+        color: #666;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .marker-row td:active {
+        background: #eee;
+    }
+    .zoushi-chart-page .marker-label {
+        text-align: center;
+        font-weight: 700;
+    }
+    .zoushi-chart-page .mark-active {
+        color: #fff !important;
+    }
+    .zoushi-chart-page .marker-label-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 4px;
+    }
+    .zoushi-chart-page .add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px; height: 16px;
+        line-height: 1;
+        border: none; border-radius: 2px;
+        background: transparent;
+        color: #1678ff;
+        font-size: 14px; font-weight: bold;
+        cursor: pointer; padding: 0;
+    }
+    .zoushi-chart-page .add-btn:hover { background: #e6f0ff; }
+    .zoushi-chart-page .remove-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px; height: 16px;
+        line-height: 1;
+        border: none; border-radius: 2px;
+        background: transparent;
+        color: #999;
+        font-size: 14px; font-weight: bold;
+        cursor: pointer; padding: 0;
+    }
+    .zoushi-chart-page .remove-btn:hover { background: #f0f0f0; color: #e74c3c; }
+    .zoushi-chart-page .menu-wrap {
+        position: relative;
+        display: inline-flex;
+        z-index: 20;
+    }
+    .zoushi-chart-page .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        line-height: 1;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: #888;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 0;
+        transition: all .15s ease;
+    }
+    .zoushi-chart-page .menu-btn:hover {
+        background: #f0f0f0;
+        color: #333;
+    }
+    .zoushi-chart-page .menu-btn:active {
+        background: #e0e0e0;
+    }
+    .zoushi-chart-page .menu-pop {
+        min-width: 80px;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        padding: 4px 0;
+        animation: menuFadeIn .15s ease;
+    }
+    @keyframes menuFadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .zoushi-chart-page .table-wrap-flat {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* ═══ DigitSorter 排序面板（class 化替代 inline style） ═══ */
+    .zoushi-chart-page .sort-group { margin-bottom: 8px; }
+    .zoushi-chart-page .sort-group-label { font-size: 13px; color: #666; padding: 4px 2px 0; }
+    .zoushi-chart-page .sort-tip { margin: 0; padding: 0 2px; color: #999; font-size: 12px; }
+    .zoushi-chart-page .sort-tip-icon {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 1px solid #bbb;
+        color: #bbb;
+        text-align: center;
+        font-size: 9px;
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+    .zoushi-chart-page .sort-actions { display: flex; justify-content: center; gap: 10px; padding: 8px 0 2px; }
+    .zoushi-chart-page .sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .sort-btn-primary { background: #1678ff; color: #fff; border: 1px solid transparent; }
+    .zoushi-chart-page .sort-btn-ghost { background: #fff; color: #555; border: 1px solid #ddd; }
+    .zoushi-chart-page .menu-pop-fixed {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        margin: 0;
+    }
+    .zoushi-chart-page .menu-item {
+        padding: 8px 16px;
+        font-size: 13px;
+        color: #333;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .15s ease;
+    }
+    .zoushi-chart-page .menu-item:hover {
+        background: #f5f5f5;
+    }
+    .zoushi-chart-page .menu-item:active {
+        background: #eee;
+    }
+
+    /* ═══ 使用说明（逐条翻译自 InfoBox.vue） ═══ */
+    .zoushi-chart-page .info-box {
+        margin: 10px 0;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        background: #f9f9f9;
+        overflow: hidden;
+    }
+    .zoushi-chart-page .info-title {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        font-size: 14px;
+        color: #1678ff;
+        cursor: pointer;
+    }
+    .zoushi-chart-page .info-title .arrow {
+        margin-right: 6px;
+        transition: transform .2s;
+        color: #999;
+    }
+    .zoushi-chart-page .info-title .arrow.down { transform: rotate(180deg); }
+    .zoushi-chart-page .info-title i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #1678ff;
+        color: #fff;
+        font-style: normal;
+        font-size: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 6px;
+    }
+    .zoushi-chart-page .info-content {
+        padding: 0 10px 10px;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.6;
+    }
+    .zoushi-chart-page .info-content li { list-style: none; }
+
+    /* ═══ 加载遮罩 ═══ */
+    .zoushi-chart-page .loading-mask {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+    .zoushi-chart-page .loading-spinner {
+        width: 40px; height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #9856d9;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* ═══ issue/date 切换（逐条翻译自 TableHeader.vue） ═══ */
+    .zoushi-chart-page .issue-date-switch {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 11px;
+        font-weight: normal;
+    }
+    .zoushi-chart-page .switch-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #333;
+        padding: 2px 0;
+        background: linear-gradient(to bottom, #fdfdfd, #e8e8e8);
+        border: 1px solid #ccc;
+        transition: all .15s;
+    }
+    .zoushi-chart-page .switch-btn:first-child { border-radius: 3px 0 0 3px; border-right: none; }
+    .zoushi-chart-page .switch-btn:last-child { border-radius: 0 3px 3px 0; }
+    .zoushi-chart-page .switch-btn.active {
+        color: var(--blue);
+        background: linear-gradient(to bottom, #e8e8e8, #fdfdfd);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1);
+        font-weight: 500;
+    }
+
+    /* ═══ 折线图 SVG overlay ═══ */
+    .zoushi-chart-page .trend-lines {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* ═══ 分类导航组件 ═══ */
+    .zoushi-chart-page .zc-nav {
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        font-size: 13px;
+    }
+    /* 缩进状态：三栏布局 — 分类名(固定) + 图表列表(滚动) + 展开按钮(固定) */
+    .zoushi-chart-page .zc-nav-collapsed {
+        display: flex;
+        align-items: center;
+        height: 36px;
+    }
+    .zoushi-chart-page .zc-nav-category-fixed {
+        flex-shrink: 0;
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #9856d9;
+        white-space: nowrap;
+        border-right: 1px solid #eee;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+    .zoushi-chart-page .zc-nav-scroll {
+        flex: 1;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 8px;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .zoushi-chart-page .zc-nav-scroll::-webkit-scrollbar { display: none; }
+    .zoushi-chart-page .zc-nav-expand-btn {
+        flex-shrink: 0;
+        width: 28px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        color: #999;
+        font-size: 12px;
+        cursor: pointer;
+        border-left: 1px solid #eee;
+    }
+    .zoushi-chart-page .zc-nav-expand-btn:hover {
+        background: #f0f0f0;
+        color: #333;
+    }
+    .zoushi-chart-page .zc-nav-category {
+        color: #999;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-divider {
+        color: #ccc;
+        margin: 0 2px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-item {
+        color: #333;
+        text-decoration: none;
+        padding: 2px 6px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        transition: all .15s ease;
+    }
+    .zoushi-chart-page .zc-nav-item:hover {
+        background: #f0f0f0;
+    }
+    .zoushi-chart-page .zc-nav-item.is-current {
+        color: #9856d9;
+        font-weight: 700;
+        background: rgba(152, 86, 217, 0.08);
+    }
+    .zoushi-chart-page .zc-nav-expand-icon,
+    .zoushi-chart-page .zc-nav-collapse-icon {
+        color: #999;
+        font-size: 12px;
+        margin-left: 4px;
+        flex-shrink: 0;
+    }
+    .zoushi-chart-page .zc-nav-expanded {
+        background: #fff;
+        border-bottom: 1px solid #ededed;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    .zoushi-chart-page .zc-nav-expanded-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-bottom: 1px solid #ededed;
+        cursor: pointer;
+        font-weight: 700;
+        color: #333;
+    }
+    .zoushi-chart-page .zc-nav-row {
+        display: flex;
+        align-items: baseline;
+        padding: 6px 12px;
+        border-bottom: 1px solid #f5f5f5;
+        gap: 6px;
+    }
+    .zoushi-chart-page .zc-nav-row:last-child {
+        border-bottom: none;
+    }
+    .zoushi-chart-page .zc-nav-row.is-current {
+        background: rgba(152, 86, 217, 0.04);
+    }
+    .zoushi-chart-page .zc-nav-row-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #9856d9;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    .zoushi-chart-page .zc-nav-row-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    /* ═══ Sorter（列排序组件 — 翻译自 Vue DigitSorter.vue） ═══ */
+    .zoushi-sorter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #f5f5f5;
+        border-radius: 4px;
+        margin: 0 8px;
+        flex-wrap: wrap;
+    }
+    .zoushi-sorter .sorter-label {
+        font-size: 13px;
+        color: #333;
+        white-space: nowrap;
+    }
+    .zoushi-sorter .sorter-row {
+        flex: 1;
+        min-width: 0;
+    }
+    .zoushi-sorter .sorter-ball-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+    }
+    .zoushi-sorter .sorter-ball {
+        flex: none;
+        aspect-ratio: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #666;
+        font-size: clamp(11px, 3vw, 14px);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        transition: all .15s ease;
+        box-shadow: 0 1px 2px rgba(0,0,0,.15);
+    }
+    .zoushi-sorter .sorter-ball.active {
+        color: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    }
+    .zoushi-sorter .sorter-btns {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    .zoushi-sorter .sorter-confirm,
+    .zoushi-sorter .sorter-reset {
+        height: 28px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    .zoushi-sorter .sorter-confirm {
+        background: #9856d9;
+        color: #fff;
+    }
+    .zoushi-sorter .sorter-confirm:hover { background: #7e46c1; }
+    .zoushi-sorter .sorter-reset {
+        background: #fff;
+        color: #555;
+        border: 1px solid #ddd;
+    }
+    .zoushi-sorter .sorter-reset:hover { background: #f0f0f0; }
+
+    /* ═══ NumGrid（号码盘组件 — 翻译自 Vue NumGrid.vue） ═══ */
+    .zoushi-chart-page .num-grid {
+        border-collapse: collapse;
+        margin: 0 auto;
+        background: #fff;
+    }
+    .zoushi-chart-page .num-grid td {
+        width: 19px;
+        min-width: 19px;
+        height: 19px;
+        padding: 0;
+        border: 1px solid #e8e8e8;
+        text-align: center;
+        font-size: 11px;
+        line-height: 19px;
+    }
+    /* 源站 light-square 主题色：b-2 浅黄 / b-3 浅蓝 */
+    .zoushi-chart-page .num-grid .ng-b2 { background: #ffffd9 !important; color: #caa65b; }
+    .zoushi-chart-page .num-grid .ng-b3 { background: #d3ecfe !important; color: #8ca7b7; }
+    /* 命中格（源站 q-1）：红底白字 */
+    .zoushi-chart-page .num-grid .ng-hit { background: #c00 !important; color: #fff; }
+    /* 选中格（标记行手动点选）：与命中格同色系色块 */
+    .zoushi-chart-page .num-grid .ng-sel { background: #c00 !important; color: #fff; }
+    .zoushi-chart-page .num-grid td.ng-clickable { cursor: pointer; }
+
+    /* ═══ CollapsePanel（折叠面板组件 — 翻译自 Vue CollapsePanel.vue） ═══ */
+    .zoushi-chart-page .collapse-panel { width: 100%; }
+    .zoushi-chart-page .collapse-panel .panel-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 2px 0;
+        color: #1678ff;
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .zoushi-chart-page .collapse-panel .chevs {
+        display: inline-flex;
+        flex-direction: column;
+        line-height: 0;
+    }
+    .zoushi-chart-page .collapse-panel .chevs svg {
+        margin: -2px 0;
+        transition: transform .15s;
+    }
+    .zoushi-chart-page .collapse-panel .chevs.down svg {
+        transform: rotate(180deg);
+    }
+    .zoushi-chart-page .collapse-panel .panel-btns {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 0 2px;
+    }
+    .zoushi-chart-page .collapse-panel .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+    .zoushi-chart-page .collapse-panel .btn.primary {
+        background: #1678ff;
+        color: #fff;
+    }
+    .zoushi-chart-page .collapse-panel .btn.ghost {
+        background: #fff;
+        color: #555;
+        border-color: #ddd;
+    }
+
+    /* ═══ 行条纹：rowStripe 配置色覆盖 CSS 变量（无配置则沿用 :root 默认），
+           由既有 tbody tr:nth-of-type(odd/even) td 规则统一作用于
+           数据行/标记行/统计行（nth-of-type 只数 tr，
+           x-if 的 template 锚点元素不参与计数），JS 动态增删行无需处理 ═══ */
+    .zoushi-chart-page {
+        --st-row-odd: #fff;
+        --st-row-even: #f9f9f9;
+    }
+
+    /* ═══ 出号个数 2×2 象限小表（kl8HmtjZones，class 化替代逐格 inline style） ═══ */
+    .zoushi-chart-page .zone-quad {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        background: #2f7dd1;
+        color: #fff;
+        border-radius: 3px;
+        overflow: hidden;
+        line-height: 1.2;
+        text-align: center;
+        min-width: 2.6em;
+    }
+
+/* ===== from zoushichart.html ===== */
+.zoushi-admin-edit-btn {
+    position: fixed; top: 12px; right: 12px; z-index: 999;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(99,102,241,.9); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    transition: background .2s;
+}
+.zoushi-admin-edit-btn:hover { background: rgba(79,70,229,1); }
+
+/* ===== from zoushichart.html ===== */
+.digit-sorter { width: 100%; }
+.digit-sorter .ball-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 6px 2px; }
+.digit-sorter .ball {
+    flex: none; aspect-ratio: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: #fff; font-size: clamp(11px, 3vw, 14px); font-weight: 600;
+    cursor: grab; user-select: none; touch-action: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.digit-sorter .ball.source { opacity: .25; }
+.digit-sorter .ball.drop-target { outline: 2px dashed #1678ff; outline-offset: 2px; }
+.sorter-ghost-ball {
+    position: fixed; z-index: 1000; pointer-events: none;
+    transform: translate(-50%, -50%) scale(1.12);
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: #fff; font-size: 14px; font-weight: 600;
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+    opacity: .95; cursor: grabbing;
+}

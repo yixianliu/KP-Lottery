@@ -1,0 +1,746 @@
+/* ==========================================================================
+ | 福多多前台 · 文章详情页 / 文章列表页 视觉升级收口层（2026-11-21a）
+ | --------------------------------------------------------------------------
+ | 加载顺序：位于 fd-front-polish.css 之后，作为文章类页面的最后一层收口。
+ |
+ | 【作用域】
+ |   详情页：html[data-page-key^="article:"]   （/3dyc/191970.html 等）
+ |   列表页：html[data-page-key^="category:"] （/3d/3ddm.html 等）
+ |   不触碰搜索页（search）、关于页（about）、首页（home）、频道页，
+ |   因此 .list-news / .list-box 等通用类在其他页面保持原样。
+ |
+ | 【铁律】
+ |   1. 颜色一律走 --fd-* 令牌并派生局部令牌，自动适配 classic/fresh/sunset/night
+ |      四套主题与 body.fd-density-* 密度；禁止新增硬编码品牌色/圆角。
+ |   2. 圆角走 --fd-card-radius（night 主题自动收 2px）。
+ |   3. 只改表现层：不改 DOM 结构、不改任何 JS。
+ |   4. .content 必须保留 overflow:hidden —— common.js 的「展开全文」依赖
+ |      JS 写入内联 height(800px) + 本属性裁剪；一旦改成 visible，折叠即失效。
+ |   5. 颜色规则不加 reduced-motion 守卫；仅 transition/animation 在 reduce 下关闭。
+ | ========================================================================== */
+
+/* ---------- 局部令牌：详情 / 列表共用，随主题即时联动 ---------- */
+html[data-page-key^="article:"],
+html[data-page-key^="category:"] {
+    --ad-strong: var(--fd-text);
+    --ad-muted: var(--fd-muted);
+    --ad-line: var(--fd-border);
+    --ad-soft: var(--fd-accent-soft);
+    --ad-accent: var(--fd-accent);
+    --ad-ink: var(--fd-accent-ink);
+    --ad-surface: var(--fd-surface);
+    --ad-radius: var(--fd-card-radius);
+}
+
+/* ==========================================================================
+ | 一、文章详情页
+ | ========================================================================== */
+
+/* ① 主阅读卡片：舒适的内边距，让标题/正文/落款有呼吸感 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article {
+    padding: 26px 28px 22px;
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius);
+    background: var(--ad-surface);
+}
+
+/* ② 标题：左对齐 + 品牌色竖条，确立视觉起点与内容层级 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .title {
+    position: relative;
+    margin: 0 0 14px;
+    padding-left: 15px;
+    text-align: left;
+    color: var(--ad-strong);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: .01em;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .26em;
+    bottom: .26em;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--ad-accent);
+}
+
+/* ③ 元信息：横排胶囊化，与标题左缘对齐；分类链接用品牌色 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    float: none;
+    margin: 0 0 22px;
+    padding: 0 0 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--ad-line);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 0;
+    color: var(--ad-muted);
+    font-size: 12.5px;
+    line-height: 24px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info span i {
+    padding-right: 0;
+    color: var(--ad-accent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info a {
+    color: var(--ad-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info a:hover {
+    color: var(--ad-ink);
+    text-decoration: underline;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .info code {
+    color: var(--ad-muted);
+    font-family: inherit;
+}
+
+/* ④ 正文：行高与字距微调；overflow:hidden 为折叠逻辑的硬性契约 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    color: var(--ad-strong);
+    font-size: 15.5px;
+    line-height: 1.9;
+    letter-spacing: .01em;
+    word-break: break-word;
+}
+/* Markdown 正文：把 markdown.css 内的硬编码紫色令牌桥接到当前主题 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content.fd-markdown {
+    --md-text: var(--fd-text);
+    --md-strong: var(--fd-text);
+    --md-muted: var(--fd-muted);
+    --md-primary: var(--fd-accent);
+    --md-primary-soft: var(--fd-accent-soft);
+    --md-line: var(--fd-border);
+    --md-panel: var(--fd-accent-soft);
+    --md-code-bg: var(--fd-accent-soft);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content.fd-html p {
+    margin: 0 0 1.15em;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content.fd-html p:last-child {
+    margin-bottom: 0;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+    border-radius: calc(var(--ad-radius) - 4px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content a {
+    color: var(--ad-accent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content a:hover {
+    color: var(--ad-ink);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content blockquote {
+    margin: 18px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--ad-accent);
+    border-radius: 0 calc(var(--ad-radius) - 4px) calc(var(--ad-radius) - 4px) 0;
+    background: var(--ad-soft);
+    color: var(--ad-strong);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content th,
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content td {
+    padding: 9px 12px;
+    border: 1px solid var(--ad-line);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content th {
+    background: var(--ad-soft);
+    color: var(--ad-ink);
+    font-weight: 600;
+}
+
+/* ⑤ 展开全文：遮罩跟随主题表面色（night 下不再是白块），按钮走品牌色 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .more-content {
+    margin: -80px 0 18px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .more-content.expanded {
+    margin: 16px 0 18px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .more-content .more-content-mask {
+    height: 80px;
+    background: linear-gradient(180deg, transparent, var(--ad-surface) 94%);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .more-content .more-content-text {
+    width: min(90%, 360px);
+    height: 40px;
+    background: var(--ad-accent);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: .02em;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ad-accent) 26%, transparent);
+    transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .more-content .more-content-text:hover {
+    background: var(--ad-ink);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--ad-accent) 34%, transparent);
+    transform: translateY(-1px);
+}
+
+/* ⑥ 标签：淡底胶囊，hover 反色为品牌实心 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .article-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ad-line);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-tag > span {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 2px;
+    color: var(--ad-accent);
+    font-size: 15px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-tag a {
+    margin-right: 0;
+    padding: 4px 12px;
+    background: var(--ad-soft);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--ad-ink);
+    font-size: 12px;
+    line-height: 20px;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-tag a:hover {
+    background: var(--ad-accent);
+    border-color: var(--ad-accent);
+    color: #fff;
+}
+
+/* ⑦ 版权声明：品牌淡底 + 左侧竖线，替换 legacy 灰底硬编码 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .entry-copyright {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: var(--ad-soft);
+    border: 1px solid var(--ad-line);
+    border-left: 3px solid var(--ad-accent);
+    border-radius: calc(var(--ad-radius) - 4px);
+    color: var(--ad-muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+
+/* ⑧ 文内推广位：轻量虚线胶囊，hover 转实线品牌描边 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-ads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-ads a {
+    padding: 5px 11px;
+    background: var(--ad-surface);
+    border: 1px dashed var(--ad-line);
+    border-radius: calc(var(--ad-radius) - 6px);
+    color: var(--ad-accent);
+    font-size: 12px;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-ads a:hover {
+    background: var(--ad-soft);
+    border-style: solid;
+    border-color: var(--ad-accent);
+    color: var(--ad-ink);
+}
+
+/* ⑨ 上一篇 / 下一篇：双栏卡片，hover 抬升 + 品牌描边 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    float: none;
+    margin: 0 0 14px;
+    background: transparent;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+    height: auto;
+    min-height: 54px;
+    padding: 11px 34px 11px 16px;
+    background: var(--ad-surface);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius);
+    color: var(--ad-strong);
+    line-height: 1.55;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+/* 「上一篇：/ 下一篇：」前缀固定不换行；标题单独省略，整条始终一行 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a .article-nav-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a .article-nav-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a:hover {
+    background: var(--ad-soft);
+    border-color: var(--ad-accent);
+    color: var(--ad-ink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--ad-accent) 12%, transparent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a span {
+    color: var(--ad-muted);
+    font-size: 12px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a:hover span {
+    color: var(--ad-accent);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a::before {
+    border-left-color: var(--ad-line);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a::after {
+    border-left-color: var(--ad-surface);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev a:hover::after {
+    border-left-color: var(--ad-soft);
+}
+
+/* ⑩ 猜你喜欢：板块标题与正文卡片保持同一圆角/描边语言 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .list-box.list-cut {
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius);
+}
+
+/* ⑪ 文章详情两列布局：正文 2/3 + 同级大类最新文章 1/3（2026-11-23） */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-layout .article-main { min-width: 0; }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-layout .article-aside {
+    position: sticky;
+    top: 14px;
+    min-width: 0;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-card {
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius);
+    background: var(--ad-surface);
+    padding: 16px 16px 12px;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--ad-line);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ad-strong);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-head i { color: var(--ad-accent); font-size: 16px; }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-list { list-style: none; margin: 0; padding: 0; }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-list li {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--ad-line);
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-list li:last-child { border-bottom: 0; }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-list li a {
+    display: block;
+    color: var(--ad-ink);
+    font-size: 13.5px;
+    line-height: 1.6;
+    text-decoration: none;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-list li a:hover { color: var(--ad-accent); }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-date { display: block; margin-top: 3px; color: var(--ad-muted); font-size: 11.5px; }
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-aside-empty { margin: 6px 0; color: var(--ad-muted); font-size: 13px; }
+@media (max-width: 900px) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-layout { grid-template-columns: minmax(0, 1fr); }
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-layout .article-aside { position: static; }
+}
+
+/* ==========================================================================
+ | 二、文章列表页
+ | ========================================================================== */
+
+/* ① 主卡片内边距与板块标题：品牌竖条 + 细分隔线 */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news {
+    padding: 18px 20px;
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title,
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box .list-box-title {
+    display: flex;
+    align-items: center;
+    margin: 0 0 14px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--ad-line);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box-title > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box-title > span::before {
+    content: '';
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--ad-accent);
+}
+
+/* ② 列表项：仅标题（2026-11-25 起取消简介），细分隔 + hover 淡底，单行省略 */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li {
+    position: relative;
+    margin: 0 0 4px;
+    padding: 11px 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--ad-line);
+    border-radius: calc(var(--ad-radius) - 4px);
+    transition: background .18s ease, border-color .18s ease;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:hover {
+    background: var(--ad-soft);
+    border-color: var(--ad-soft);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a {
+    display: block;
+    text-decoration: none;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .item h2 {
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ad-strong);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: color .18s ease;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:hover .item h2 {
+    color: var(--ad-ink);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .item p {
+    display: -webkit-box;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ad-muted);
+    font-size: 12.5px;
+    line-height: 1.65;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* ③ 分页：全站统一为品牌色，补齐 hover / 当前页 / 禁用态 */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list {
+    padding: 18px 0 4px;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list a,
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list b {
+    height: 34px;
+    line-height: 32px;
+    margin: 0 6px 0 0;
+    padding: 0 14px;
+    border: 1px solid var(--ad-line);
+    border-radius: calc(var(--ad-radius) - 4px);
+    background: var(--ad-surface);
+    color: var(--ad-strong);
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list b {
+    background: var(--ad-accent);
+    border-color: var(--ad-accent);
+    color: #fff;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list a:hover {
+    background: var(--ad-soft);
+    border-color: var(--ad-accent);
+    color: var(--ad-ink);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list a.disabled,
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list a.disabled:hover {
+    background: var(--ad-surface);
+    border-color: var(--ad-line);
+    color: var(--ad-muted);
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ④ 热点阅读：序号徽章 + 悬停淡底，前 3 名品牌实心 */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--ad-line);
+    border-radius: calc(var(--ad-radius) - 6px);
+    transition: background .18s ease;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li:hover {
+    background: var(--ad-soft);
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li em {
+    flex: 0 0 22px;
+    height: 22px;
+    margin: 0;
+    background: var(--ad-soft);
+    border-radius: 6px;
+    color: var(--ad-ink);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 22px;
+    text-align: center;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li:nth-child(-n+3) em {
+    background: var(--ad-accent);
+    color: #fff;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li a {
+    flex: 1 1 auto;
+    overflow: hidden;
+    color: var(--ad-strong);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .click-ul li:hover a {
+    color: var(--ad-ink);
+}
+
+/* ==========================================================================
+ | 三、响应式：移动端收紧字号/内边距，上下篇改单栏
+ | ========================================================================== */
+@media (max-width: 767px) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article {
+        padding: 16px;
+    }
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .title {
+        font-size: 21px;
+    }
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article-next-prev {
+        grid-template-columns: 1fr;
+    }
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news {
+        padding: 14px;
+    }
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li {
+        padding: 11px 10px;
+    }
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .item h2 {
+        font-size: 15px;
+    }
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list a,
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .page-list b {
+        margin-right: 4px;
+        padding: 0 10px;
+    }
+}
+
+/* 紧凑密度：在用户选择 compact 时进一步收紧卡片内边距 */
+html[data-page-key^="article:"] body.fd-density-compact.fd-mode-page .fd-page .article {
+    padding: 18px 20px 16px;
+}
+html[data-page-key^="category:"] body.fd-density-compact.fd-mode-page .fd-page .list-news {
+    padding: 14px;
+}
+
+/* ==========================================================================
+ | 四、动效降级：尊重系统「减少动态效果」偏好（颜色规则不受影响）
+ | ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page *,
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ==========================================================================
+ | 五、栏目列表由一列改为两列（2026-11-19）
+ | --------------------------------------------------------------------------
+ | 作用域仅 html[data-page-key^="category:"]（栏目列表页），不触碰详情页/搜索/
+ | 首页/频道页。legacy style.css 把 li 写成 width:100% + float:left（单列），
+ | 这里用 grid 收口为两列：① 容器 display:grid + repeat(2,minmax(0,1fr))；
+ | ② li 必须 float:none + width:auto 中和 legacy 浮动，否则 grid 列错位；
+ | ③ 窄屏 ≤767px 回落单列，保持长标题/摘要在手机上的可读性（与 .fd-box-grid
+ |    的移动端单列口径一致）；④ 颜色仍走 --ad-* 令牌，未新增硬编码。
+ | ⑤【2026-11-20 铺满板块】解除 fd-desktop.css ≥1280px 的 max-width:860px
+ |    + auto 居中：列表铺满 .list-news 板块内容区，消除左右留白。本选择器
+ |    特异性 (0,5,2) 高于 fd-desktop 的 (0,2,1)，虽加载更早仍稳定胜出。
+ | ========================================================================== */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    background: transparent;
+    /* 覆盖 fd-desktop.css ≥1280px 的 860px 阅读宽度约束，铺满板块 */
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li {
+    float: none;
+    width: auto;
+    min-width: 0;
+    margin: 0 0 12px;
+}
+@media (max-width: 767px) {
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+    html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li {
+        margin: 0 0 10px;
+    }
+}
+
+/* ==========================================================================
+ | 六、详情页正文靠左铺满（2026-11-21，仅 PC ≥1280px）
+ | --------------------------------------------------------------------------
+ | fd-desktop.css 在 ≥1280px 给 .article .content 加了 max-width:860px +
+ | margin auto，正文因此被收成中间一栏。这里用详情页专属选择器 (0,5,2) 解除
+ | 约束（高于 fd-desktop 的 (0,3,1)），让正文铺满卡片并左对齐。
+ | 只改 max-width / margin-left / margin-right / text-align，
+ | 不动 overflow:hidden 折叠契约与字号行高；移动端不加载本文件。
+ | ========================================================================== */
+@media (min-width: 1280px) {
+    html[data-page-key^="article:"] body.fd-mode-page .fd-page .article .content {
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
+    }
+}
+
+
+/* ⑫-a 「其它人还看过」：PC 端复用「热点关注」title2 + hotPoint + linkList 版式。
+   两组各 5 条由 Article@index 用 array_chunk 分组；此处只覆写列宽与空态，
+   标题短线 / 容器描边 / 链接行高与 hover 全部沿用 §⑫ 的公共规则；
+   右上角闪电角标（.hotIcon）已按需求下线，不再为它预留文字空间。 */
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .fd-article-also-viewed .hotPoint .linkList {
+    width: 50%;
+    flex: 0 0 50%;
+}
+html[data-page-key^="article:"] body.fd-mode-page .fd-page .fd-article-also-viewed-empty {
+    padding: 12px 10px;
+    color: var(--ad-muted, #999);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ⑫ cz89 风格热点关注板块（1:1 复刻 cz89 文章页 hotPoint） */
+html body.fd-mode-page .fd-page .fd-cz89-hot { margin: 0 0 14px; }
+html body.fd-mode-page .fd-page .fd-cz89-hot .title2 span {
+    display: inline-block;
+    /* 2026-11-28：热点关注板块标题明确去除背景色，只留下边框与文字 */
+    background: transparent !important;
+    line-height: 30px;
+    border-bottom: 2px solid var(--ad-accent, #9856d9);
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--ad-strong, #333);
+}
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint {
+    position: relative;
+    /* 2026-11-28：标题已有文字下短线，去掉容器整行顶边，避免形成第二条长线 */
+    border: 1px solid var(--ad-line, #e5e5e5);
+    border-top: 0;
+    background: var(--ad-surface, #fff);
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .hotIcon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    background: var(--ad-accent, #9856d9);
+    color: #fff;
+    opacity: .92;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+    border-bottom-left-radius: 8px;
+}
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .hotIcon::after { content: '\26A1'; }
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList {
+    width: 14.2857%;
+    flex: 0 0 14.2857%;
+    box-sizing: border-box;
+    padding: 10px 8px;
+    border-right: 1px solid var(--ad-line, #f1f1f1);
+}
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList:last-of-type { border-right: 0; }
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList a {
+    display: block;
+    line-height: 26px;
+    font-size: 13px;
+    color: var(--ad-ink, #333);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList a:hover { color: var(--ad-accent, #9856d9); }
+@media (max-width: 991px) {
+    html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList { width: 33.3333%; flex: 0 0 33.3333%; }
+}
+@media (max-width: 640px) {
+    html body.fd-mode-page .fd-page .fd-cz89-hot .hotPoint .linkList { width: 50%; flex: 0 0 50%; }
+}

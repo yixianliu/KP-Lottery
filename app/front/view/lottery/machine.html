@@ -1,0 +1,86 @@
+<div class="fd-machine-page">
+    <!-- 板块抬头：与开奖结果页同级，左侧彩种+名称，右侧同板块子栏目入口 -->
+    <div class="fd-machine-hero">
+        <div class="fd-machine-hero-top">
+            <h1>{$lottery.name}{$machineName}</h1>
+            <div class="fd-machine-hero-links">
+                <a href="{$machineLink.list}">开奖结果</a>
+                {if condition="!empty($machine.config.kaiji)"}<a class="{if condition="$machineType eq 'kaiji'"}is-on{/if}" href="{$machineLink.kaiji}">开机号</a>{/if}
+                {if condition="!empty($machine.config.trial)"}<a class="{if condition="$machineType eq 'trial'"}is-on{/if}" href="{$machineLink.trial}">试机号</a>{/if}
+            </div>
+        </div>
+        <p class="fd-machine-hero-desc">
+            {if condition="$machineType eq 'kaiji'"}
+            开机号是投注站出票机开机时打出的第一注机选号码，参考价值在于与奖号的同号/形态对比。每日更新，列表展示最近 {$machine.list|count} 期。
+            {else /}
+            试机号是为检测摇奖机而试摇出的号码，每日 18:10 前后公布，与正式奖号对照分析。列表展示最近 {$machine.list|count} 期。
+            {/if}
+        </p>
+        {notempty name="machineFirst.issue"}
+        <div class="fd-machine-hero-current">
+            <span class="fd-machine-hero-issue">第 {$machineFirst.issue} 期</span>
+            <span class="fd-machine-hero-balls {if condition="$machineType eq 'trial'"}is-trial{elseif condition="!$machine.is_digit" /}is-big{/if}">
+                {volist name="machineFirst.current_digits" id="d" key="k"}<i class="{if condition="!$machine.is_digit && $k gt 5"}is-blue{/if}">{$d}</i>{/volist}
+            </span>
+        </div>
+        {/notempty}
+    </div>
+
+    <div class="list-box-title">
+        <span><i class="iconfont icon-update"></i>{$lottery.name}{$machineName}历史列表</span>
+        {notempty name="machine.latest_issue"}<span class="fd-machine-count">最新第 {$machine.latest_issue} 期</span>{/notempty}
+    </div>
+
+    <div class="fd-table-wrap">
+        <table class="fd-table fd-machine-table">
+            {if condition="$machine.is_digit"}
+            {if condition="$machineType eq 'kaiji'"}
+            <thead><tr><th>期数</th><th>开奖日期</th><th>开机号</th><th>试机号</th><th>奖号</th><th>同号个数</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td><td>{$mr.date}</td>
+                <td class="fd-machine-num">{notempty name="mr.kaiji_balls"}{volist name="mr.kaiji_balls" id="kb" key="kk"}<i class="fd-machine-ball {if condition="$kk gt 5"}is-blue{/if}">{$kb}</i>{/volist}{else /}-{/notempty}</td>
+                <td class="fd-machine-num">{notempty name="mr.trial_balls"}{volist name="mr.trial_balls" id="tb" key="tk"}<i class="fd-machine-ball {if condition="$tk gt 5"}is-blue{/if}">{$tb}</i>{/volist}{else /}-{/notempty}</td>
+                <td class="fd-machine-prize">{$mr.prize}</td>
+                <td>{notempty name="mr.same_kaiji"}{$mr.same_kaiji}{else /}0{/notempty}</td>
+            </tr>
+            {/volist}
+            </tbody>
+            {else /}
+            <thead><tr><th>期数</th><th>开奖日期</th><th>试机号</th><th>奖号</th><th>同号个数</th><th>大小比</th><th>奇偶比</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td><td>{$mr.date}</td>
+                <td class="fd-machine-num">{notempty name="mr.trial_balls"}{volist name="mr.trial_balls" id="tb" key="tk"}<i class="fd-machine-ball {if condition="$tk gt 5"}is-blue{/if}">{$tb}</i>{/volist}{else /}-{/notempty}</td>
+                <td class="fd-machine-prize">{$mr.prize}</td>
+                <td>{$mr.same}</td>
+                <td>{$mr.big}:{$mr.small}</td>
+                <td>{$mr.odd}:{$mr.even}</td>
+            </tr>
+            {/volist}
+            </tbody>
+            {/if}
+            {else /}
+            <thead><tr><th>期数</th><th>开奖日期</th><th>开机号</th><th>奇偶比</th><th>大小比</th><th>跨度</th></tr></thead>
+            <tbody>
+            {volist name="machine.list" id="mr"}
+            <tr>
+                <td>{$mr.issue}</td><td>{$mr.date}</td>
+                <td class="fd-machine-num">{volist name="mr.kaiji_balls" id="b" key="k"}<i class="fd-machine-ball {if condition="$k gt 5"}is-blue{/if}">{$b}</i>{/volist}</td>
+                <td>{$mr.odd}:{$mr.even}</td>
+                <td>{$mr.big}:{$mr.small}</td>
+                <td>{$mr.span}</td>
+            </tr>
+            {/volist}
+            </tbody>
+            {/if}
+        </table>
+        {empty name="machine.list"}<div class="fd-machine-empty">{$machine.msg}</div>{/empty}
+    </div>
+
+    <div class="fd-machine-footnote">
+        数据来源：开奖记录（fd_draw），与前台开奖结果、后台自动采集实时联动。开机号/试机号仅供参考，理性购彩。
+    </div>
+</div>

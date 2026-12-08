@@ -1,0 +1,19 @@
+<div class="m-list-page">
+    <div class="m-page-title">搜索结果</div>
+    <form class="m-search-inline" method="get" action="/m/search" target="_self">
+        <input name="q" value="{$keyword}" placeholder="输入关键词">
+        <button type="submit">搜索</button>
+    </form>
+    <p class="m-meta">{if condition="$keyword"}关键词「{$keyword}」· {/if}共 {$total} 条 · 第 {$page}/{$pages} 页</p>
+    <ul class="m-list">
+        {volist name="list" id="vo"}
+        <li><a href="{$vo.url}">{$vo.title}</a><time>{$vo.date}</time></li>
+        {/volist}
+    </ul>
+    {if condition="!$list"}<p class="m-empty">没有找到相关内容，换个关键词试试。</p>{/if}
+    <div class="m-pager">
+        {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{/if}
+        <span>{$pager.page} / {$pager.pages}</span>
+        {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{/if}
+    </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="article-layout">
+<div class="article-main">
+    <div class="article" data-article-id="{$article.id}" data-views-url="/api/news/article-views/{$originId}">
+        <h1 class="title">{$article.title}</h1>
+        <div class="info">
+            <span><i class="iconfont icon-time"></i><label id="pubdate">{$article.datetime}</label></span>
+            <span><i class="iconfont icon-sort"></i><a id="typelink" href="{$article.categoryUrl}">{$article.category.name}</a></span>
+            <span><i class="iconfont icon-read"></i><code id="click">{$article.views}</code></span>
+        </div>
+
+        <div class="content {$article.content_class}" id="article-content">{$article.content|raw}</div>
+        <div class="more-content" id="article-more-content">
+            <div class="more-content-mask"></div>
+            <div class="more-content-text">点击展开全文</div>
+        </div>
+
+        <div class="article-tag">
+            <span><i class="iconfont icon-tags"></i></span>
+            {volist name="article.tags" id="tag" key="tagIdx"}
+            <a href="{$tag.url}" title="{$tag.name}">{$tag.name}</a>
+            {/volist}
+        </div>
+
+        <div class="entry-copyright">
+            <p>版权声明：本文内容由互联网用户自发贡献，该文观点仅代表作者本人。本站仅提供信息存储空间服务，不拥有所有权，不承担相关法律责任。</p>
+        </div>
+    </div>
+
+    <div class="article-ads">
+        {volist name="article.ads" id="ad" key="adIdx"}
+        <a href="{$ad.url}">{$ad.title}</a>
+        {/volist}
+    </div>
+
+    <div class="article-next-prev">
+        {notempty name="article.prev"}
+        <a href="{$article.prev.url}"><span class="article-nav-label"><i class="iconfont icon-upper"></i>上一篇：</span><span class="article-nav-title">{$article.prev.title}</span></a>
+        {/notempty}
+        {notempty name="article.next"}
+        <a href="{$article.next.url}"><span class="article-nav-label"><i class="iconfont icon-upper"></i>下一篇：</span><span class="article-nav-title">{$article.next.title}</span></a>
+        {/notempty}
+    </div>
+
+    <!-- 2026-11-29：「其它人还看过」改为与「热点关注」同款 title2 + hotPoint + linkList 版式（仅 PC） -->
+    <div class="main-container mb-10 clearfix fd-cz89-hot fd-article-also-viewed">
+        <div class="title2"><span>其它人还看过</span></div>
+        <div class="clearfix hotPoint">
+            {empty name="alsoViewedColumns"}
+            <div class="fd-article-also-viewed-empty">暂无推荐文章</div>
+            {else /}
+            {volist name="alsoViewedColumns" id="group"}
+            <div class="linkList">
+                {volist name="group" id="av"}
+                <a href="{$av.url}" target="_self" title="{$av.title}">{$av.short}</a>
+                {/volist}
+            </div>
+            {/volist}
+            {/empty}
+        </div>
+    </div>
+
+    <!-- cz89 风格「热点关注」：标题2 + hotPoint 链接矩阵（1:1 复刻 cz89 文章页同板块） -->
+    <div class="main-container mb-10 clearfix fd-cz89-hot">
+        <div class="title2"><span>热点关注</span></div>
+        <div class="clearfix hotPoint">
+            <div class="hotIcon"></div>
+            {volist name="article.hotFocus" id="group" key="gi"}
+            <div class="linkList">
+                {volist name="group.links" id="link" key="li"}
+                <a href="{$link.url}" target="_self">{$link.name}</a>
+                {/volist}
+            </div>
+            {/volist}
+        </div>
+    </div>
+</div>
+
+<aside class="article-aside">
+    <div class="article-aside-card">
+        <div class="article-aside-head"><i class="iconfont icon-update"></i><span>{$article.category.name}最新文章</span></div>
+        <ul class="article-aside-list">
+            {volist name="article.sameCategoryLatest" id="latest" key="li"}
+            <li>
+                <a href="{$latest.url}" title="{$latest.title}">{$latest.short}</a>
+                <span class="article-aside-date">{$latest.date}</span>
+            </li>
+            {/volist}
+        </ul>
+        {empty name="article.sameCategoryLatest"}<p class="article-aside-empty">暂无更多文章</p>{/empty}
+    </div>
+</aside>
+</div>

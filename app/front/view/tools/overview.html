@@ -1,0 +1,26 @@
+<div class="fd-hub-page fd-hub-tool">
+    <header class="fd-hub-hero">
+        <span class="fd-hub-kicker">TOOL DIRECTORY · ALL LOTTERIES</span>
+        <h1>工具大全</h1>
+        <p>按彩种聚合过滤缩水、奖金计算、模拟选号与分析工具，与单彩种工作台算法同源。</p>
+    </header>
+    {volist name="lotteries" id="lg" key="lgi"}
+    <section class="fd-hub-card">
+        <div class="fd-hub-card-head">
+            <span class="fd-hub-ordinal" aria-hidden="true">{$lgi}</span>
+            <h2><a href="{$lg.url}" target="_self">{$lg.name}</a></h2>
+            <span class="fd-hub-count">{$lg.count} 个工具</span>
+            <a class="fd-hub-entry" href="{$lg.url}" target="_self">进入工具箱<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+        </div>
+        <div class="fd-hub-tools">
+            {volist name="lg.links" id="lk"}
+            <a href="{$lk.url}" target="_self">
+                <i class="iconfont {$lk.icon}" aria-hidden="true"></i>
+                <strong>{$lk.name}</strong>
+                {if condition="$lk.desc"}<small>{$lk.desc}</small>{/if}
+            </a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+</div>

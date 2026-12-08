@@ -1,0 +1,117 @@
+/* ==========================================================================
+   福彩3D 六页 StatTable 网格节奏收口层（tu-fb2/dwzs1/tu-zx/kd/tu-hz/hz）
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/3d/{tu-fb2,dwzs1,tu-zx,kd,tu-hz,hz}
+        页面内联 <style> 中 StatTable / CellRenderer 的实测值：
+          th/td height 18px + padding 2px（content-box）→ 行高 22px
+          表头两行合计 40px，命中球 border 0、22px 正圆
+   问题：zchart.css §15 的公共统一皮肤用 `.zc-page:not([data-chart="hmfb"])
+        .zc-table tr { height: var(--hmfb-cell) !important }` 把行高锁成 26px；
+        zchart-3d-dist-ref.css 只覆盖 td 的 18px，无法改变 tr 的 26px，
+        且 tu-fb2/dwzs1/kd/hz 根本未加载复刻层，因此整表一直是统一皮肤观感。
+   做法：本层放在 zchart-guide-lines.css / zchart-3d-six-ref.css 之后加载，只用六页
+        data-chart 精确作用域，覆盖 tr/表头行高、命中球边框与格线层级；列宽、
+        角标、字段契约一律不动。
+   ========================================================================== */
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tr {
+    height: 22px !important;
+    line-height: 18px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tbody th,
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tbody td {
+    height: 22px !important;
+    min-height: 0 !important;
+    line-height: 18px !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table thead tr {
+    height: 20px !important;
+    line-height: 16px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table thead th {
+    height: 20px !important;
+    min-height: 0 !important;
+    line-height: 16px !important;
+}
+/* 对标站默认只显示期号（日期由切换按钮控制），本地两行并列会顶破 22px 行高 */
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tbody .zc-date {
+    display: none !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tbody td .zc-prize-text {
+    line-height: 18px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table tbody td .zc-hit-ball {
+    border: 0 !important;
+    line-height: 18px !important;
+    vertical-align: middle !important;
+}
+
+/* ── 固定和值列宽度真正的根因 ──
+   six-ref §12 把 .zc-td-metric 设成 display:inline；inline 的 sticky 元素不参与
+   表格列宽计算，宽度退化为内容宽（21→18px、1→11px），colgroup 的 44px 被
+   第一个数据格吃掉（44px vs 26px），这就是“和值格子大小不一致、很突兀”。
+   恢复 table-cell 后 sticky 与 colgroup 都按正常列宽 44px 渲染。 */
+.zc-page[data-field-contract="1"][data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field .zc-td-metric.zc-sticky.zc-sticky--metric.zc-metric--sum,
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field .zc-td-metric {
+    display: table-cell !important;
+    width: 44px !important;
+    min-width: 44px !important;
+}
+
+/* ── 固定列横向偏移：sticky 列实际宽 期号68 + 奖号96 = 164，
+   两个固定和值列必须从 164 / 208 起，否则叠在奖号上把奖号压成 18px，
+   数据区首格又被挤成 44px（用户看到“格子大小不一致、很突兀”）。 ── */
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table--field thead .zc-sticky--metric,
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table--field tbody .zc-sticky--metric {
+    left: 164px !important;
+}
+.zc-page[data-code="3d"][data-chart="tu-hz"] .zc-table--field thead .zc-sticky--metric:nth-of-type(3),
+.zc-page[data-code="3d"][data-chart="tu-hz"] .zc-table--field tbody .zc-sticky--metric:nth-of-type(3) {
+    left: 164px !important;
+}
+.zc-page[data-code="3d"][data-chart="tu-hz"] .zc-table--field thead .zc-sticky--metric:nth-of-type(4),
+.zc-page[data-code="3d"][data-chart="tu-hz"] .zc-table--field tbody .zc-sticky--metric:nth-of-type(4) {
+    left: 208px !important;
+}
+
+
+/* ── 数字数据格线让位于折线层（对标站层级口径）──
+   目标站 .trend-lines 折线 SVG z-index:2、命中球 z-index:3，格子边框只是 td 的
+   inset 阴影与无正层级的伪元素，所以折线压住格线、从数字下方穿过。本站
+   zchart.css §15.2 / six-ref §10 给 td::before 补了 z-index:4，折线每经过一格
+   左缘都被 1px 格线遮断。guide-lines §22/§24 已把 hmfb/tu-fb/kjfb 收到 z-index:1，
+   本段按同口径覆盖六页（含 l-line / zc-cell--section-start 的分区粗线），
+   只改 z-index：线宽 / 颜色、每 5 行横线、命中球、sticky 固定列与表头全不动。 */
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table--field tbody tr.zc-row > td::before,
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="dwzs1"], [data-chart="tu-zx"], [data-chart="kd"], [data-chart="tu-hz"], [data-chart="hz"], [data-chart="tu-lh"]) .zc-table--field tbody tr.zc-row > td::after {
+    z-index: 1 !important;
+}
+
+/* ── 和值族数字列宽统一：22px 命中球需左右各留 2px 空隙 ──
+   table-layout:auto 下 <col style="width:26px"> 会被单元格内容重算成 19/26 混杂，
+   单位数格 19px 装不下 22px 球。这里按 chart 精确限定，把和值数据列的表头/
+   数据格 min-width 锁到 26px，使同组数字表头与格子宽度一致；不影响固定列、
+   中文类别列与占位分隔列。 */
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field col.zc-col--field,
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field tbody td[data-hit] {
+    min-width: 26px !important;
+}
+
+/* ── 和值数据格描边：目标站 StatTable 是四边均匀 0.5px #e5e5e5 内描边；
+   guide-lines §18 的左右 #f0f0f0 + 底边 1px 会把和值区画成不同风格。
+   这里按三页数据格恢复目标站口径，sticky 固定列/分区线/折线层不受影响。 */
+.zc-page[data-code="3d"]:is([data-chart="tu-fb2"], [data-chart="tu-hz"], [data-chart="hz"]) .zc-table--field tbody tr.zc-row > td[data-hit]:not(.sticky-col):not(.zc-sticky):not(.l-line):not(.r-line):not(.st-zone-start):not(.zc-cell--section-start) {
+    box-shadow: inset 0 0 0 0.5px #e5e5e5 !important;
+}
+
+/* ── tu-lh 连号命中实心框：目标站 mark-square 圆角长方形（3px），
+   22px 行高内保留上下空隙，宽度按中文文案自适应，不占满 147px 宽格子 ── */
+.zc-page[data-code="3d"][data-chart="tu-lh"] .zc-table--field tbody td .zc-hit-ball {
+    border-radius: 3px !important;
+    min-width: 30px !important;
+    padding: 0 4px !important;
+    font-size: 11px !important;
+    line-height: 18px !important;
+}

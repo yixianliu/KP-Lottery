@@ -1,0 +1,2369 @@
+/* ==========================================================================
+   福多多前台 · 走势图 3.0 设计系统
+   --------------------------------------------------------------------------
+   1. 设计令牌与页面骨架
+   2. 图表头部与控制栏
+   3. 使用说明面板
+   4. 走势数据网格（号码分布 / 遗漏分布）
+   5. 和值和尾双轴折线图
+   6. 形态分析面板与页脚
+   7. 响应式与无障碍
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌与页面骨架 ---------- */
+.zc-page {
+    --zc-issue-w: 84px;
+    --zc-prize-w: 64px;
+    --zc-line: #f2edf9;
+    --zc-line-strong: #e7ddf5;
+    --zc-hit: #9856d9;
+    --zc-hit-ink: #7b3fc4;
+    --zc-hit-soft: #f3ecfc;
+    --zc-hot: #e60012;
+    --zc-cold: #2a82e4;
+    --zc-omit: #c3aee0;
+    --zc-omit-ink: #a98fd0;
+    --zc-radius: 12px;
+    --zc-shadow: 0 2px 12px rgba(80, 40, 120, .07);
+
+    position: relative;
+    padding: 12px 12px 16px;
+    color: var(--fu-text, #333);
+}
+
+.zc-page:fullscreen {
+    overflow: auto;
+    background: #f5f2fa;
+    padding: 20px;
+}
+
+.zc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--fu-surface, #fff);
+    border-radius: var(--zc-radius) var(--zc-radius) 0 0;
+    box-shadow: var(--zc-shadow);
+    padding: 13px 16px;
+}
+
+.zc-head-main { min-width: 0; }
+
+.zc-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--fu-text, #333);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    letter-spacing: .3px;
+}
+
+.zc-title .iconfont { color: var(--zc-hit); font-size: 16px; }
+
+.zc-desc {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--fu-muted, #989898);
+}
+
+.zc-head-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.zc-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--zc-line-strong);
+    border-radius: 15px;
+    background: #fff;
+    color: var(--fu-text, #333);
+    font-size: 12.5px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .16s ease, color .16s ease, background .16s ease;
+}
+
+.zc-tool .iconfont { font-size: 13px; color: var(--zc-hit); }
+.zc-tool:hover { border-color: var(--zc-hit); color: var(--zc-hit-ink); background: var(--zc-hit-soft); }
+.zc-tool:focus-visible { outline: 2px solid var(--zc-hit); outline-offset: 2px; }
+.zc-tool.is-on { background: var(--zc-hit); border-color: var(--zc-hit); color: #fff; }
+.zc-tool.is-on .iconfont { color: #fff; }
+
+.zc-empty {
+    background: var(--fu-surface, #fff);
+    border-radius: var(--zc-radius);
+    box-shadow: var(--zc-shadow);
+    padding: 46px 16px;
+    text-align: center;
+    color: var(--fu-muted, #989898);
+}
+
+.zc-empty .iconfont { font-size: 42px; color: #ddcdf2; display: block; margin-bottom: 10px; }
+.zc-empty p { margin: 0; font-size: 13.5px; }
+
+/* ---------- 2. 图表头部与控制栏 ---------- */
+.zc-ctrl {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px 16px;
+    background: var(--fu-surface, #fff);
+    border-bottom: 1px solid var(--zc-line);
+    padding: 10px 16px;
+}
+
+.zc-ctrl-item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.zc-ctrl-label { font-size: 12.5px; color: var(--fu-muted, #989898); white-space: nowrap; }
+
+.zc-seg {
+    display: inline-flex;
+    background: #f5f1fa;
+    border-radius: 9px;
+    padding: 2px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.zc-seg::-webkit-scrollbar { display: none; }
+
+.zc-seg button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--fu-text, #333);
+    padding: 5px 11px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.zc-seg button:hover:not(.is-off) { color: var(--zc-hit-ink); }
+.zc-seg button.on { background: #fff; color: var(--zc-hit-ink); font-weight: 700; box-shadow: 0 1px 4px rgba(120, 60, 200, .18); }
+.zc-seg button:focus-visible { outline: 2px solid var(--zc-hit); outline-offset: 1px; }
+.zc-seg button.is-off { color: #c9c2d6; cursor: not-allowed; }
+.zc-seg--sm button { padding: 4px 9px; font-size: 12px; }
+
+.zc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--fu-text, #333);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.zc-switch input {
+    accent-color: var(--zc-hit);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.zc-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--zc-line-strong);
+    border-radius: 15px;
+    background: #fff;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.zc-search:focus-within { border-color: var(--zc-hit); box-shadow: 0 0 0 3px rgba(152, 86, 217, .12); }
+.zc-search .iconfont { font-size: 13px; color: var(--fu-muted, #989898); }
+.zc-search input { border: 0; outline: 0; font-size: 12.5px; width: 108px; background: transparent; color: inherit; }
+.zc-search input::-webkit-search-cancel-button { cursor: pointer; }
+
+.zc-ctrl-meta {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--fu-muted, #989898);
+    white-space: nowrap;
+}
+
+/* ---------- 3. 使用说明面板 ---------- */
+.zc-help {
+    background: var(--fu-surface, #fff);
+    border-bottom: 1px solid var(--zc-line);
+    padding: 14px 16px;
+    animation: zc-fade .22s ease;
+}
+
+.zc-help[hidden] { display: none; }
+
+@keyframes zc-fade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.zc-help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+    gap: 10px;
+}
+
+.zc-help-card {
+    background: #faf8fd;
+    border: 1px solid var(--zc-line);
+    border-radius: 10px;
+    padding: 11px 13px;
+}
+
+.zc-help-card h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--zc-hit-ink);
+}
+
+.zc-help-card p { margin: 0; font-size: 12.5px; line-height: 1.7; color: #6b6b6b; }
+
+.zc-help-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+
+.zc-help-list li {
+    display: flex;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #6b6b6b;
+}
+
+.zc-help-list b {
+    flex: 0 0 56px;
+    color: var(--fu-text, #333);
+    font-weight: 700;
+}
+
+/* ---------- 4. 走势数据网格 ---------- */
+.zc-scroll {
+    position: relative;
+    background: var(--fu-surface, #fff);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 0 var(--zc-radius) var(--zc-radius);
+    box-shadow: var(--zc-shadow);
+}
+
+.zc-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    table-layout: fixed;
+}
+
+.zc-table--dist { min-width: 1320px; }
+.zc-table--value { min-width: 1180px; }
+
+.zc-table-caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.zc-table th,
+.zc-table td {
+    border: 0 !important;
+    padding: 2px !important;
+    text-align: center;
+    height: 22px;
+    line-height: 1.4;
+    position: relative;
+    white-space: nowrap;
+    background: #fff;
+    vertical-align: middle;
+    font-size: 11px;
+}
+
+.zc-table thead th { position: sticky; top: 0; z-index: 3; }
+
+.zc-th-group th {
+    background: #f7f7f7;
+    color: #333;
+    font-weight: 700;
+    font-size: 12px;
+    height: 26px;
+    letter-spacing: 0;
+    padding: 2px !important;
+}
+
+.zc-th-zone--metric { background: #eef6ff; color: #2a6fb5; }
+.zc-th-zone--type   { background: #fff1f2; color: #c0392b; }
+.zc-th-zone--shape  { background: #f0fbf4; color: #1f8a4c; }
+
+.zc-th-digit th {
+    background: #fafafa;
+    color: #666;
+    font-weight: 600;
+    font-size: 11px;
+    height: 20px;
+    top: 26px;
+    padding: 2px !important;
+}
+
+.zc-th-cat { font-size: 11px; letter-spacing: .5px; }
+.zc-th-cat--type { color: #c0392b; background: #fff7f7; }
+.zc-th-cat--shape { color: #1f8a4c; background: #f5fdf8; }
+
+.zc-sticky {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+    box-shadow: 1px 0 0 var(--zc-line);
+}
+
+.zc-sticky--issue { width: var(--zc-issue-w); min-width: var(--zc-issue-w); left: 0; }
+.zc-sticky--prize {
+    width: var(--zc-prize-w);
+    min-width: var(--zc-prize-w);
+    left: var(--zc-issue-w);
+    box-shadow: 1px 0 0 var(--zc-line), 6px 0 8px -6px rgba(80, 40, 120, .22);
+}
+.zc-table thead .zc-sticky { z-index: 5; }
+
+.zc-issue {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fu-text, #333);
+    letter-spacing: .2px;
+}
+
+.zc-date {
+    display: block;
+    font-size: 10px;
+    color: var(--fu-muted, #989898);
+    line-height: 1.2;
+}
+
+.zc-prize { display: inline-flex; gap: 3px; align-items: center; justify-content: center; }
+
+.zc-ball {
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0623c, #d63f1c);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: normal;
+    box-shadow: 0 1px 3px rgba(200, 70, 30, .32);
+}
+
+.zc-ball--trial {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    background: #fff;
+    color: #7b6ea3;
+    border: 1px solid #d9cfef;
+    box-shadow: none;
+}
+
+.zc-trial { display: inline-flex; gap: 2px; align-items: center; justify-content: center; }
+
+/* --- 网格单元 --- */
+.zc-cell {
+    color: #c9c9c9;
+    font-size: 10.5px;
+    background-image: linear-gradient(180deg, rgba(243, 236, 252, .55), rgba(243, 236, 252, .25));
+}
+
+/* 命中单元格 —— td 透明，圆球用 ::before 伪元素独立绘制（不受 td 宽度限制） */
+.zc-cell.is-hit {
+    background: transparent !important;
+    border-radius: 0 !important;
+    text-indent: -9999px;          /* 隐藏 td 内的原始文本 */
+    font-size: 0 !important;
+    overflow: visible !important;
+}
+
+.zc-cell.is-hit::before {
+    content: attr(data-ball-text);  /* 从 data-ball-text 属性取数字 */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 20px;
+    text-align: center;
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(52, 152, 219, .4);
+    text-indent: 0;
+}
+
+/* 号码分布区域 / value family 用红色圆球（不受 data-zone 限制） */
+.zc-table--dist .zc-cell.is-hit::before,
+.zc-table--value .zc-cell.is-hit::before {
+    background: #e74c3c;
+    border-radius: 50%;
+}
+.zc-cell.is-omit { color: var(--zc-omit-ink); font-size: 9.5px; }
+.zc-cell.is-multi { overflow: visible; }
+
+/* 3D 号码分布重复号角标：目标站为 sup.hit-badge，与既有 zc-badge 同款 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .hit-badge,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .hit-badge,
+.zc-page[data-code="dlt"] .hit-badge {
+    position: absolute;
+    top: -3px;
+    right: -6px;
+    min-width: 12px;
+    height: 12px;
+    padding: 0 2px;
+    border-radius: 6px;
+    background: var(--zc-hot);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 12px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(230, 0, 18, .4);
+    z-index: 3;
+}
+
+.zc-badge {
+    position: absolute;
+    top: -3px;
+    right: -6px;
+    min-width: 12px;
+    height: 12px;
+    padding: 0 2px;
+    border-radius: 6px;
+    background: var(--zc-hot);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 12px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(230, 0, 18, .4);
+    z-index: 2;
+}
+
+/* 纵向连线已弃用，改为 SVG 折线覆盖层（见段落 10） */
+
+/* 遗漏开关关闭时隐藏遗漏数字 */
+.zc-table:not(.is-omit) .zc-cell.is-omit { color: transparent; }
+
+.zc-row:hover td { background-color: #fbf9fe; }
+.zc-row:hover .zc-cell.is-hit { box-shadow: 0 2px 8px rgba(120, 60, 200, .55); }
+.zc-row.is-hidden { display: none; }
+.zc-row.is-dim { opacity: .3; }
+.zc-row.is-match td { background-color: #fff8e1; }
+.zc-row.is-match .zc-issue { color: var(--zc-hit-ink); }
+
+/* --- 衍生指标 / 类型 / 形态 --- */
+.zc-metric { color: #555; font-size: 11.5px; }
+.zc-metric--num { font-weight: 700; color: var(--fu-text, #333); }
+.zc-metric--form { letter-spacing: 1px; color: #666; font-size: 11px; }
+
+.zc-cat { padding: 0 2px !important; }
+
+.zc-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.zc-chip--type {
+    background: linear-gradient(135deg, #ff7b6b, #e60012);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(230, 0, 18, .3);
+}
+
+.zc-chip--shape {
+    background: linear-gradient(135deg, #62c98d, #1f8a4c);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(31, 138, 76, .28);
+}
+
+/* --- 底部统计 --- */
+.zc-table tfoot td {
+    background: #faf7fd;
+    border-bottom: 1px solid var(--zc-line-strong);
+    font-size: 11px;
+}
+
+.zc-table tfoot .zc-sticky { background: #f3eefa; color: var(--zc-hit-ink); font-weight: 700; }
+.zc-stat { color: var(--zc-hit-ink); font-weight: 700; font-size: 10.5px; }
+.zc-stat--omit { color: var(--zc-omit-ink); }
+.zc-stat--run { color: #1f8a4c; }
+.zc-tfoot-note { color: var(--fu-muted, #989898); font-size: 10.5px; text-align: right; padding-right: 10px !important; }
+
+/* ---------- 5. 和值和尾双轴折线图 ---------- */
+.zc-chart {
+    background: var(--fu-surface, #fff);
+    box-shadow: var(--zc-shadow);
+    padding: 12px 16px 10px;
+    margin-bottom: 10px;
+}
+
+.zc-chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.zc-chart-title { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--fu-text, #333); }
+
+.zc-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.zc-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--fu-text, #333);
+    border: 0;
+    background: transparent;
+    padding: 2px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.zc-legend-item em { font-style: normal; color: var(--fu-muted, #989898); font-size: 11px; }
+.zc-legend-item i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.zc-legend-item i.is-hot { background: var(--zc-hot); border-radius: 50%; }
+.zc-legend-item i.is-cold { background: var(--zc-cold); border-radius: 50%; }
+.zc-legend-item:hover { background: var(--zc-hit-soft); }
+.zc-legend-item:focus-visible { outline: 2px solid var(--zc-hit); outline-offset: 1px; }
+.zc-legend-item.is-off { opacity: .42; text-decoration: line-through; }
+
+.zc-line-canvas { position: relative; width: 100%; }
+.zc-line-svg { width: 100%; height: 320px; display: block; overflow: visible; }
+.zc-line-grid { stroke: #f0ecf6; stroke-width: 1; }
+.zc-line-axis { font-size: 10px; fill: #a9a1bd; }
+.zc-line-axis--left { fill: #8d78c0; }
+.zc-line-axis--right { fill: #6f93cf; }
+.zc-line-path { transition: opacity .2s ease; }
+.zc-line-dot { fill: #fff; stroke-width: 1.6; cursor: pointer; transition: r .12s ease; }
+.zc-line-dot.is-hot { fill: var(--zc-hot); stroke: var(--zc-hot); }
+.zc-line-dot.is-cold { fill: var(--zc-cold); stroke: var(--zc-cold); }
+.zc-line-dot:hover { r: 5.4; }
+.zc-line-dot.is-off { display: none; }
+.zc-line-cross { stroke: var(--zc-hit); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+.zc-line-cross.is-on { opacity: .55; }
+
+.zc-line-tipbox {
+    position: absolute;
+    transform: translate(-50%, -128%);
+    background: rgba(40, 28, 58, .94);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 5px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+    box-shadow: 0 4px 14px rgba(40, 28, 58, .28);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .14s ease;
+}
+
+.zc-line-tipbox.is-on { opacity: 1; visibility: visible; }
+.zc-line-tipbox b { color: #d9c2ff; font-weight: 700; }
+.zc-chart-tip { margin: 6px 0 0; font-size: 11.5px; color: var(--fu-muted, #989898); }
+
+/* ---------- 轻提示 ---------- */
+.zc-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    transform: translate(-50%, 12px);
+    background: rgba(40, 28, 58, .92);
+    color: #fff;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+}
+
+.zc-toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+
+/* ---------- 6. 形态分析面板与页脚 ---------- */
+.zc-analysis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+    gap: 10px;
+    background: var(--fu-surface, #fff);
+    border-radius: 0 0 var(--zc-radius) var(--zc-radius);
+    box-shadow: var(--zc-shadow);
+    padding: 12px 16px;
+    margin-top: 10px;
+}
+
+.zc-panel { background: #faf8fd; border: 1px solid var(--zc-line); border-radius: 10px; padding: 10px 12px; }
+.zc-panel-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--zc-hit-ink); }
+.zc-bars { display: flex; flex-direction: column; gap: 6px; }
+
+.zc-bar {
+    display: grid;
+    grid-template-columns: 46px 1fr 30px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--fu-text, #333);
+}
+
+.zc-bar-name { text-align: right; color: var(--fu-muted, #989898); }
+.zc-bar-track { height: 9px; background: #eee6f6; border-radius: 5px; overflow: hidden; }
+.zc-bar-track i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #b06ef0, #8a45d6);
+    border-radius: 5px;
+    transition: width .4s ease;
+}
+.zc-bar-val { text-align: right; font-weight: 700; color: var(--zc-hit-ink); }
+
+.zc-foot { margin-top: 10px; padding: 0 4px; }
+.zc-foot-legend { margin: 0 0 4px; font-size: 12px; line-height: 1.75; color: var(--fu-muted, #989898); }
+.zc-foot-tip { margin: 0; font-size: 12px; line-height: 1.7; color: #b19ad4; }
+
+/* ---------- 6.1 走势图入口页 ---------- */
+.zc-page--index { padding-bottom: 20px; }
+
+.zc-tool--primary {
+    background: var(--zc-hit);
+    border-color: var(--zc-hit);
+    color: #fff;
+}
+
+.zc-tool--primary .iconfont { color: #fff; }
+.zc-tool--primary:hover { background: var(--zc-hit-ink); border-color: var(--zc-hit-ink); color: #fff; }
+
+.zc-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.zc-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--fu-surface, #fff);
+    border: 1px solid var(--zc-line);
+    border-radius: var(--zc-radius);
+    box-shadow: var(--zc-shadow);
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.zc-feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--zc-hit);
+    box-shadow: var(--zc-shadow-hover);
+}
+
+.zc-feature-icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--zc-hit-soft);
+    color: var(--zc-hit);
+    font-size: 19px;
+}
+
+.zc-feature-body { flex: 1 1 auto; min-width: 0; }
+.zc-feature-body b { display: block; font-size: 14.5px; font-weight: 800; color: var(--fu-text, #333); }
+.zc-feature-body em {
+    display: block;
+    margin-top: 3px;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--fu-muted, #989898);
+}
+
+.zc-feature-go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--zc-hit-ink);
+    white-space: nowrap;
+}
+
+.zc-feature-go .iconfont { font-size: 12px; }
+
+.zc-index-group { margin-top: 12px; }
+
+.zc-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 9px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--fu-text, #333);
+}
+
+.zc-group-bar {
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--zc-hit);
+}
+
+.zc-link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 8px;
+}
+
+.zc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--fu-surface, #fff);
+    border: 1px solid var(--zc-line);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    color: var(--fu-text, #333);
+    text-decoration: none;
+    transition: border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+.zc-link .iconfont { font-size: 12px; color: #cfc7de; transition: color .16s ease, transform .16s ease; }
+.zc-link:hover { border-color: var(--zc-hit); color: var(--zc-hit-ink); transform: translateX(2px); }
+.zc-link:hover .iconfont { color: var(--zc-hit); transform: translateX(2px); }
+
+.zc-index-tip {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b19ad4;
+}
+
+/* ---------- 6.2 属性走势（奇偶 / 质合 / 大小 / 五行 / 定位） ---------- */
+.zc-attr {
+    background: var(--fu-surface, #fff);
+    border-radius: 0 0 var(--zc-radius) var(--zc-radius);
+    box-shadow: var(--zc-shadow);
+    padding: 8px 0;
+    margin-top: 10px;
+}
+
+.zc-attr-head,
+.zc-attr-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 72px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--zc-line);
+}
+
+.zc-attr-head {
+    background: var(--zc-hit-soft);
+    color: var(--zc-hit-ink);
+    font-weight: 800;
+    font-size: 12.5px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.zc-attr-row { font-size: 12.5px; }
+.zc-attr-row:hover { background: #fbf9fe; }
+.zc-attr-issue { font-weight: 700; color: var(--fu-text, #333); font-variant-numeric: tabular-nums; }
+
+.zc-attr-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 23px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--zc-hit-soft);
+    color: var(--zc-hit-ink);
+}
+
+.zc-analysis--single { grid-template-columns: minmax(240px, 420px); margin-top: 10px; }
+
+
+/* ---------- 7. 响应式与无障碍 ---------- */
+@media (max-width: 991px) {
+    .zc-page { padding: 10px 8px 14px; }
+    .zc-head { padding: 11px 12px; }
+    .zc-ctrl { padding: 9px 12px; gap: 8px 12px; }
+    .zc-ctrl-meta { margin-left: 0; width: 100%; }
+    .zc-line-svg { height: 260px; }
+}
+
+@media (max-width: 767px) {
+    .zc-page { --zc-issue-w: 72px; --zc-prize-w: 58px; }
+    .zc-title { font-size: 15.5px; }
+    .zc-head-tools { width: 100%; }
+    .zc-tool { flex: 1 1 auto; justify-content: center; }
+    .zc-search { flex: 1 1 140px; }
+    .zc-search input { width: 100%; }
+    .zc-help-grid { grid-template-columns: 1fr; }
+    .zc-line-svg { height: 220px; }
+    .zc-table { font-size: 11px; }
+    .zc-cell.is-hit::before { width: 18px; height: 18px; line-height: 18px; font-size: 10px; }
+    .zc-ball { width: 17px; height: 17px; font-size: 10px; }
+    .zc-analysis { padding: 10px 12px; }
+}
+
+@media (max-width: 480px) {
+    .zc-ctrl-item--week { width: 100%; }
+    .zc-ctrl-item--week .zc-seg { width: 100%; justify-content: space-between; }
+    .zc-seg button { padding: 5px 8px; }
+    .zc-bar { grid-template-columns: 40px 1fr 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zc-help { animation: none; }
+    .zc-tool, .zc-seg button, .zc-bar-track i, .zc-line-path { transition: none; }
+}
+
+/* ==========================================================================
+   8. ECharts 图表层（v4 · 2026-11-12）
+   ========================================================================== */
+
+.zc-echarts-panel {
+    margin: 0 0 14px;
+    padding: 14px 16px 12px;
+    background: var(--fu-surface, #fff);
+    border: 1px solid var(--zc-line);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(96, 74, 150, .06);
+}
+
+.zc-echarts {
+    width: 100%;
+    height: 380px;
+    min-height: 260px;
+}
+
+.zc-echarts--bars { height: 190px; min-height: 150px; }
+
+.zc-chart-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 8px;
+}
+
+.zc-chart-head .zc-chart-title { flex: 1 1 auto; }
+
+.zc-dimension {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.zc-dimension-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px solid var(--zc-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--fu-text, #333);
+    cursor: pointer;
+    transition: border-color .16s ease, background-color .16s ease;
+}
+
+.zc-dimension-item:hover { border-color: var(--zc-hit); background: var(--zc-hit-soft); }
+.zc-dimension-item:focus-within { outline: 2px solid var(--zc-hit); outline-offset: 1px; }
+.zc-dimension-item input { margin: 0; accent-color: var(--zc-hit); }
+.zc-dimension-item i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.zc-dimension-item:has(input:not(:checked)) { opacity: .5; text-decoration: line-through; }
+
+.zc-tool--sm {
+    flex: none;
+    padding: 4px 11px;
+    font-size: 12px;
+}
+
+/* ECharts 浮层提示（tooltip 内部结构） */
+.zc-tip-title { font-weight: 800; margin-bottom: 3px; }
+.zc-tip-sub { opacity: .68; font-size: 11px; margin-bottom: 4px; }
+.zc-tip-row { display: flex; align-items: center; gap: 6px; line-height: 1.7; }
+.zc-tip-row i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+.zc-tip-row span { opacity: .82; }
+.zc-tip-row b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* 自动同步状态指示 */
+.zc-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border: 1px solid var(--zc-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--fu-muted, #989898);
+}
+
+.zc-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2fbf71;
+    box-shadow: 0 0 0 3px rgba(47, 191, 113, .16);
+    flex: none;
+}
+
+.zc-live.is-syncing .zc-live-dot { background: #f0a020; box-shadow: 0 0 0 3px rgba(240, 160, 32, .16); }
+.zc-live.is-off .zc-live-dot { background: #b9b1cc; box-shadow: none; }
+
+/* ECharts 可用时隐藏 CSS 条形降级视图 */
+.zc-has-echarts .zc-bars { display: none; }
+
+@media (max-width: 991px) {
+    .zc-echarts { height: 320px; }
+}
+
+@media (max-width: 767px) {
+    .zc-echarts { height: 260px; }
+    .zc-echarts--bars { height: 170px; }
+    .zc-echarts-panel { padding: 12px 12px 10px; }
+    .zc-dimension { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zc-dimension-item { transition: none; }
+}
+
+/* ---------- 8.1 自定义期号范围筛选 ---------- */
+.zc-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+}
+.zc-range input {
+    width: 90px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--zc-line-strong);
+    border-radius: 13px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--fu-text, #333);
+    outline: 0;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+.zc-range input:focus { border-color: var(--zc-hit); box-shadow: 0 0 0 3px rgba(152, 86, 217, .12); }
+.zc-range-sep { color: var(--fu-muted, #989898); font-size: 12px; }
+.zc-range-btn {
+    height: 26px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--zc-hit);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .16s ease;
+}
+.zc-range-btn:hover { background: var(--zc-hit-ink); }
+
+/* ---------- 8.2 欲出几率统计行 ---------- */
+.zc-stat--rate { color: #e2457d !important; font-size: 11px !important; font-weight: 800 !important; }
+.zc-tfoot-row .zc-stat--rate:has(★) { color: #c0392b !important; background: #fff5f5 !important; }
+
+/* ---------- 8.3 遗漏数字颜色梯度（对标3d345.com） ---------- */
+.zc-table .zc-cell.is-omit { color: #999; }
+.zc-table .zc-cell.is-omit[data-omit="0"] { color: var(--zc-hit); font-weight: 700; }
+.zc-table .zc-cell.is-omit[data-omit="1"],
+.zc-table .zc-cell.is-omit[data-omit="2"],
+.zc-table .zc-cell.is-omit[data-omit="3"] { color: #b8a7d4; }
+.zc-table .zc-cell.is-omit[data-omit="4"],
+.zc-table .zc-cell.is-omit[data-omit="5"],
+.zc-table .zc-cell.is-omit[data-omit="6"] { color: #8c7ab8; }
+.zc-table .zc-cell.is-omit[data-omit="7"],
+.zc-table .zc-cell.is-omit[data-omit="8"],
+.zc-table .zc-cell.is-omit[data-omit="9"] { color: #5a4a8a; }
+.zc-table .zc-cell.is-omit[data-omit="10"],
+.zc-table .zc-cell.is-omit[data-omit="11"],
+.zc-table .zc-cell.is-omit[data-omit="12"] { color: #c0392b; font-weight: 700; }
+.zc-table .zc-cell.is-omit[data-omit="13"],
+.zc-table .zc-cell.is-omit[data-omit="14"],
+.zc-table .zc-cell.is-omit[data-omit="15"] { color: #b03a2e; font-weight: 800; }
+.zc-table .zc-cell.is-omit[data-omit="16"],
+.zc-table .zc-cell.is-omit[data-omit="17"],
+.zc-table .zc-cell.is-omit[data-omit="18"],
+.zc-table .zc-cell.is-omit[data-omit="19"],
+.zc-table .zc-cell.is-omit[data-omit="20"] { color: #a93226; font-weight: 800; text-shadow: 0 0 4px rgba(169, 50, 38, .2); }
+
+/* ---------- 8.4 预测行（预留） ---------- */
+.zc-predict-row td {
+    background: linear-gradient(180deg, #fef9e7, #fef5d4) !important;
+    border-top: 2px dashed #e6c24a !important;
+    font-weight: 700;
+}
+.zc-predict-row .zc-ball {
+    background: linear-gradient(135deg, #f39c12, #d68910) !important;
+    box-shadow: 0 1px 4px rgba(243, 156, 18, .35) !important;
+}
+
+/* ---------- 8.5 紧凑模式（对标3d345.com紧凑表格） ---------- */
+.zc-table--compact { font-size: 11px; }
+.zc-table--compact th,
+.zc-table--compact td { height: 24px; }
+.zc-table--compact .zc-ball { width: 16px; height: 16px; font-size: 9.5px; }
+.zc-table--compact .zc-cell.is-hit::before { width: 17px; height: 17px; line-height: 17px; font-size: 10px; }
+
+/* ---------- 8.6 小屏幕适配新增控件 ---------- */
+@media (max-width: 767px) {
+    .zc-ctrl-item--range { width: 100%; flex-wrap: wrap; }
+    .zc-range { width: 100%; }
+    .zc-range input { flex: 1 1 80px; }
+}
+
+/* ---------- 9. 入口页分类折叠 ---------- */
+.zc-index-group--collapsible .zc-group-title { cursor: pointer; user-select: none; }
+.zc-group-arrow { transition: transform .2s ease; font-size: 12px; color: var(--fu-muted, #989898); margin-left: auto; }
+.zc-index-group--collapsible.is-collapsed .zc-group-arrow { transform: rotate(-90deg); }
+.zc-index-group--collapsible.is-collapsed .zc-link-grid { display: none; }
+.zc-link-grid { transition: all .2s ease; }
+
+/* ---------- 10. SVG 折线连线覆盖层（对标3d345.com） ---------- */
+.zc-table-wrap {
+    position: relative;
+}
+.zc-line-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+.zc-line-layer line {
+    stroke: #3498db;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+.zc-table:not(.is-lines) + .zc-line-layer {
+    display: none;
+}
+
+/* ---------- 11. 滚动容器优化 ---------- */
+.zc-scroll {
+    background: #fff;
+    border-radius: 0 0 var(--zc-radius) var(--zc-radius);
+    overflow: auto;
+    box-shadow: var(--zc-shadow);
+}
+
+/* ---------- 12. 强制对齐 3d345.com 紧凑排版（最终覆盖层） ---------- */
+.zc-table tr {
+    height: 22px !important;
+    line-height: 22px !important;
+}
+.zc-table th,
+.zc-table td {
+    height: 22px !important;
+    max-height: 22px !important;
+    min-height: 22px !important;
+    line-height: 22px !important;
+    padding: 0 2px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+.zc-table tbody td.zc-cell {
+    font-size: 10.5px !important;
+    line-height: 22px !important;
+}
+.zc-table tbody td.zc-metric,
+.zc-table tbody td.zc-cat {
+    font-size: 10.5px !important;
+    line-height: 22px !important;
+}
+/* section 12 覆盖层：与上方 .zc-cell.is-hit 规则保持一致（td 透明，小球用 ::before 独立绘制） */
+.zc-cell.is-hit {
+    background: transparent !important;
+    border-radius: 0 !important;
+    text-indent: -9999px !important;
+    font-size: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+    top: 0 !important;
+}
+
+/* ---------- 13. 让表格像表格：极细浅灰色格子边框（对标3d345.com） ---------- */
+.zc-table th,
+.zc-table td {
+    border: 0 !important;
+}
+.zc-table tbody tr:nth-child(even) td {
+    background: #faf9fc;
+}
+.zc-table tbody tr:nth-child(odd) td {
+    background: #ffffff;
+}
+.zc-table tbody tr:hover td {
+    background: #f3ecfc !important;
+}
+/* 表头分组加粗边框 */
+.zc-th-group th {
+    border-bottom: 2px solid #c9bde0 !important;
+}
+
+/* ==========================================================================
+   14. 号码分布图表对标 3d345.com（2026-11-12 收口层 v4）
+   --------------------------------------------------------------------------
+   ① 奖号列纯文本 + 取消横向 sticky，内容永远落在奖号列内，不覆盖号码分布
+   ② 号码分布方框（对标站 mark-bg）改 ball 正圆框；其它字段框形状保持原样
+   ③ 连线照抄对标站 data-line-groups：dist 不连，bai/shi/ge/type/shape 五组连
+   ④ 类型/形态圆球（z-index 3）压在 SVG 连线层（z-index 2）之上；
+      球色与各自连线严格同源：type 红 var(--red) / shape 蓝 var(--blue)
+   ⑤ 删除衍生指标列；格子 22px → 26px，球 20px → 22px
+   ========================================================================== */
+.zc-page[data-chart="hmfb"] {
+    --red: #e74c3c;
+    --blue: #3498db;
+}
+/* 连线 / 遗漏开关对 hmfb 无意义（保留 DOM 契约，仅视觉隐藏） */
+.zc-page[data-chart="hmfb"] .zc-switch { display: none !important; }
+.zc-page[data-chart="hmfb"] .zc-table-wrap {
+    position: relative;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist {
+    width: auto;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+}
+/* 列宽：!important 压过 col 行内 width，且与 sticky 的 left 完全同源 */
+.zc-page[data-chart="hmfb"] .zc-table--dist col.zc-col--issue { width: 76px !important; }
+.zc-page[data-chart="hmfb"] .zc-table--dist col.zc-col--prize { width: 64px !important; }
+.zc-page[data-chart="hmfb"] .zc-table--dist col.zc-col--digit { width: 26px !important; }
+.zc-page[data-chart="hmfb"] .zc-table--dist col.zc-col--cat { width: 40px !important; }
+.zc-page[data-chart="hmfb"] .zc-table--dist tr {
+    height: 26px !important;
+    line-height: 26px !important;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist th,
+.zc-page[data-chart="hmfb"] .zc-table--dist td {
+    height: 26px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    line-height: 26px !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist .zc-sticky--prize {
+    overflow: hidden !important;
+}
+.zc-page[data-chart="hmfb"] .zc-prize-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fu-text, #333);
+    letter-spacing: .5px;
+    white-space: nowrap;
+    line-height: 26px;
+}
+
+/* 命中：废弃旧 ::before 伪元素球，改用真实 DOM 正圆球 */
+.zc-page[data-chart="hmfb"] .zc-cell.is-hit {
+    background: transparent !important;
+    text-indent: 0 !important;
+    font-size: 11px !important;
+    position: relative !important;
+    top: 0 !important;
+}
+.zc-page[data-chart="hmfb"] .zc-cell.is-hit::before,
+.zc-page[data-chart="hmfb"] .zc-cell:not(.is-hit)::before {
+    content: none !important;
+    display: none !important;
+}
+.zc-page[data-chart="hmfb"] .zc-cell:not(.is-hit) {
+    color: transparent !important;
+    font-size: 0 !important;
+    text-indent: 0 !important;
+}
+.zc-page[data-chart="hmfb"] .zc-badge { display: none !important; }
+.zc-page[data-chart="hmfb"] .zc-hit-ball {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px !important;
+    height: 22px !important;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    font-style: normal;
+    line-height: 22px !important;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(230, 76, 60, .28);
+}
+/* 号码分布字段（第 3~12 个 td，即 0-9 十列）：对标站 mark-bg 正方形框 → ball 正圆框。
+   其它字段（百/十/个位走势、类型、形态）的框形状一律不改。 */
+.zc-page[data-chart="hmfb"] .zc-row td.zc-cell:nth-child(n+3):nth-child(-n+12) .zc-hit-ball {
+    width: 22px !important;
+    height: 22px !important;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    font-size: 11px !important;
+    line-height: 22px !important;
+}
+/* 类型 / 形态标签：对标站 ball 正圆球（red-bg / blue-bg）。
+   position:relative + z-index:3 与对标站 tbody td .ball 一致，
+   确保 SVG 连线层（z-index:2）在圆球的下一层，线不会盖住球。 */
+.zc-page[data-chart="hmfb"] .zc-chip {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 10px !important;
+    line-height: 26px !important;
+    position: relative !important;
+    z-index: 3 !important;
+}
+/* 球色与 zchart.js LINE_COLORS 同源：type 组红 / shape 组蓝 */
+.zc-page[data-chart="hmfb"] .zc-chip--type {
+    background: var(--red) !important;
+    box-shadow: 0 1px 3px rgba(230, 76, 60, .28);
+}
+.zc-page[data-chart="hmfb"] .zc-chip--shape {
+    background: var(--blue) !important;
+    box-shadow: 0 1px 3px rgba(52, 152, 219, .28);
+}
+/* 对标站配色：号码分布 / 十位走势红球，百位 / 个位走势蓝球 */
+.zc-page[data-chart="hmfb"] .zc-row td.zc-cell:nth-child(n+13):nth-child(-n+22) .zc-hit-ball,
+.zc-page[data-chart="hmfb"] .zc-row td.zc-cell:nth-child(n+33):nth-child(-n+42) .zc-hit-ball {
+    background: var(--blue) !important;
+    box-shadow: 0 1px 3px rgba(52, 152, 219, .28);
+}
+
+/* 固定列：取消横向粘滞（left:auto），奖号列内容随表格自然排布，
+   永远不会因 sticky 偏移叠到「号码分布」列上；表头仍保留纵向吸顶。 */
+.zc-page[data-chart="hmfb"] .zc-table--dist .zc-sticky {
+    z-index: 2;
+    left: auto !important;
+    background: #fff !important;
+    box-shadow: 1px 0 0 #ddd, 6px 0 8px -6px rgba(80, 40, 120, .22);
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist .zc-sticky--issue {
+    width: 76px;
+    min-width: 76px;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist .zc-sticky--prize {
+    width: 64px;
+    min-width: 64px;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist thead .zc-sticky {
+    z-index: 12;
+    background: #f7f7f7 !important;
+}
+.zc-page[data-chart="hmfb"] .zc-table--dist tfoot .zc-sticky {
+    background: #f3eefa !important;
+    color: var(--zc-hit-ink);
+    font-weight: 700;
+}
+
+/* 对标站 .trend-lines：z-index 2，严格低于 tbody 内所有圆球（z-index 3），
+   因此类型 / 形态等字段的连线始终在圆形框的下一层。
+   「号码分布不连线、其它字段连线」由 zchart.js 的分组区间控制。 */
+.zc-page[data-chart="hmfb"] .zc-line-layer {
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+.zc-page[data-chart="hmfb"] .zc-line-layer line {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: .85;
+}
+
+/* 期号与日期双行展示，紧凑但不相互压盖 */
+.zc-page[data-chart="hmfb"] .zc-issue { font-size: 11.5px; line-height: 12px; }
+.zc-page[data-chart="hmfb"] .zc-date { font-size: 9.5px; line-height: 11px; }
+
+/* ==========================================================================
+   15. 全走势子模块表格统一皮肤（沿用 /zoushi-chart/3d/hmfb · 2026-11-13）
+   --------------------------------------------------------------------------
+   /zoushi/{code} 下所有升级版子模块（distribution / line / value / omit /
+   hot / attribute）与「号码分布 hmfb」共用同一套表格视觉语言：
+     ① 26px 密集合格 + 0.5px #e5e5e5 内描边，border-spacing:0，无紫色渐变底
+     ② 白 / #faf9fc 隔行、#f7f7f7 灰底表头、统一表尾统计
+     ③ 奖号列纯文本（5,1,5）、命中格 22px 正圆红球、类型/形态红蓝正圆球
+     ④ 连线层 z-index 2、圆球 z-index 3，红蓝同源
+     ⑤ 属性走势列表 / 和值表 / 分布表共用同一网格节奏
+   契约：只改「皮」——列定义、遗漏数据、显示开关、增量行 DOM 与 ECharts
+        配置全部不动；hmfb 自身第 14 节专属规则特异性更高，保持原样。
+   ========================================================================== */
+.zc-page {
+    --red: #e74c3c;
+    --blue: #3498db;
+    --hmfb-cell: 26px;
+    --hmfb-ball: 22px;
+    --hmfb-grid: #e5e5e5;
+    --hmfb-head: #f7f7f7;
+    --hmfb-odd: #fff;
+    --hmfb-even: #faf9fc;
+    --hmfb-hover: #f3ecfc;
+    --zc-issue-w: 76px;
+    --zc-prize-w: 64px;
+}
+
+/* 15.1 表格骨架：所有升级版子模块（zc-table--dist / zc-table--value） */
+.zc-page:not([data-chart="hmfb"]) .zc-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-size: 12px !important;
+    background: var(--hmfb-odd);
+}
+.zc-page:not([data-chart="hmfb"]) .zc-table tr {
+    height: var(--hmfb-cell) !important;
+    line-height: var(--hmfb-cell) !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-table th,
+.zc-page:not([data-chart="hmfb"]) .zc-table td {
+    height: var(--hmfb-cell) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    line-height: var(--hmfb-cell) !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    background-image: none !important;
+    box-shadow: inset 0 0 0 .5px var(--hmfb-grid) !important;
+    font-variant-numeric: tabular-nums;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-table thead th,
+.zc-page:not([data-chart="hmfb"]) .zc-table tfoot th {
+    background: var(--hmfb-head) !important;
+    color: #333 !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #ddd !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-table tbody tr:nth-child(odd):not(.is-match) td { background-color: var(--hmfb-odd) !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-table tbody tr:nth-child(even):not(.is-match) td { background-color: var(--hmfb-even) !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-table tbody tr:not(.is-match):hover td { background-color: var(--hmfb-hover) !important; }
+/* 保留按期号搜索的命中行高亮（既有用例，不被统一皮肤吃掉） */
+.zc-page:not([data-chart="hmfb"]) .zc-table tbody tr.is-match td { background-color: #fff8e1 !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-table tfoot td { background-color: var(--hmfb-odd) !important; color: #333; }
+
+/* 15.2 期号 / 奖号固定列：hmfb 同款列宽与白底细分隔（保留横向粘滞的可用性） */
+.zc-page:not([data-chart="hmfb"]) .zc-table .zc-sticky {
+    background-color: var(--hmfb-odd) !important;
+    box-shadow: inset 0 0 0 .5px var(--hmfb-grid), 1px 0 0 #ddd !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-table thead .zc-sticky,
+.zc-page:not([data-chart="hmfb"]) .zc-table tfoot .zc-sticky { background-color: var(--hmfb-head) !important; }
+
+/* 15.3 奖号列：不改 DOM，用 CSS 把三颗橙红球压成 hmfb 的纯文本 5,1,5 */
+.zc-page:not([data-chart="hmfb"]) .zc-prize { gap: 0; }
+.zc-page:not([data-chart="hmfb"]) .zc-prize .zc-ball,
+.zc-page:not([data-chart="hmfb"]) .zc-trial .zc-ball {
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #333 !important;
+    font-size: 12px !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    line-height: var(--hmfb-cell) !important;
+    letter-spacing: .5px;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-prize .zc-ball:not(:last-child)::after,
+.zc-page:not([data-chart="hmfb"]) .zc-trial .zc-ball:not(:last-child)::after {
+    content: ',';
+    color: #999;
+}
+
+/* 15.4 命中球：22px 正圆红球，去掉紫色渐变底与重复次数角标 */
+.zc-page:not([data-chart="hmfb"]) .zc-cell.is-hit { background-color: transparent !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-cell.is-hit::before {
+    width: var(--hmfb-ball) !important;
+    height: var(--hmfb-ball) !important;
+    line-height: var(--hmfb-ball) !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 1px 3px rgba(230, 76, 60, .28) !important;
+    z-index: 3 !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-badge { display: none !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-row:hover .zc-cell.is-hit { box-shadow: 0 1px 6px rgba(230, 76, 60, .38) !important; }
+
+/* 15.5 未命中格：遗漏数字压成低对比浅灰，视觉接近 hmfb 的留白但保留数据 */
+.zc-page:not([data-chart="hmfb"]) .zc-table.is-omit .zc-cell.is-omit,
+.zc-page:not([data-chart="hmfb"]) .zc-table.is-omit .zc-cell.is-omit[data-omit] {
+    color: #b9b9b9 !important;
+    font-size: 10.5px !important;
+    font-weight: 400 !important;
+    text-shadow: none !important;
+}
+
+/* 15.6 类型 / 形态：hmfb 同款红蓝正圆球，压在 SVG 连线层之上 */
+.zc-page:not([data-chart="hmfb"]) .zc-chip {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 10px !important;
+    line-height: 26px !important;
+    position: relative !important;
+    z-index: 3 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .12) !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-chip--type { background: var(--red) !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-chip--shape { background: var(--blue) !important; }
+
+/* 15.7 连线层、统计行 */
+.zc-page:not([data-chart="hmfb"]) .zc-line-layer { z-index: 2; overflow: visible; pointer-events: none; }
+.zc-page:not([data-chart="hmfb"]) .zc-line-layer line { stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+.zc-page:not([data-chart="hmfb"]) .zc-stat:not(.zc-stat--rate) { color: #444 !important; font-size: 10.5px !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-stat--omit { color: #7a7a7a !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-stat--run { color: var(--red) !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-tfoot-note { color: #999 !important; }
+
+/* 15.8 属性走势（div 列表）表格化：与分布表同一网格节奏 */
+.zc-page:not([data-chart="hmfb"]) .zc-attr {
+    padding: 0;
+    background: var(--hmfb-odd);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-attr-head,
+.zc-page:not([data-chart="hmfb"]) .zc-attr-row {
+    height: var(--hmfb-cell);
+    min-height: var(--hmfb-cell);
+    padding: 0 12px;
+    border-bottom: 0;
+    box-shadow: inset 0 0 0 .5px var(--hmfb-grid);
+    font-size: 12px;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-attr-head {
+    background: var(--hmfb-head) !important;
+    color: #333 !important;
+}
+.zc-page:not([data-chart="hmfb"]) .zc-attr-row:nth-child(odd) { background: var(--hmfb-odd); }
+.zc-page:not([data-chart="hmfb"]) .zc-attr-row:nth-child(even) { background: var(--hmfb-even); }
+.zc-page:not([data-chart="hmfb"]) .zc-attr-row:hover { background: var(--hmfb-hover) !important; }
+.zc-page:not([data-chart="hmfb"]) .zc-attr-issue { font-size: 11.5px; }
+.zc-page:not([data-chart="hmfb"]) .zc-attr-tag {
+    min-width: 26px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    line-height: 26px;
+}
+
+/* 15.9 小屏：保持同一皮肤，仅收敛字号 */
+@media (max-width: 767px) {
+    .zc-page:not([data-chart="hmfb"]) .zc-prize .zc-ball,
+    .zc-page:not([data-chart="hmfb"]) .zc-trial .zc-ball { font-size: 11px !important; }
+    .zc-page:not([data-chart="hmfb"]) .zc-attr-head,
+    .zc-page:not([data-chart="hmfb"]) .zc-attr-row { padding: 0 8px; }
+}
+
+/* ==========================================================================
+   15.x tu-fb 分布图：命中格红实心圆球，未命中格不显示（对标3d345.com） · 2026-11-16
+   --------------------------------------------------------------------------
+   ① 命中格：使用 .zc-hit-ball 真实 DOM 圆球（红实心，22px，白字），禁用 ::before 伪元素
+   ② 未命中格：文字设为 transparent/font-size:0，不显示任何数字或圆框
+   ③ 保留 data-* 属性供 zchart.js 读取与连线绘制
+   ========================================================================== */
+
+/* tu-fb 命中格：禁用 ::before 伪元素（改用 .zc-hit-ball 真实 DOM） */
+.zc-page[data-chart="tu-fb"] .zc-cell.is-hit::before,
+.zc-page[data-chart="tu-fb"] .zc-cell:not(.is-hit)::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* tu-fb 未命中格：不显示数字文本 */
+.zc-page[data-chart="tu-fb"] .zc-cell:not(.is-hit) {
+    color: transparent !important;
+    font-size: 0 !important;
+    text-indent: 0 !important;
+}
+
+/* tu-fb 命中格：显示文本（供 .zc-hit-ball 内部使用） */
+.zc-page[data-chart="tu-fb"] .zc-cell.is-hit {
+    text-indent: 0 !important;
+    font-size: 11px !important;
+}
+
+/* tu-fb 命中圆球：圆形实心红色框框，对标 3d345.com（其他的数字数据不需要圆形框） */
+.zc-page[data-chart="tu-fb"] .zc-hit-ball {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px !important;
+    height: 22px !important;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    font-style: normal;
+    line-height: 22px !important;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    box-shadow: none !important;
+}
+
+/* tu-fb 未命中格：不显示任何圆框与数字（防御性，确保未命中数字无圆形框） */
+.zc-page[data-chart="tu-fb"] .zc-omit-num {
+    display: none !important;
+}
+
+/* ==========================================================================
+   16. 字段契约表格：对标站字段 + 号码分布（hmfb）UI 皮肤 · 2026-11-13 v5
+   --------------------------------------------------------------------------
+   /zoushi/{code} 下 26 个升级版子模块的表格列改为 3d345.com 真实表头，
+   但视觉语言与 /zoushi-chart/3d/hmfb 完全一致：26px 密集合格、0.5px 内描边、
+   #f7f7f7 灰底表头、白 / #faf9fc 隔行、22px 正圆红蓝球、纯文本奖号、
+   z-index 2 连线层 + z-index 3 圆球、灰底表尾统计。
+   契约：本层只改「皮」，分区 / 列标签 / 占位分隔列 / 命中遗漏数据全部来自
+        legacy_fields.json，不得在此新增或删减任何字段。
+   ========================================================================== */
+.zc-page[data-field-contract="1"] .zc-table--field {
+    width: auto;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 12px;
+}
+.zc-page[data-field-contract="1"] .zc-table--field tr {
+    height: var(--hmfb-cell) !important;
+    line-height: var(--hmfb-cell) !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field th,
+.zc-page[data-field-contract="1"] .zc-table--field td {
+    height: var(--hmfb-cell) !important;
+    line-height: var(--hmfb-cell) !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 .5px var(--hmfb-grid) !important;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+}
+.zc-page[data-field-contract="1"] .zc-table--field thead th,
+.zc-page[data-field-contract="1"] .zc-table--field tfoot th {
+    background: var(--hmfb-head) !important;
+    color: #333 !important;
+    font-weight: 700 !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-group th {
+    border-bottom: 2px solid #c9bde0 !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-zone--field {
+    border-left: 1px solid #ddd;
+    font-size: 11.5px;
+    letter-spacing: .2px;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-digit th {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #555;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-digit th.is-blank { background: #f1f1f4 !important; }
+
+/* 固定列：hmfb 同款列宽、白底、细分隔 */
+.zc-page[data-field-contract="1"] .zc-table--field .zc-sticky {
+    background-color: var(--hmfb-odd) !important;
+    box-shadow: inset 0 0 0 .5px var(--hmfb-grid), 1px 0 0 #ddd !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field thead .zc-sticky,
+.zc-page[data-field-contract="1"] .zc-table--field tfoot .zc-sticky { background-color: var(--hmfb-head) !important; }
+.zc-page[data-field-contract="1"] .zc-table--field .zc-sticky--issue { width: 76px; min-width: 76px; }
+.zc-page[data-field-contract="1"] .zc-table--field .zc-sticky--prize { width: 64px; min-width: 64px; }
+.zc-page[data-field-contract="1"] .zc-prize-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+.zc-page[data-field-contract="1"] .zc-issue { font-size: 11.5px; line-height: 12px; }
+.zc-page[data-field-contract="1"] .zc-date { font-size: 9.5px; line-height: 11px; color: #999; }
+
+/* 独立指标列（和值 / 极距）：对标站 rowspan=2 的固定列，紧邻期号、奖号，
+   不属于号码分布分区、不参与连线与表尾遗漏统计，右侧用粗线与分布区隔开 */
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-metric {
+    font-size: 11.5px !important;
+    letter-spacing: .2px;
+    border-right: 2px solid #c9bde0 !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-td-metric {
+    color: #444 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-right: 2px solid #c9bde0 !important;
+}
+
+/* 命中球：真实 DOM 正圆球，禁用 §15 的伪元素球，避免双重圆点 */
+.zc-page[data-field-contract="1"] .zc-cell.is-hit { background-color: transparent !important; }
+.zc-page[data-field-contract="1"] .zc-cell.is-hit::before,
+.zc-page[data-field-contract="1"] .zc-cell:not(.is-hit)::before {
+    content: none !important;
+    display: none !important;
+}
+.zc-page[data-field-contract="1"] .zc-hit-ball {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: var(--hmfb-ball) !important;
+    height: var(--hmfb-ball) !important;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    font-style: normal;
+    line-height: var(--hmfb-ball) !important;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(230, 76, 60, .28);
+}
+.zc-page[data-field-contract="1"] .zc-hit-ball--blue {
+    background: var(--blue) !important;
+    box-shadow: 0 1px 3px rgba(52, 152, 219, .28);
+}
+.zc-page[data-field-contract="1"] .zc-omit-num {
+    color: #b9b9b9 !important;
+    font-size: 10.5px !important;
+    font-weight: 400 !important;
+}
+.zc-page[data-field-contract="1"] .zc-cell.is-blank { background: #fafafd !important; }
+.zc-page[data-field-contract="1"] .zc-cell--section-start { border-left: 1px solid #ddd; }
+
+/* 表尾：统计名跨两列，统计数字与 hmfb 同一节奏 */
+.zc-page[data-field-contract="1"] .zc-tfoot-label {
+    background: var(--hmfb-head) !important;
+    color: #444 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-align: center;
+}
+.zc-page[data-field-contract="1"] .zc-table--field tfoot td.zc-stat {
+    color: #444 !important;
+    font-size: 10.5px !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field tfoot td.zc-stat--omit { color: #7a7a7a !important; }
+.zc-page[data-field-contract="1"] .zc-table--field tfoot td.zc-stat--run { color: var(--red) !important; }
+
+/* 连线层严格低于圆球 */
+.zc-page[data-field-contract="1"] .zc-line-layer {
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+.zc-page[data-field-contract="1"] .zc-line-layer line {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: .85;
+}
+
+/* ==========================================================================
+   16.x tu-fb 和值列底色：独立指标列（和值）· 2026-11-16 / 2026-11-17f 修正
+   --------------------------------------------------------------------------
+   2026-11-16 原实现：和值列填充浅灰底（#f5f5f5），与分布区区隔。
+   2026-11-17f 修正：该灰底会让「和值列」与相邻行的隔行条纹脱节
+   （奇数行 #f5f5f5、偶数行 #f9f9f9，两者几乎同色）→ 表现为「和值列没有隔行变色」。
+   对标 3d345.com 的 .sticky-col 本身【不带底色】，条纹由整行 td 统一给出，
+   故此处取消灰底，改由下方 tu-fb 条纹收口统一给色（与 dlt 彩种口径一致）。
+   ========================================================================== */
+
+/* 和值列（独立指标列）：取消灰底，跟随整行条纹；右侧粗线仍由 §16 提供 */
+.zc-page[data-field-contract="1"][data-chart="tu-fb"] .zc-table--field .zc-td-metric.zc-sticky.zc-sticky--metric.zc-metric--sum {
+    color: #555 !important;
+}
+/* tu-fb 整行条纹（含期号 / 奖号 / 和值三个固定列）：odd #fff / even #f9f9f9
+   （对标站 StatTable 口径；dlt 彩种在 L1939 起已有同口径收口，3d 本次补齐） */
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(even) td,
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(even) .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(even) .zc-td-metric {
+    background-color: #f9f9f9 !important;
+}
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(odd) td,
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(odd) .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr:nth-child(odd) .zc-td-metric {
+    background-color: #fff !important;
+}
+
+/* 和值表头：保持 §16 浅灰表头底色（--hmfb-head），统一文字色 */
+.zc-page[data-field-contract="1"][data-chart="tu-fb"] .zc-table--field .zc-th-metric.zc-sticky.zc-sticky--metric {
+    color: #444 !important;
+}
+
+@media (max-width: 767px) {
+    .zc-page[data-field-contract="1"] .zc-table--field .zc-th-digit th { font-size: 10px; }
+    .zc-page[data-field-contract="1"] .zc-table--field .zc-th-zone--field { font-size: 11px; }
+}
+
+/* ==========================================================================
+   2026-11-14b 字段契约表收口：左侧基础信息列组 + 奖号列防重叠
+   --------------------------------------------------------------------------
+   对标站 3d345.com/zoushi-chart/dlt/hmfb 表头顺序：
+     期号/日期 | 奖号 | 和值 | 极距 || 前区号码分布(35) | 后区号码分布(12)
+   前 4 列是 rowspan=2 的【基础信息列组】：无二级标签、不参与号码分布连线与
+   表尾遗漏统计；和值 / 极距不属于「前区号码分布」分区。
+   ① 四列统一底纹与字色 + 组右边界粗线，与号码分布区视觉彻底分离；
+   ② 奖号列按彩种球数由服务端写入 --zc-prize-w，补零两位的奖号串完整显示，
+      不再被 64px 裁切、也不再叠到旁边的和值 / 极距数据上。
+   只作用于字段契约页，hmfb / 3D 旧皮肤与既有测试断言保持零改动。
+   ========================================================================== */
+.zc-page[data-field-contract="1"] .zc-scroll .zc-table--field col.zc-col--prize {
+    width: var(--zc-prize-w) !important;
+}
+.zc-page[data-field-contract="1"] .zc-scroll .zc-table--field .zc-sticky--prize {
+    width: var(--zc-prize-w) !important;
+    min-width: var(--zc-prize-w) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+.zc-page[data-field-contract="1"] .zc-scroll .zc-prize-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    line-height: var(--hmfb-cell, 26px);
+    vertical-align: middle;
+    color: #2f2a3a;
+    padding: 0 3px;
+    border-radius: 4px;
+    background: #f3effb;
+    box-shadow: inset 0 0 0 1px #e3d9f3;
+}
+/* 快乐8 单期 20 个号：列宽收敛到 220px，改为两行紧凑展示 */
+.zc-page[data-field-contract="1"][data-code="kl8"] .zc-scroll .zc-prize-text {
+    white-space: normal;
+    word-break: break-all;
+    line-height: 12px;
+    font-size: 10px;
+}
+/* 基础信息列组：期号 / 奖号 / 和值 / 极距 同一底纹，明确不属于号码分布分区 */
+.zc-page[data-field-contract="1"] .zc-table--field thead .zc-th-group .zc-sticky,
+.zc-page[data-field-contract="1"] .zc-table--field thead .zc-th-group .zc-th-metric {
+    background-color: #efe9f8 !important;
+    color: #4a3c66 !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field tbody .zc-sticky,
+.zc-page[data-field-contract="1"] .zc-table--field tbody .zc-td-metric,
+.zc-page[data-field-contract="1"] .zc-table--field tfoot .zc-tfoot-label {
+    background-color: #fbf9ff !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field tbody tr:nth-child(even) .zc-sticky,
+.zc-page[data-field-contract="1"] .zc-table--field tbody tr:nth-child(even) .zc-td-metric {
+    background-color: #f6f2fd !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-th-metric,
+.zc-page[data-field-contract="1"] .zc-table--field .zc-td-metric {
+    border-right: 2px solid #b9a7d8 !important;
+    color: #4a3c66 !important;
+}
+.zc-page[data-field-contract="1"] .zc-table--field .zc-td-metric {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+/* 分布区首列：与信息组之间再加一道边界（相邻兄弟选择器兼容有无指标列） */
+.zc-page[data-field-contract="1"] .zc-table--field thead .zc-th-metric + .zc-th-zone--field,
+.zc-page[data-field-contract="1"] .zc-table--field thead .zc-sticky--prize + .zc-th-zone--field,
+.zc-page[data-field-contract="1"] .zc-table--field tbody .zc-cell--section-start {
+    border-left: 2px solid #b9a7d8 !important;
+}
+
+/* ==========================================================================
+   2026-11-14c 大乐透走势图「表格图表 1:1 复刻」收口层
+   --------------------------------------------------------------------------
+   逐条对齐对标站 https://www.3d345.com/zoushi-chart/dlt/* 页面内联样式
+   （由 StatTable.vue / CellRenderer.vue / StatRow.vue / TableHeader.vue 翻译）：
+     表格 12px、单元格 18px 行高 + 2px padding + 0.5px #e5e5e5 内描边；
+     表头表尾 #f7f7f7 / #666 / normal；隔行 #f9f9f9 与 #fff；
+     号码列 22px、类别列 36px；22px 正圆球 #e74c3c 前区 / #3498db 后区；
+     遗漏值蓝色 11px；每 12 列 2px #bbb 竖线；期号与日期可切换；
+     表尾重复两行表头 + 出现次数 60px 柱状图。
+   仅作用于 dlt 字段契约页；全部用更高特异性覆盖既有 hmfb 皮肤，
+   不删改任何旧规则，其余彩种与 3D 口径页面零影响。
+   ========================================================================== */
+.zc-page[data-field-contract="1"][data-code="dlt"] {
+    --red: #e74c3c;
+    --blue: #3498db;
+    --green: #27ae60;
+    --purple: #8e44ad;
+    --yellow: #f1c40f;
+    --hmfb-cell: 18px;
+    --hmfb-ball: 22px;
+    --hmfb-grid: #e5e5e5;
+    --hmfb-head: #f7f7f7;
+    --hmfb-odd: #fff;
+    --hmfb-even: #f9f9f9;
+    --hmfb-hover: #f5f5f5;
+    --st-line-color: #bbb;
+}
+
+/* 表格骨架：对标站 table-layout auto / 12px / 居中，单元格不裁切 22px 球 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    font-size: 12px !important;
+    background: #fff !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field th,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field td {
+    height: 18px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    position: relative !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+    vertical-align: middle !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    min-width: 1.2rem;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field thead th,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    border-bottom: 0 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-group th {
+    border-bottom: 0 !important;
+    font-size: 12px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-digit th {
+    font-size: 11px;
+    font-weight: normal;
+    color: #666;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-zone--field {
+    border-left: 1px solid #e5e5e5 !important;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+/* 冷热 / 分解式等页面：二级表头为带 colspan 的子分组标签行 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-subgroup {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-metric,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-td-metric {
+    border-right: 1px solid #e5e5e5 !important;
+    color: #333 !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+    background-color: #fff !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field thead .zc-th-group .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field thead .zc-th-group .zc-th-metric {
+    background-color: #f7f7f7 !important;
+    color: #666 !important;
+}
+
+/* 隔行条纹与 hover：对标站 even #f9f9f9 / odd #fff */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(even) td,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(even) .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(even) .zc-td-metric {
+    background-color: #f9f9f9 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(odd) td,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(odd) .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:nth-child(odd) .zc-td-metric {
+    background-color: #fff !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tbody tr:hover td {
+    background-color: #f5f5f5 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-sticky {
+    background-color: #fff !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5, 1px 0 0 #e5e5e5 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field thead .zc-sticky,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tfoot .zc-sticky {
+    background-color: #f7f7f7 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-sticky--issue {
+    width: 68px !important;
+    min-width: 68px !important;
+}
+
+/* 列宽：对标站 col-digit 22px / col-cat 36px；奖号保留动态宽度防 7 位号裁切 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field col.zc-col--field,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field td.zc-cell {
+    min-width: 22px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field col.zc-col--blank {
+    min-width: 12px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-prize-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #333 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    line-height: 18px !important;
+}
+
+/* 期号 / 日期切换：对标站 TableHeader.vue 的双按钮，默认只显示期号 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-issue-date-switch {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 11px;
+    font-weight: normal;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-switch-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #333;
+    padding: 2px 0;
+    background: linear-gradient(to bottom, #fdfdfd, #e8e8e8);
+    border: 1px solid #ccc;
+    transition: all .15s;
+    line-height: 1.2;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-switch-btn:first-child {
+    border-radius: 3px 0 0 3px;
+    border-right: none;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-switch-btn:last-child {
+    border-radius: 0 3px 3px 0;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-switch-btn.is-active {
+    color: var(--blue);
+    background: linear-gradient(to bottom, #e8e8e8, #fdfdfd);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1);
+    font-weight: 500;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-sticky--issue .zc-date,
+.zc-page[data-field-contract="1"][data-code="dlt"][data-issue-date-mode="date"] .zc-sticky--issue .zc-issue {
+    display: none !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"][data-issue-date-mode="date"] .zc-sticky--issue .zc-date {
+    display: inline !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-issue {
+    font-size: 11px !important;
+    line-height: 18px !important;
+    color: #333 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-date {
+    font-size: 11px !important;
+    line-height: 18px !important;
+    color: #333 !important;
+}
+
+/* 命中球 / 遗漏值：对标站 CellRenderer.vue 的 ball 与 omit */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-hit-ball {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    border-radius: 50% !important;
+    background: #e74c3c !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    position: relative;
+    z-index: 3;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-hit-ball--blue {
+    background: #3498db !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-omit-num {
+    color: #3498db !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+    position: relative;
+    z-index: 3;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-cell.is-blank {
+    background: #f7f7f7 !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-cell--section-start {
+    border-left: 1px solid #e5e5e5 !important;
+}
+
+/* 每 12 列一道 2px 竖线（对标站 l-line），分区右边界 r-line */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .l-line::before,
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .r-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: #bbb;
+    z-index: 1;
+    pointer-events: none;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .l-line::before { left: 0; }
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .r-line::before { right: 0; }
+
+/* 表尾：对标站重复两行表头，统计名 #666 11px，出现次数行 60px 柱状图 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-tfoot-label {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tfoot td.zc-stat {
+    background: #fff !important;
+    color: #333 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tfoot td.zc-stat[data-stat="count"] {
+    height: 60px !important;
+    line-height: 1.3 !important;
+    vertical-align: bottom !important;
+    padding: 0 2px 4px !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-stat-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-stat-bar i {
+    display: inline-block;
+    width: 6px;
+    min-height: 1px;
+    border-radius: 2px 2px 0 0;
+    background: #e74c3c;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field tfoot .zc-tfoot-head th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    font-size: 11px !important;
+}
+
+/* 表格容器：对标站 .table-wrap 白底细滚动条 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-scroll .zc-table-wrap {
+    background: #fff;
+    margin: 8px 0;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, .3) transparent;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-scroll::-webkit-scrollbar-track { background: transparent; }
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, .3);
+    border-radius: 3px;
+}
+
+@media (max-width: 767px) {
+    .zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-digit th { font-size: 10px; }
+    .zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-th-zone--field { font-size: 11px; }
+}
+/* == /2026-11-14c 大乐透走势图 1:1 复刻 == */
+
+/* ==========================================================================
+   2026-11-14e 大乐透走势图：奖号列紧贴期号/日期 + 号码分布命中圆框可见
+   --------------------------------------------------------------------------
+   ① 【留白 / 重叠根因】非 hmfb 子板块没有 §1303 的 left:auto 保护，基础层
+      .zc-sticky--prize 的 left 取 --zc-issue-w（76/84px），而 dlt 复刻层把
+      期号列压到 68px；粘滞列被推离期号列 → 期号右侧留白、奖号文本压到
+      和值 / 极距列上。更关键的是 .zc-table--dist{min-width:1320px} 叠加
+      table-layout:fixed 会按子板块列数动态拉伸列宽（实测 hmfb colSum=1534px
+      不拉伸，hzfb 只有 532px 却被拉到 1320px），任何像素级 sticky 偏移
+      （包括 JS 实测写入的变量）都可能与最终布局失准。
+      故统一采用项目既有防重叠口径：左侧两列退出横向粘滞，left:auto 后
+      期号 / 奖号按 colgroup 文档流紧邻，数学上不可能留白或重叠；表头纵向
+      吸顶、固定列白底与分隔线全部保留。zchart.js 的实测变量仍保留为
+      测量钩子，但 dlt 页面不再消费它。
+   ② section 12 的 .zc-cell.is-hit{text-indent:-9999px!important} 只被
+      [data-chart="hmfb"] 层复位，其余 dlt 子板块的真实 DOM 圆球被推到屏外，
+      命中数字看不见；对标站用 .ball 22px 正圆展示命中号，这里复位缩进并补
+      白色内描边，让红/蓝圆框稳定可见。
+   仅作用于字段契约 dlt 页，3D / 排列三 / 其它彩种皮肤零影响。
+   ========================================================================== */
+.zc-page[data-field-contract="1"][data-code="dlt"] {
+    --zc-issue-w: 68px;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field col.zc-col--issue {
+    width: 68px !important;
+}
+/* 期号 / 奖号一律不做横向粘滞：按正常流紧邻，彻底消除留白与相互压盖 */
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-sticky {
+    left: auto !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-cell.is-hit {
+    text-indent: 0 !important;
+    font-size: 11px !important;
+}
+.zc-page[data-field-contract="1"][data-code="dlt"] .zc-table--field .zc-hit-ball {
+    text-indent: 0 !important;
+    display: inline-flex !important;
+    border-radius: 50% !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .18) !important;
+}
+/* == /2026-11-14e 大乐透走势图：奖号列紧贴期号/日期 + 号码分布命中圆框可见 == */
+
+/* ==========================================================================
+   2026-11-15a 双色球走势图：奖号列紧贴期号/日期 + 分布区命中圆框可见
+   --------------------------------------------------------------------------
+   对标站 https://www.3d345.com/zoushi-chart/ssq/* 的 StatTable 内联样式：
+     colgroup = 期号/日期(sticky-col-1, 68px) | 奖号(sticky-col-2, 150px,
+        纯文本 05,06,08,09,24,25|12) | 红色球 01-33 | 蓝色球 01-16；
+        命中号 .ball = 22px 正圆红/蓝球，遗漏值 .omit = 蓝色 11px。
+   ① 【留白 / 重叠根因】基础层 .zc-sticky--prize 的 left 取 --zc-issue-w
+      (76/84px)，而 .zc-table--dist{min-width:1320px} 叠加 table-layout:fixed
+      会按子板块列数拉伸列宽，像素级 sticky 偏移与最终列宽失准 → 期号/日期
+      右侧留白、奖号文本压到旁边的红色球列上。沿用项目既有「左侧两列退出
+      横向粘滞」口径（同 2026-11-14e dlt 收口层）：left:auto 后期号 → 奖号
+      → 红色球 → 蓝色球按 colgroup 文档流紧邻，数学上不可能留白或重叠；
+      表头纵向吸顶、固定列白底与分隔线全部保留。
+   ② 【圆框不显示根因】section 12 / §15 的 .zc-cell.is-hit 只有
+      [data-chart="hmfb"] 层复位了 text-indent:-9999px / font-size:0；
+      ssq 全部子板块 data-chart 为各自 key（fb / hmfb / dw1zfzs …），
+      真实 DOM 圆球继承该缩进被推到屏外，命中数字与圆形框都看不见。
+      此处复位缩进，按对标站 .ball 口径固定 22px 正圆红/蓝球，遗漏值改蓝色。
+   仅作用于字段契约 ssq 页；dlt / 3D / 排列三 / hmfb 皮肤零影响。
+   ========================================================================== */
+.zc-page[data-field-contract="1"][data-code="ssq"] {
+    --zc-issue-w: 68px;
+}
+/* 两列退出横向粘滞：按文档流紧邻，彻底消除留白与相互压盖 */
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-sticky {
+    left: auto !important;
+}
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field col.zc-col--issue {
+    width: 68px !important;
+}
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-sticky--issue {
+    width: 68px !important;
+    min-width: 68px !important;
+}
+/* 奖号列：对标站纯文本（无底色胶囊），宽度仍由服务端按球数动态给定 */
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-sticky--prize {
+    overflow: hidden !important;
+}
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-prize-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #333 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    letter-spacing: 0;
+    line-height: var(--hmfb-cell, 26px);
+    font-variant-numeric: tabular-nums;
+}
+/* 命中圆框：复位 -9999px 缩进，22px 正圆红球 / 蓝球稳定可见 */
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-cell.is-hit {
+    text-indent: 0 !important;
+    font-size: 11px !important;
+    overflow: visible !important;
+}
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-hit-ball {
+    text-indent: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    border-radius: 50% !important;
+    background: var(--red) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .18) !important;
+    position: relative;
+    z-index: 3;
+}
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-hit-ball--blue {
+    background: var(--blue) !important;
+}
+/* 遗漏值：对标站 .omit 蓝色 11px，与圆形命中球明确区分 */
+.zc-page[data-field-contract="1"][data-code="ssq"] .zc-table--field .zc-omit-num {
+    color: var(--blue) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    position: relative;
+    z-index: 3;
+}
+/* == /2026-11-15a 双色球走势图：奖号列紧贴期号/日期 + 分布区命中圆框可见 == */
+
+/* ==========================================================================
+   2026-12-01 福彩3D 五张对标表视觉收口（dzx2 / tu-fb2 / jo / p-yy / wx）
+   --------------------------------------------------------------------------
+   逐格数据已与 3d345.com 同窗口 0 差异；此处只修正浏览器计算样式差异：
+   ① 隔行底色 #faf9fc → 对标站 #f9f9f9；
+   ② 数据格字号 11px → 12px、行高 26px → 18px、上下补白 2px；
+   ③ 遗漏数字 .omit 由继承的 #333 → 对标站蓝色 #3498db。
+   作用域只命中这五个 key，其他彩种 / 子图表零影响。
+   ========================================================================== */
+.zc-page[data-code="3d"][data-chart="dzx2"] .zc-table,
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table,
+.zc-page[data-code="3d"][data-chart="jo"] .zc-table,
+.zc-page[data-code="3d"][data-chart="p-yy"] .zc-table,
+.zc-page[data-code="3d"][data-chart="wx"] .zc-table,
+.zc-page[data-code="3d"][data-chart="dzx2"] .zc-table tbody td,
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table tbody td,
+.zc-page[data-code="3d"][data-chart="jo"] .zc-table tbody td,
+.zc-page[data-code="3d"][data-chart="p-yy"] .zc-table tbody td,
+.zc-page[data-code="3d"][data-chart="wx"] .zc-table tbody td {
+    font-size: 12px;
+}
+.zc-page[data-code="3d"][data-chart="dzx2"] .zc-table tbody tr:nth-child(even) td,
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table tbody tr:nth-child(even) td,
+.zc-page[data-code="3d"][data-chart="jo"] .zc-table tbody tr:nth-child(even) td,
+.zc-page[data-code="3d"][data-chart="p-yy"] .zc-table tbody tr:nth-child(even) td,
+.zc-page[data-code="3d"][data-chart="wx"] .zc-table tbody tr:nth-child(even) td {
+    background: #f9f9f9 !important;
+}
+.zc-page[data-code="3d"][data-chart="dzx2"] .zc-table tbody td .omit,
+.zc-page[data-code="3d"][data-chart="tu-fb2"] .zc-table tbody td .omit,
+.zc-page[data-code="3d"][data-chart="jo"] .zc-table tbody td .omit,
+.zc-page[data-code="3d"][data-chart="p-yy"] .zc-table tbody td .omit,
+.zc-page[data-code="3d"][data-chart="wx"] .zc-table tbody td .omit {
+    color: #3498db !important;
+    font-size: 11px !important;
+}
+
+/* 768–1023px：小屏顶栏标语 left:50% + width:100% 会把文档撑宽 1.5 倍，
+   改为 left:0 后仍由 flex 居中，走势图页整页不再横向溢出。 */
+@media (min-width: 768px) and (max-width: 1023px) {
+    body.fd-mode-tool > .header.fd-header .fd-pc-slogan {
+        left: 0 !important;
+    }
+}

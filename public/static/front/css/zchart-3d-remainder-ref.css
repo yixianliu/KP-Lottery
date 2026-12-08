@@ -1,0 +1,118 @@
+/* ==========================================================================
+   福彩3D 余数 / 分区分析四页（ys6fx / ys7fx / fq4fx / fq5fx）
+   StatTable 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/3d/{ys6fx,ys7fx,fq4fx,fq5fx}
+   页面结构：4 固定列（开奖时间/期号日期/试机号/奖号）+ 3 行表头
+             （一级分区 / 子分区 / 列标签），30 数据行 + 6 行表尾统计。
+   公共 zchart-legacy.css 的行高 26px / 紫色字 / 1px 竖线 / 命中球投影
+   与目标站 StatTable 不同，这里按四页 data-chart 精确作用域收口。
+   加载顺序：zchart-legacy.css → guide-lines.css → 本层。
+   ========================================================================== */
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table thead th,
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    border-left: 0 !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table thead tr,
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tfoot tr { height: 22px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody tr.data-row,
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody tr.data-row > td {
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    border-left: 0 !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody tr.data-row > td::before,
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody tr.data-row > td::after { z-index: 1 !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody .ball {
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 18px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page table tbody .omit {
+    position: relative !important;
+    z-index: 3 !important;
+    font-size: 11px !important;
+    color: #3498db !important;
+    line-height: 18px !important;
+}
+
+/* ═══ 子分区区间竖线：对标站 StatTable 是 2px #bbb，层级低于 SVG 连线 ═══ */
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page:not(.hide-lines) table th.l-line::before,
+.zc-page[data-code="3d"]:is(
+    [data-chart="ys6fx"], [data-chart="ys7fx"],
+    [data-chart="fq4fx"], [data-chart="fq5fx"],[data-chart="fwkdzs"]
+) .zoushi-chart-page:not(.hide-lines) table td.l-line::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 2px !important;
+    height: 100% !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+
+/* 分位跨度：字段区间竖线按 3D hmfb 口径收为 1px #ccc（与上方 2px #bbb 的
+   余数/分区四页区分，仅 fwkdzs 生效），层级低于 SVG 连线。 */
+.zc-page[data-code="3d"][data-chart="fwkdzs"] .zoushi-chart-page:not(.hide-lines) table th.l-line::before,
+.zc-page[data-code="3d"][data-chart="fwkdzs"] .zoushi-chart-page:not(.hide-lines) table td.l-line::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 100% !important;
+    background: #ccc !important;
+    z-index: 1 !important;
+}
+
+/* 分位跨度：表格铺满页面卡片右侧（用户口径，不再按对标站自然列宽 976px 展开） */
+.zc-page[data-code="3d"][data-chart="fwkdzs"] .zoushi-chart-page table { width: 100% !important; }
+.zc-page[data-code="3d"][data-chart="fwkdzs"] .zoushi-chart-page table { table-layout: auto !important; }

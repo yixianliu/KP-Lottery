@@ -1,0 +1,77 @@
+</div><!-- /.fd-page -->
+
+<div class="footer">
+    <div class="footer-brand">
+        <span class="footer-logo">
+            {if condition="$siteLogoMode eq 'image'"}<img src="{$siteLogo}" alt="{$siteName}" class="footer-logo-img">{else /}<span class="footer-logo-text">{$siteName}</span>{/if}
+        </span>
+        <span class="footer-slogan">聚合彩讯 · 预测字谜 · 走势资讯，一站直达</span>
+    </div>
+    {if condition="$showFooterLinks"}
+    <div class="lottery-official-links">
+        {volist name="officialRows" id="orow" key="orowIdx"}
+        <div class="lo-row">
+            <div class="lo-logo">
+                <a href="{$orow.url}" target="_blank" rel="nofollow">
+                    <img src="{$orow.logo}" alt="{$orow.alt}">
+                </a>
+            </div>
+            <div class="lo-body">
+                {volist name="orow.lines" id="oline" key="olineIdx"}
+                <div class="lo-line">
+                    <span class="lo-label">{$oline.label}</span>
+                    <div class="lo-links">
+                        {volist name="oline.links" id="olink" key="olinkIdx"}
+                        <a href="{$olink.url}" target="_blank" rel="nofollow">{$olink.title}</a>
+                        {/volist}
+                    </div>
+                </div>
+                {/volist}
+            </div>
+        </div>
+        {/volist}
+    </div>
+
+    <div class="news-footer-links">
+        {volist name="footerRows" id="frow" key="frowIdx"}
+        <div class="news-footer-links-row">
+            <span class="news-footer-links-label">{$frow.label}</span>
+            <span class="news-footer-links-list">
+                {volist name="frow.links" id="flink" key="flinkIdx"}
+                <a href="{$flink.url}" target="_blank" rel="nofollow">{$flink.title}</a>
+                {/volist}
+            </span>
+        </div>
+        {/volist}
+    </div>
+    {/if}
+
+    <div class="copyright">
+        <span class="copyright-line">Copyright &copy; {$year} <a href="/" target="_self">{$siteName}</a> · 保留所有权利</span>
+        {notempty name="footerNotice"}<span class="copyright-line fd-seo-footer-notice">{$footerNotice}</span>{/notempty}
+    </div>
+</div>
+
+<div class="alert"></div>
+<div class="mask"></div>
+
+<!-- 全站底部快捷菜单（2026-11-17 新增）
+     设计规范参考手机版网站底部菜单：固定底部、图标 + 文案两行式、5 个一级入口。
+     【不含注册 / 登录相关入口】；当前页选中态由服务层按请求路径计算。 -->
+<nav class="fd-bottom-nav" aria-label="底部快捷导航">
+    <ul>
+        {volist name="bottomNav" id="bn" key="bnk"}
+        <li><a href="{$bn.url}" class="{if condition="$bn.on"}is-on{/if}"{if condition="$bn.on"} aria-current="page"{/if} target="_self"><i class="iconfont {$bn.icon}"></i><span>{$bn.name}</span></a></li>
+        {/volist}
+    </ul>
+</nav>
+
+<script src="{$staticRoot}/js/jquery.min.js?v=20261108a"></script>
+<script src="{$staticRoot}/js/swiper.jquery.min.js?v=20261108a"></script>
+<script src="{$staticRoot}/js/common.js?v=20261108a"></script>
+<script src="{$staticRoot}/js/front.js?v=20261123a"></script>
+<script src="{$staticRoot}/js/fd-nav-drawer.js?v=20261118a"></script>
+<script src="{$staticRoot}/js/sjh.js?v=20261108a"></script>
+{volist name="extraJs" id="jsFile"}<script src="{$jsFile}"></script>{/volist}
+</body>
+</html>

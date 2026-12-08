@@ -1,0 +1,459 @@
+/* ============================================================
+   福多多前台 · PC 全站配色延续收口层
+   fd-color-red.css | 2026-11-21a
+   ------------------------------------------------------------
+   把历史 CSS 中散落的品牌紫（#9856d9 体系）统一收敛到导航菜单
+   正在使用的福彩品牌红（--fd-ref-primary #c8102e 体系）。
+   · 由 tools/_gen_red_override.mjs 从历史 CSS 自动抽取生成；
+   · 全部规则只在 @media (min-width:1024px) 内生效，移动端零改动；
+   · 加载顺序：位于 fd-header-refine.css 之后，最后收口。
+   ============================================================ */
+
+/* ===== [2026-11-20] PC 全站配色延续：品牌红（与导航菜单同源） ===== */
+@media (min-width: 1024px) {
+    :root {
+        --fd-ref-line: #f3c9d0;
+        --fd-ref-bar-hi: #e02642;
+        --fd-ref-bar-lo: #a30d24;
+    }
+
+    /* 变量层：让 var(--fd-accent*) / var(--fu-accent*) 组件同步转红 */
+    html[data-fd-tpl] {
+        --fd-accent: var(--fd-ref-primary);
+        --fd-accent-ink: var(--fd-ref-active);
+        --fd-accent-soft: var(--fd-ref-soft);
+        --fu-accent: var(--fd-ref-primary);
+        --fu-accent-ink: var(--fd-ref-active);
+        --fu-accent-soft: var(--fd-ref-soft);
+        --fu-accent-grad: linear-gradient(135deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+    }
+
+    /* 历史硬编码紫色 → 品牌红（选择器加 html[data-fd-tpl] 前缀抬特异性） */
+    html[data-fd-tpl] .index-nav li i {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .nav li a:focus,
+    html[data-fd-tpl] .nav li a:hover {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .subnav a.on {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .child-subnav a.on {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .child-subnav .child-toggle-btn {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .child-subnav .child-toggle-btn:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .subnav a:hover {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .author-box .swiper-pagination-bullet-active,
+    html[data-fd-tpl] .swiper-tab .swiper-pagination-bullet-active {
+        color: var(--fd-ref-primary);
+        border-bottom: 2px solid var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .swiper-tab .swiper-tab-list .pubdate li:hover:before {
+        background-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .swiper-tab .swiper-tab-list .tuijian li span {
+        border: solid 1px var(--fd-ref-primary);
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .swiper-tab .swiper-tab-list .tuijian li span a {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .swiper-tab .swiper-tab-list .click li em {
+        background-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box-title span {
+        color: var(--fd-ref-primary);
+        border-bottom: 2px solid var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box-title span a {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box-title span i {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box-more {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box .list-box-pic a:hover span {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box .list-box-ul li:hover:before {
+        background-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box .click-ul li em {
+        background-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .pagelist .rest span,
+    html[data-fd-tpl] .pagelist .rest span a {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .article-recommend .on {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .article-recommend .digg .add-animation {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .more-content .more-content-text {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .article-next-prev a span,
+    html[data-fd-tpl] .article-next-prev a:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sitemap .map-box h2 {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sitemap .map-box h2 a {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sitemap .map-box h2 .iconfont {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .update ul li:hover:before {
+        background-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .taglist h3 {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .taglist .taglist-box a:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .index-article-badge {
+        border: 1px solid var(--fd-ref-primary);
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .index-article-badge a {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .index-article-rank {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .index-article-link:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tool-tab-icon-fallback {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tool-tab.is-active::after {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tool-tab.is-active .tool-tab-name {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .list-box-more-text {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .article .info .author-actions .edit-btn {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lotteries-index-page .lip-banner {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lotteries-index-page .lip-numbers-entry::after {
+        border-top: 2px solid var(--fd-ref-primary);
+        border-right: 2px solid var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lotteries-index-page .lip-action-accent {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-tab-icon-fallback {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-tab.is-active::after {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-tab.is-active .zoushi-tab-name {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-tab.is-active .zoushi-tab-icon-fallback {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-section-head-title i {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-section-arrow {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-icon-item i {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-index-page .zoushi-new-badge {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sjh-page .sjh-search {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sjh-page .sjh-table th {
+        background: var(--fd-ref-soft);
+    }
+
+    html[data-fd-tpl] .sjh-page .sjh-table .sjh-issue {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sjh-page .sjh-table .sjh-link {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-tab-icon-fallback {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-tab.is-active::after {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-tab.is-active .tools-tab-name {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-section-head-title i {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-section-arrow {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .tools-index-page .tools-new-badge {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-period-select {
+        color: var(--fd-ref-primary);
+        border: 1px solid var(--fd-ref-line);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-links a:active {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-table th {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-sec-name::before {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-article:active {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-detail-page .ld-tool:active {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .lottery-history-page .lh-copy {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zoushi-toolbar .toolbar-btn {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-back {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-home {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-fullscreen {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zc-full-exit {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-submit {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .loading-spinner {
+        border-top: 4px solid var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-nav-category-fixed {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-nav-item.is-current {
+        color: var(--fd-ref-primary);
+        background: rgba(200, 16, 46, 0.08);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-nav-row.is-current {
+        background: rgba(200, 16, 46, 0.04);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-nav-row-title {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-sorter .sorter-confirm {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .child-subnav a.more {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-section-head-title .iconfont,
+    html[data-fd-tpl] .tools-section-head-title .iconfont {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-link:hover,
+    html[data-fd-tpl] .tools-card:hover {
+        background: var(--fd-ref-soft);
+        color: var(--fd-ref-active);
+    }
+
+    html[data-fd-tpl] .tools-card .iconfont {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .sjh-trial {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .fd-form input:focus,
+    html[data-fd-tpl] .fd-form select:focus,
+    html[data-fd-tpl] .fd-form textarea:focus {
+        border-color: var(--fd-ref-primary);
+        box-shadow: 0 0 0 2px rgba(200, 16, 46, .12);
+    }
+
+    html[data-fd-tpl] .fd-btn-primary {
+        background: var(--fd-ref-primary);
+        border-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .fd-btn-primary:hover {
+        background: var(--fd-ref-hover);
+    }
+
+    html[data-fd-tpl] .fd-404 .iconfont {
+        color: var(--fd-ref-line);
+    }
+
+    html[data-fd-tpl] .fd-404 h1 {
+        color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .article-ads a {
+        color: var(--fd-ref-primary);
+        border: 1px dashed var(--fd-ref-line);
+    }
+
+    html[data-fd-tpl] .zc-search:focus-within {
+        box-shadow: 0 0 0 3px rgba(200, 16, 46, .12);
+    }
+
+    html[data-fd-tpl] .zc-bar-track i {
+        background: linear-gradient(90deg, var(--fd-ref-bar-hi), var(--fd-ref-bar-lo));
+    }
+
+    html[data-fd-tpl] .zc-range input:focus {
+        box-shadow: 0 0 0 3px rgba(200, 16, 46, .12);
+    }
+
+    html[data-fd-tpl] .zc-table tbody tr:hover td {
+        background: var(--fd-ref-soft) !important;
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .num-grid tbody tr.data-row:hover td {
+        box-shadow: inset 0 0 0 1px var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-chart-nav-title {
+        background: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zc-chart-nav-link.is-on {
+        box-shadow: 0 2px 6px rgba(200, 16, 46, .28);
+    }
+
+    html[data-fd-tpl] .zoushi-chart-page .zoushi-toolbar .toolbar-nav-btn.is-on,
+    html[data-fd-tpl] .zoushi-chart-page .toolbar-nav-btn.is-on {
+        background: var(--fd-ref-primary);
+        border-color: var(--fd-ref-primary);
+    }
+
+    html[data-fd-tpl] .zchart-empty .iconfont {
+        color: var(--fd-ref-line);
+    }
+
+    /* ===== [2026-11-21] 走势图列表页：彩种条下方红底说明区文字统一反白 =====
+       fd-front-polish.css 后段 .zc-page .zc-title/.zc-desc 的 (0,3,2) 规则
+       覆盖了前段 .zc-page--index 的白字声明，造成红底黑字/灰字。这里用更长的
+       类链抬到 (0,4,2) 并在最后加载，确保 PC 端标题、图标与说明全部白色；
+       641-1023px 该区为透明底，故限定 min-width:1024px，移动端零影响。 */
+    html[data-fd-tpl] body .zc-page--index .zc-head .zc-title,
+    html[data-fd-tpl] body .zc-page--index .zc-head .zc-title .iconfont,
+    html[data-fd-tpl] body .zc-page--index .zc-head .zc-desc {
+        color: #fff;
+    }
+}

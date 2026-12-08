@@ -1,0 +1,597 @@
+﻿/* ============================================================
+   福多多前台 · 频道页门户布局收口层 fd-channel-portal.css | 2026-11-29a
+   ------------------------------------------------------------
+   对标 http://www.cz89.com/3d 的频道页排版：
+   · 频道抬头：左侧彩种名色块 + 右侧一行「｜」分隔的快捷入口；
+   · 顶部一行三列：开奖结果 / 热门专栏 / 走势图 / 工具；
+   · 其他子栏目（含热点阅读）同样一行三列，密集文字列表；
+   · 每个模块统一「浅色标题条 + 32px 单行链接 + 更多>>」的门户口径。
+   【铁律】本文件只由 PC 骨架 header.html 加载（手机站 /m 从不引用），
+   选择器统一带 :not([data-fd-mobile]) + data-page-key^="channel:"；
+   子栏目页抬头另补 category: 作用域（§1b），其余卡片规则仍只命中频道页；
+   卡片/列表归一化对所有 PC 宽度生效，三栏栅格仅在 >=1024px 启用。
+   加载顺序：header.html 中位于 fd-pc-small.css 之后（最后一层）。
+   ============================================================ */
+/* ---------- 1. 频道抬头（PC 全宽度，手机站不加载本文件） ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal > .fd-portal-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 0;
+        /* 2026-11-28：面包屑/标签条与频道内容的间距与全站 4px 节奏对齐 */
+        margin: 4px 0 0;
+        padding: 0 0 8px;
+        border-bottom: 2px solid var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-title {
+        display: inline-block;
+        margin: 0 14px 0 0;
+        padding: 7px 16px;
+        background: var(--fd-ref-primary);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.2;
+        border-radius: 4px 4px 0 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-quick {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        min-width: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-quick a {
+        padding: 0;
+        color: var(--fd-ref-muted);
+        font-size: 12.5px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-quick a:hover {
+        color: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-quick a:not(:last-child)::after {
+        content: '｜';
+        margin: 0 8px;
+        color: var(--fd-ref-line, #f3c9d0);
+    }
+
+    /* ---------- 1b. 子栏目页大标题条（3D / 排列三 / 双色球） ----------
+       栏目列表页的 data-page-key 是 category:*，此前仍沿用频道页 DOM 但
+       未被 §1 的 channel: 作用域命中，导致标题条完全无样式。这里只把
+       §1 的抬头规则补到 category: 页面，且继续限定 PC 骨架；手机站
+       既不加载本文件，也带 data-fd-mobile，双重保证不受影响。 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-channel-portal > .fd-portal-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 0;
+        /* 与下方 .list-news 的 8px 上边距折叠，取 20px 才得到 20px 实际间隔 */
+        margin: 4px 0 20px;
+        padding: 0 0 8px;
+        border-bottom: 2px solid var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-portal-title {
+        display: inline-block;
+        margin: 0 14px 0 0;
+        padding: 7px 16px;
+        background: var(--fd-ref-primary);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.2;
+        border-radius: 4px 4px 0 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-portal-quick {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        min-width: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-portal-quick a {
+        padding: 0;
+        color: var(--fd-ref-muted);
+        font-size: 12.5px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-portal-quick a:hover {
+        color: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-portal-quick a:not(:last-child)::after {
+        content: '｜';
+        margin: 0 8px;
+        color: var(--fd-ref-line, #f3c9d0);
+    }
+
+    /* ---------- 2. 顶部三卡 + 子栏目网格：默认单列，桌面断点切三列 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-top,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-box-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        margin: 10px 0 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-top > .list-box {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    /* ---------- 3. 模块卡片与标题条 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box {
+        display: block;
+        float: none;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: var(--fd-surface, #fff);
+        border: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(200, 16, 46, .05);
+        box-sizing: border-box;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-title {
+        /* 2026-11-28：公共层标题条带 float:left，会让首两行文章被挤成 0 宽、
+           视觉上形成标题与列表之间的空档；收口层统一取消浮动。 */
+        float: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        height: 36px;
+        margin: 0;
+        padding: 0 10px;
+        background: var(--fd-ref-soft, #fff0f2);
+        border-bottom: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-left: 3px solid var(--fd-ref-primary);
+        line-height: 36px;
+        box-sizing: border-box;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-title > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: var(--fd-ref-ink, #333);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 36px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-title > span a {
+        color: inherit;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-title > span i.iconfont {
+        color: var(--fd-ref-primary);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-more {
+        flex: 0 0 auto;
+        color: var(--fd-ref-muted, #666);
+        font-size: 12px;
+        font-weight: 400;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-more:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    /* ---------- 4. 密集文字列表：单行省略、32px 行高 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul {
+        display: block;
+        float: none;
+        width: auto;
+        margin: 0;
+        padding: 4px 10px 8px;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li {
+        display: block;
+        float: none;
+        position: relative;
+        width: auto;
+        height: 30px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: none;
+        border-bottom: 1px dashed var(--fd-ref-line, #f3c9d0);
+        line-height: 30px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li:last-child,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li:last-child {
+        border-bottom: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li::before {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li > span {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li a,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li a {
+        display: block;
+        float: none;
+        width: 100%;
+        max-width: none;
+        height: 30px;
+        color: var(--fd-ref-ink, #333);
+        font-size: 13px;
+        line-height: 30px;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li a:visited,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li a:visited {
+        color: var(--fd-ref-ink, #333);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .list-box-ul li a:hover,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li a:hover {
+        color: var(--fd-ref-primary);
+    }
+
+    /* 2026-11-27：公共层标题栏带 float:left，技巧卡片列表必须清除浮动，
+       否则 ul 内的 li 会被挤到右侧变成 0 宽，文章列表与空态都不可见。 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-skill .list-box-ul {
+        clear: both;
+    }
+    /* 2026-11-27：技巧栏目暂无文章时的空态，与栏目列表页 fd-list-skill-empty 同口径 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-skill .list-box-ul li.fd-portal-skill-empty {
+        color: var(--fd-ref-muted, #a0a4ac);
+        font-size: 13px;
+        text-align: center;
+        border-bottom: 0;
+    }
+
+    /* 热点阅读：紧凑序号徽章 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li em {
+        position: static;
+        top: auto;
+        float: none;
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        border-radius: 4px;
+        background: var(--fd-ref-soft, #fff0f2);
+        color: var(--fd-ref-primary);
+        font-size: 11px;
+        font-style: normal;
+        line-height: 20px;
+        text-align: center;
+        transform: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li:nth-child(-n+3) em {
+        background: var(--fd-ref-primary);
+        color: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .click-ul li a {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    /* ---------- 5. 右栏：热门专栏标签云 / 走势图工具 ----------
+       2026-11-28：三张顶部卡片的标题条到首行内容统一收至 4px，与下方 .list-box-ul 同口径。 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-taglist {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin: 0;
+        padding: 4px 8px 8px;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-taglist li {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border-right: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-bottom: 1px solid var(--fd-ref-line, #f3c9d0);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-taglist li:nth-child(3n) {
+        border-right: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-taglist li a {
+        display: block;
+        padding: 7px 3px;
+        color: var(--fd-ref-ink, #333);
+        font-size: 12.5px;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-taglist li a:hover {
+        color: var(--fd-ref-primary);
+        background: var(--fd-ref-soft, #fff0f2);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-toollist {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin: 0;
+        padding: 4px 10px 10px;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-toollist li {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-toollist li a {
+        display: block;
+        padding: 8px 4px;
+        background: var(--fd-surface, #fff);
+        border: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-radius: 4px;
+        color: var(--fd-ref-ink, #333);
+        font-size: 12.5px;
+        text-align: center;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-toollist li a:hover {
+        border-color: var(--fd-ref-primary);
+        color: var(--fd-ref-primary);
+    }
+
+    /* ---------- 6. 顶部首卡：最新开奖号码 ---------- */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-balls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 4px 10px 8px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-balls .lip-ball {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 34px;
+        text-align: center;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-empty {
+        padding: 8px 10px;
+        color: var(--fd-ref-muted, #666);
+        font-size: 13px;
+        text-align: center;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta {
+        margin: 0;
+        padding: 0 10px 10px;
+        list-style: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        height: 28px;
+        border-top: 1px dashed var(--fd-ref-line, #f3c9d0);
+        color: var(--fd-ref-muted, #666);
+        font-size: 12px;
+        line-height: 28px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta b {
+        color: var(--fd-ref-ink, #333);
+        font-variant-numeric: tabular-nums;
+    }
+    /* 开机号 / 试机号球形效果：与开机号页同一套高光渐变 + 内阴影 + 投影 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta .fd-machine-balls {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta .fd-machine-ball {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        padding: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 26%, #ff8b9c 0%, var(--fd-ref-primary, #d9264b) 46%, #a8102c 100%);
+        color: #fff;
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -2px 2px rgba(0, 0, 0, .2), 0 1px 3px rgba(0, 0, 0, .16);
+        text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-channel-portal .fd-portal-meta .fd-machine-ball.is-blue {
+        background: radial-gradient(circle at 32% 26%, #8ec5ff 0%, #2f6fd0 48%, #1a4a95 100%);
+    }
+
+/* ---------- 7. >=1024px 桌面：顶部三卡 + 子栏目均一行三列 ---------- */
+@media (min-width: 1024px) {
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page > .fd-tagsbar {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-top,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-box-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* 覆盖 fd-page-fixes.css 的两列定位：PC 端卡片自然落入三列栅格 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-box-grid > .list-box {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    /* 无正式栏目（仅热点阅读）时仍独占整行，不留空列 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-box-grid > .list-box:only-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-top {
+        align-items: stretch;
+    }
+}
+
+/* ============================================================
+   8. 五彩种分栏版频道页（2026-11-24d）
+   ------------------------------------------------------------
+   大乐透 / 七星彩 / 快乐8 / 排列五 / 七乐彩：左侧 310px 窄栏依次放
+   开奖结果、热门专栏、走势图/工具、技巧；右侧预测栏目跨满并分两列，
+   每列 28 条，中缝竖线左右分别留 16px / 8px；其余栏目按两列排在其下，
+   热点阅读独占整行并同样分两列（见 §9）。仅作用于模板输出
+   .fd-portal-body-split，其余彩种频道页完全沿用 §1-§7 的三列门户布局。
+   ============================================================ */
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin: 10px 0 0;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-portal-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    margin: 0;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+    margin: 0;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid > .fd-portal-box {
+    grid-column: auto;
+    grid-row: auto;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid > .fd-portal-predict {
+    grid-column: 1 / -1;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    padding: 6px 10px 10px;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul li {
+    min-width: 0;
+}
+/* 中缝：竖线左侧留 16px，右侧留 8px，左右视觉重量均衡 */
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul li:nth-child(odd) {
+    padding-right: 16px;
+    border-right: 1px solid var(--fd-ref-line, #f3c9d0);
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul li:nth-child(even) {
+    padding-left: 8px;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-quick a.is-on {
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--fd-ref-primary, #c8102e);
+    color: #fff;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-quick a.is-on::after {
+    display: none;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-taglist a.is-on {
+    color: var(--fd-ref-primary, #c8102e);
+    font-weight: 700;
+}
+@media (max-width: 1023px) {
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-portal-top {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-portal-top,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul li:nth-child(odd) {
+        padding-right: 0;
+        border-right: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-predict .list-box-ul li:nth-child(even) {
+        padding-left: 0;
+    }
+}
+
+/* ============================================================
+   9. 分栏频道页热点阅读两列（2026-11-24d）
+   ------------------------------------------------------------
+   五彩种分栏版的热点阅读原本只占右侧栅格半列、20 条单列纵排，长标题
+   大量折行且卡片明显比预测区矮。改为整卡跨满右侧栅格，内部列表两列
+   各 10 条，中缝口径与 §8 预测列表一致（复用 --fd-ref-* 令牌）。
+   作用域仍限定 .fd-portal-body-split，其余彩种频道页不受影响。
+   ============================================================ */
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split > .fd-box-grid > .fd-portal-hot {
+    grid-column: 1 / -1;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    padding: 6px 10px 10px;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul li {
+    min-width: 0;
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul li:nth-child(odd) {
+    padding-right: 16px;
+    border-right: 1px solid var(--fd-ref-line, #f3c9d0);
+}
+html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul li:nth-child(even) {
+    padding-left: 8px;
+}
+@media (max-width: 640px) {
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul li:nth-child(odd) {
+        padding-right: 0;
+        border-right: 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-body-split .fd-portal-hot .click-ul li:nth-child(even) {
+        padding-left: 0;
+    }
+}
+
+
+/* 2026-11-29：子栏目页下置「栏目」条已下线，原 .fd-tagsbar--inpage 专属样式同步移除；
+   其它彩种仍复用 header 顶部 .fd-tagsbar 的公共样式。 */

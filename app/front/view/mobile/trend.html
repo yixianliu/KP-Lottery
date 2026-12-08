@@ -1,0 +1,179 @@
+<div class="m-trend-page">
+    <div class="m-page-title">{$chartTitle}</div>
+    <p class="m-meta">{$lottery.name} · 共 {$chartModel.totalRows|default=0} 期 · 与电脑端数据同源</p>
+
+    {if condition="$sections"}
+    {volist name="sections" id="sec"}
+    <section class="m-sibling" aria-label="同级走势图">
+        <div class="m-sibling-head">
+            <strong>{$sec.title}</strong>
+            <a href="/m/zoushi/{$lottery.code}">全部走势</a>
+        </div>
+        <div class="m-sibling-list">
+            {volist name="sec.links" id="lk"}
+            <a href="{$lk.url}"{if condition="isset($lk.on) && $lk.on"} class="is-on"{/if}>{$lk.name}</a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+    {/if}
+
+    {if condition="$chartModel.rows"}
+    <div class="m-trend-toolbar" role="group" aria-label="选择期数">
+        {volist name="chartModel.periods" id="po"}
+        {if condition="$po.inline"}<a href="/m/zoushi/{$lottery.code}/{$chartCode}?limit={$po.value}"{if condition="$po.value eq $limit"} class="is-on"{/if}>{$po.label}</a>{/if}
+        {/volist}
+    </div>
+
+    <!-- 表格图表独立成卡：结构对齐 PC 端 zc-table（分组表头 + 命中球 + 遗漏灰字） -->
+    <section class="m-zc-card m-zc-table-card">
+        <div class="m-zc-card-head">
+            <h2>逐期走势</h2>
+            <span>{$chartTitle}</span>
+        </div>
+        {if condition="$replicaHmfb"}
+        <!-- 福彩3D 号码分布：手机端复用 PC 目标站同构表格（50 数据列 + 2 固定列 +
+             两行表头 + 表尾统计 + SVG 连线），样式与交互沿用 zchart 复刻层，
+             仅由 zchart-mobile-hmfb-ref.css 收窄宽屏内边距与滚动容器。 -->
+        <div class="zc-page m-zc-replica"
+             data-family="{$chartModel.family}"
+             data-chart="hmfb"
+             data-code="3d"
+             data-period="{$limit}"
+             data-window="{$chartModel.window}"
+             data-available="{$chartModel.available}"
+             data-lines="1"
+             data-latest-issue="{$chartModel.meta.latestIssue}"
+             data-type-dict="{$chartModel.typeDictCsv}"
+             data-shape-dict="{$chartModel.shapeDictCsv}"
+             data-auto-refresh="0">
+            <div class="zc-scroll" data-role="scroll">
+                <div class="zc-table-wrap">
+                    <table class="zc-table zc-table--dist is-lines">
+                        <caption class="zc-table-caption">{$lottery.name} {$chartTitle}：期号、奖号、号码分布、百十个位走势、类型与形态</caption>
+                        <colgroup>
+                            <col class="zc-col--issue" style="width:68px">
+                            <col class="zc-col--prize" style="width:44px">
+                            {volist name="chartModel.groups" id="g"}{volist name="g.digits" id="d"}<col class="zc-col--digit" style="width:22px">{/volist}{/volist}
+                            {volist name="chartModel.typeDict" id="t"}<col class="zc-col--cat" style="width:36px">{/volist}
+                            {volist name="chartModel.shapeDict" id="s"}<col class="zc-col--cat" style="width:36px">{/volist}
+                        </colgroup>
+                        <thead>
+                            <tr class="zc-th-group">
+                                <th class="zc-sticky zc-sticky--issue" rowspan="2" scope="col">期号</th>
+                                <th class="zc-sticky zc-sticky--prize" rowspan="2" scope="col">奖号</th>
+                                {volist name="chartModel.groups" id="g"}<th colspan="{$g.span}" class="zc-th-zone st-zone-start" scope="colgroup">{$g.label}</th>{/volist}
+                                <th colspan="5" class="zc-th-zone zc-th-zone--type st-zone-start" scope="colgroup">类型</th>
+                                <th colspan="5" class="zc-th-zone zc-th-zone--shape st-zone-start" scope="colgroup">形态</th>
+                            </tr>
+                            <tr class="zc-th-digit">
+                                {volist name="chartModel.groups" id="g"}
+                                {volist name="g.digits" id="d" key="dk"}<th scope="col"{if condition="$dk eq 1"} class="st-zone-start"{/if}>{$d}</th>{/volist}
+                                {/volist}
+                                {volist name="chartModel.typeDict" id="t" key="tk"}<th scope="col" class="zc-th-cat zc-th-cat--type{if condition="$tk eq 1"} st-zone-start{/if}">{$t}</th>{/volist}
+                                {volist name="chartModel.shapeDict" id="s" key="sk"}<th scope="col" class="zc-th-cat zc-th-cat--shape{if condition="$sk eq 1"} st-zone-start{/if}">{$s}</th>{/volist}
+                            </tr>
+                        </thead>
+                        <tbody data-role="tbody">
+                            {volist name="chartModel.rows" id="row" key="ri"}
+                            <tr class="zc-row" data-idx="{$ri-1}" data-weekday="{$row.weekday}" data-issue="{$row.issue}">
+                                <td class="zc-sticky zc-sticky--issue">
+                                    <span class="zc-issue">{$row.issue}</span>
+                                    <span class="zc-date">{$row.date}</span>
+                                </td>
+                                <td class="zc-sticky zc-sticky--prize"><span class="zc-prize-text">{volist name="row.balls" id="ball" key="bk"}{if condition="$bk gt 1"},{/if}{$ball.number}{/volist}</span></td>
+                                {volist name="row.cells" id="cell" key="ci"}
+                                <td class="zc-cell{if condition="$cell.hit"} is-hit{/if}{if condition="$cell.omit"} is-omit{/if}{if condition="$ci <= 10"} st-dist{elseif condition="$ci <= 20"} st-bai{elseif condition="$ci <= 30"} st-shi{else /} st-ge{/if}{if condition="$ci eq 1 || $ci eq 11 || $ci eq 21 || $ci eq 31"} st-zone-start{/if}"
+                                    data-col="{$ci-1}" data-hit="{if condition="$cell.hit"}1{else /}0{/if}" data-omit="{$cell.omit}" data-ball-text="{$cell.text}">{if condition="$cell.hit"}<span class="zc-hit-ball">{$cell.text}</span>{/if}</td>
+                                {/volist}
+                                {volist name="row.typeCells" id="tc" key="tk"}
+                                <td class="zc-cat{if condition="$tk eq 1"} st-zone-start{/if}" data-hit="{$tc.hit}" data-omit="{$tc.omit}" data-ball-text="{$tc.label}">{if condition="$tc.hit eq 1"}<span class="zc-chip zc-chip--type">{$tc.label}</span>{/if}</td>
+                                {/volist}
+                                {volist name="row.shapeCells" id="sc" key="sk"}
+                                <td class="zc-cat{if condition="$sk eq 1"} st-zone-start{/if}" data-hit="{$sc.hit}" data-omit="{$sc.omit}" data-ball-text="{$sc.label}">{if condition="$sc.hit eq 1"}<span class="zc-chip zc-chip--shape">{$sc.label}</span>{/if}</td>
+                                {/volist}
+                            </tr>
+                            {/volist}
+                        </tbody>
+                        <tfoot data-role="tfoot">
+                            <tr class="zc-tfoot-row zc-tfoot-row--count">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">出现次数</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}
+                                <td class="zc-stat zc-stat--count{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="count" data-dim="{$fs.dim}" data-value="{$fs.value}">
+                                    <div class="zc-stat-cell"><p class="zc-stat-count">{$fs.count}</p><div class="zc-stat-bar"><span class="zz zz-{$fs.tone}" style="height:{$fs.barPct}%"></span></div></div>
+                                </td>
+                                {/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">当前遗漏</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--omit{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="curOmit">{$fs.curOmit}</td>{/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">上期遗漏</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--omit{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="lastOmit">{$fs.lastOmit}</td>{/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">平均遗漏</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--omit{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="avgOmit">{$fs.avgOmit}</td>{/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">最大遗漏</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--omit{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="maxOmit">{$fs.maxOmit}</td>{/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">最大连出</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--run{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="maxRun">{$fs.maxRun}</td>{/volist}
+                            </tr>
+                            <tr class="zc-tfoot-row">
+                                <td colspan="2" class="zc-sticky zc-sticky--issue zc-stat-label">欲出几率</td>
+                                {volist name="chartModel.footStats" id="fs" key="fi"}<td class="zc-stat zc-stat--rate{if condition="$fs.first"} st-zone-start{/if}" data-col="{$fi-1}" data-stat="expectedRate">{if condition="$fs.avgOmit gt 0"}{if condition="$fs.curOmit / $fs.avgOmit >= 2"}★{/if}{if condition="$fs.curOmit / $fs.avgOmit >= 1.5"}▲{/if}{$fs.expectedRate}{/if}</td>{/volist}
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <svg class="zc-line-layer" data-role="line-layer" aria-hidden="true"></svg>
+                </div>
+            </div>
+        </div>
+        {else /}
+        <div class="m-trend-scroll">
+            <table class="m-trend-table">
+                <thead>
+                    <tr class="m-zc-group-row">
+                        <th class="m-trend-issue" rowspan="2">期号</th>
+                        {volist name="chartModel.groups" id="g"}<th colspan="{$g.span}">{$g.label}</th>{/volist}
+                    </tr>
+                    <tr class="m-zc-col-row">
+                        {volist name="chartModel.groups" id="g"}
+                        {volist name="g.digits" id="d"}<th>{$d}</th>{/volist}
+                        {/volist}
+                    </tr>
+                </thead>
+                <tbody>
+                    {volist name="chartModel.rows" id="row"}
+                    <tr>
+                        <td class="m-trend-issue">{$row.issue}</td>
+                        {volist name="row.cells" id="cell"}
+                        <td class="m-zc-cell {$cell.cls|default=''}">
+                            {if condition="$cell.raw"}{$cell.html|raw}{else /}{if condition="$cell.hit"}<span class="m-ball m-ball--red">{$cell.text}</span>{else /}<span class="m-omit">{$cell.text}</span>{/if}{/if}
+                        </td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                </tbody>
+            </table>
+        </div>
+        {/if}
+        <p class="m-zc-hint">横向滑动查看全部列；{if condition="$replicaHmfb"}红/蓝方块为当期命中（号码分布与十位为红、百位与个位为蓝），连线为相邻期同组走势。{else /}彩球为当期命中，灰字为当前遗漏期数。{/if}</p>
+    </section>
+
+    <!-- 2026-11-20 移动端按要求移除「遗漏走势」折线板块；逐期走势表格保留 -->
+    {else /}
+    <p class="m-empty">{$chartModel.msg|default='暂无开奖数据，无法生成走势图表格。'}</p>
+    {/if}
+
+    <div class="m-chip-row" style="margin-top:12px">
+        <a href="/m/zoushi/{$lottery.code}">更多走势图</a>
+        <a href="/m/lotteries/{$lottery.code}">开奖结果</a>
+        <a href="/m/tools/{$lottery.code}">工具箱</a>
+    </div>
+</div>

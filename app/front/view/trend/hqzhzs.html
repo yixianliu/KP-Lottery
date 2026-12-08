@@ -1,0 +1,64 @@
+<!-- 大乐透后区组合走势：对标站组合统计表（序号 / 组合 / 当前遗漏 / 上期遗漏 / 出现次数 / 平均遗漏 / 最大遗漏 / 欲出几率） -->
+<div class="zc-page zc-page--ref" data-code="{$ocode}" data-chart="{$chartName}" data-field-contract="1">
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title">{$lottery.name} · {$chartTitle}</h1>
+            <p class="zc-desc">{$chartModel.description}</p>
+        </div>
+        <div class="zc-head-tools">
+            <span class="zc-live">共 {$chartModel.rowCount} 期 · 最新 {$chartModel.latestIssue}</span>
+        </div>
+    </header>
+
+    <div class="zoushi-chart-page">
+        <div class="zc-header">
+            <nav class="zc-chart-nav" aria-label="{$lottery.name}同级走势图">
+                <span class="zc-chart-nav-title">同级走势</span>
+                {volist name="chartSections" id="sec" key="sidx"}
+                <div class="zc-chart-nav-group">
+                    <span class="zc-chart-nav-label">{$sec.title}</span>
+                    {volist name="sec.links" id="sib"}
+                    <a class="zc-chart-nav-link {if condition="$sib.on"}is-on{/if}" href="{$sib.url}" target="_self" {if condition="$sib.on"}aria-current="page"{/if}>{$sib.name}</a>
+                    {/volist}
+                </div>
+                {/volist}
+            </nav>
+        </div>
+
+        <div class="zc-scroll">
+            <table class="zc-table zc-table--stat zc-table--hqzhzs">
+                <caption class="zc-table-caption">{$chartTitle}：后区两号组合遗漏统计</caption>
+                <colgroup>
+                    <col style="width:50px"><col style="width:70px"><col style="width:70px"><col style="width:70px">
+                    <col style="width:70px"><col style="width:80px"><col style="width:80px"><col style="width:70px">
+                </colgroup>
+                <thead>
+                    <tr class="zc-th-group">
+                        <th scope="col">序号</th>
+                        <th scope="col">组合</th>
+                        <th scope="col">当前遗漏</th>
+                        <th scope="col">上期遗漏</th>
+                        <th scope="col">出现次数</th>
+                        <th scope="col">平均遗漏</th>
+                        <th scope="col">最大遗漏</th>
+                        <th scope="col">欲出几率</th>
+                    </tr>
+                </thead>
+                <tbody data-role="tbody">
+                    {volist name="chartModel.rows" id="r"}
+                    <tr class="zc-row">
+                        <td>{$r.index}</td>
+                        <td>{$r.combo}</td>
+                        <td>{$r.current}</td>
+                        <td>{$r.prev}</td>
+                        <td>{$r.count}</td>
+                        <td>{$r.avg}</td>
+                        <td>{$r.max}</td>
+                        <td>{$r.rate}</td>
+                    </tr>
+                    {/volist}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

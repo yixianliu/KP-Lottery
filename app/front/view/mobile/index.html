@@ -1,0 +1,49 @@
+<div class="m-home">
+    {notempty name="latest.items"}
+    <section class="m-section">
+        <h2 class="m-section-title">{$latest.title}</h2>
+        <div class="m-latest-grid">
+            {volist name="latest.items" id="draw"}
+            <a class="m-draw-card" href="{$draw.url}" title="{$draw.title}">
+                <span class="m-draw-head"><strong class="m-draw-name">{$draw.name}</strong><span class="m-draw-issue">{if condition="$draw['issue'] !== ''"}{$draw.issue}期{else /}待开奖{/if}</span></span>
+                <span class="m-draw-balls">
+                    {notempty name="draw.balls"}{volist name="draw.balls" id="ball"}<span class="m-draw-ball {$ball.class}">{$ball.number}</span>{/volist}{else /}<span class="m-draw-empty">暂无开奖数据</span>{/notempty}
+                </span>
+            </a>
+            {/volist}
+        </div>
+    </section>
+    {/notempty}
+
+    {notempty name="recommend.items"}
+    <section class="m-section">
+        <h2 class="m-section-title">{$recommend.title}</h2>
+        <ul class="m-recommend-list">
+            {volist name="recommend.items" id="ri"}
+            <li><a href="{$ri.url}">{$ri.title}</a></li>
+            {/volist}
+        </ul>
+    </section>
+    {/notempty}
+
+    {volist name="boxes" id="box"}
+    <section class="m-section">
+        <h2 class="m-section-title"><a href="{$box.url}">{$box.title}</a></h2>
+        <div class="m-chip-row">
+            {volist name="box.subs" id="sub"}<a href="{$sub.url}">{$sub.name}</a>{/volist}
+        </div>
+        <div class="m-lottery-cols">
+            {volist name="box.columns" id="col"}
+            <div class="m-lottery-col">
+                <h3 class="m-lottery-col-title"><a href="{$col.url}">{$col.name}</a></h3>
+                <ul class="m-list">
+                    {volist name="col.items" id="vo"}
+                    <li><a href="{$vo.url}">{$vo.title}</a><time>{$vo.date}</time></li>
+                    {/volist}
+                </ul>
+            </div>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+</div>

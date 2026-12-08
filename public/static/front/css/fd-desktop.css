@@ -1,0 +1,100 @@
+/* ============================================================
+   前台桌面端宽屏适配收口层 fd-desktop.css | 2026-11-18a
+   ------------------------------------------------------------
+   背景：原站点为移动优先 640px 居中网格（style.css html{max-width:640px}），
+         桌面浏览器打开时内容被压在 640px 窄列。本层仅在 >=1024px 生效，
+         解除根锁并把各顶层块统一到桌面内容网格，同时扩展卡片栅格。
+   铁律：只改「容器宽度 / 栅格列数 / 间距」，不改配色、字体、DOM 与交互；
+         <1024px 完全沿用原 fd-adaptive.css 移动优先体系，零影响。
+   加载顺序：header.html 中位于 fd-logo.css 之后（公共层最后）。
+   ============================================================ */
+
+@media (min-width: 1024px) {
+    /* 1. 解除 html 的 640px 根锁；margin:0 auto!important 保留自动居中 */
+    html[data-fd-tpl] {
+        max-width: none;
+    }
+
+    :root {
+        --fd-desktop-wrap: 960px;
+        --fd-desktop-gutter: 20px;
+    }
+
+    /* 2. 统一所有顶层块到同一内容网格（header / 导航 / 内容 / footer 边缘精确对齐） */
+    html[data-fd-tpl] body > .index-header,
+    html[data-fd-tpl] body > .header.fd-header,
+    html[data-fd-tpl] body > .fd-searchbar,
+    html[data-fd-tpl] body > .index-search-wrap,
+    html[data-fd-tpl] body > .index-nav,
+    html[data-fd-tpl] body > .fd-quickbar,
+    html[data-fd-tpl] body > .fd-page,
+    html[data-fd-tpl] body > .footer {
+        box-sizing: border-box;
+        width: calc(100% - var(--fd-desktop-gutter) * 2);
+        max-width: var(--fd-desktop-wrap);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 3. 导航磁贴：全站仅 8 个彩种频道，桌面两行 × 4 列铺满 */
+    html[data-fd-tpl] .index-nav > ul:not([hidden]) {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    /* 4. 频道页卡片墙由单列扩展为双列（原 front-upgrade.css 为 1fr） */
+    html[data-fd-tpl] .fd-box-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* 5. 桌面端使用正常页脚链接，隐藏移动底部 dock 并归还留白 */
+    html[data-fd-tpl] .fd-bottom-nav {
+        display: none !important;
+    }
+    html[data-fd-tpl] body {
+        padding-bottom: 0;
+    }
+
+    /* 6. 宽栅格下的通用防溢出护栏 */
+    html[data-fd-tpl] .fd-page,
+    html[data-fd-tpl] .footer,
+    html[data-fd-tpl] .index-nav {
+        min-width: 0;
+        overflow-x: clip;
+    }
+}
+
+@media (min-width: 1280px) {
+    :root {
+        --fd-desktop-wrap: 1200px;
+        --fd-desktop-gutter: 28px;
+    }
+
+    /* 1280px+ 主流桌面：8 个彩种频道一行铺开，视觉更接近传统门户顶栏 */
+    html[data-fd-tpl] .index-nav > ul:not([hidden]) {
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    }
+
+    html[data-fd-tpl] .fd-box-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    html[data-fd-tpl] .tools-card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* 正文阅读宽度约束，避免宽屏下长行影响可读性 */
+    html[data-fd-tpl] .article .content,
+    html[data-fd-tpl] .list-news-ul {
+        max-width: 860px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 底部品牌区与版权行在宽屏下横向舒展 */
+    html[data-fd-tpl] .footer .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}

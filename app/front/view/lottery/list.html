@@ -1,0 +1,47 @@
+<div class="lottery-list-page">
+    {if condition="$latest"}
+    <div class="ll-hero">
+        <div class="ll-hero-top">
+            <span class="ll-hero-name">{$lottery.name}</span>
+            <span class="ll-hero-issue">第 <b>{$latest.issue}</b> 期 · {$latest.draw_date}</span>
+        </div>
+        <div class="ll-hero-balls">
+            {volist name="latestBalls" id="ball"}{if condition="$ball.separator"}<span class="ll-ball-sep">+</span>{/if}<span class="lip-ball {$ball.class}">{$ball.number}</span>{/volist}
+        </div>
+        <div class="ll-hero-metrics">
+            <div class="ll-metric"><span class="ll-metric-val">{$latest.sum_value}</span><span class="ll-metric-lab">和值</span></div>
+            <div class="ll-metric"><span class="ll-metric-val">{$latest.span_value}</span><span class="ll-metric-lab">跨度</span></div>
+            <div class="ll-metric"><span class="ll-metric-val">{$total}</span><span class="ll-metric-lab">历史期数</span></div>
+        </div>
+    </div>
+    {/if}
+
+    <div class="list-box-title">
+        <span><i class="iconfont icon-update"></i>{$lottery.name}历史开奖</span>
+        {if condition="$total"}<span class="ll-count">共 {$total} 期</span>{/if}
+    </div>
+
+    <div class="fd-table-wrap">
+        <table class="fd-table">
+            <thead><tr><th>期号</th><th>开奖日期</th><th>开奖号码</th><th>和值</th><th>跨度</th></tr></thead>
+            <tbody>
+            {volist name="history" id="draw" key="drawIdx"}
+            <tr>
+                <td>{$draw.issue}</td>
+                <td>{$draw.draw_date}</td>
+                <td><span class="ll-row-nums">{volist name="draw.balls" id="ball"}{if condition="$ball.separator"}<span class="ll-ball-sep">+</span>{/if}<span class="lip-ball {$ball.class}">{$ball.number}</span>{/volist}</span></td>
+                <td class="ll-sum">{$draw.sum_value}</td>
+                <td class="ll-span">{$draw.span_value}</td>
+            </tr>
+            {/volist}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-list">
+        {if condition="$pager.hasPrev"}<a href="{$pager.prevUrl}">上一页</a>{else /}<a class="disabled">上一页</a>{/if}
+        <b>{$pager.page}/{$pager.pages}</b>
+        <a href="{$pager.lastUrl}">尾页</a>
+        {if condition="$pager.hasNext"}<a href="{$pager.nextUrl}">下一页</a>{else /}<a class="disabled">下一页</a>{/if}
+    </div>
+</div>

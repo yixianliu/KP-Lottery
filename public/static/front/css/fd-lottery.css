@@ -1,0 +1,394 @@
+/* ==========================================================================
+ | 福多多前台 · 开奖公告板块视觉升级收口层（2026-11-17a）
+ | --------------------------------------------------------------------------
+ | 作用域：开奖首页(.lotteries-index-page) / 历史列表(.lottery-list-page) /
+ |        开奖详情(.lottery-detail-page)，三页共用同一套「开奖数据卡」语言。
+ | 加载顺序：位于 fd-content-upgrade.css 之后、fd-nav-bottom.css 之前，是内容
+ |        板块最后一层，稳定覆盖 extra.css 遗留的硬编码直角/纯灰造型。
+ |
+ | 【设计原则】
+ |  1. 颜色 / 圆角 / 阴影一律读 --fd-* 主题令牌，自动适配 classic / fresh /
+ |     sunset / night 四套方案与 fd-density 密度；不新增硬编码品牌色、圆角。
+ |  2. 号码球红 / 蓝是彩种语义色（非品牌色），保留并加细腻渐变 + 内高光，
+ |     全站统一尺寸口径，兼顾夜间主题下的可读性。
+ |  3. 简洁大方：1px 描边 + 轻投影，悬停微抬升，不用冗余装饰与大面积色块。
+ |  4. 只改表现层：不改 DOM、不改 JS、不改任何数据字段与业务链接。
+ |  5. 颜色规则不加 reduced-motion 守卫；仅 transition / transform 在 reduce
+ |     偏好下关闭，保证减少动效用户仍拿到完整配色与布局。
+ | ========================================================================== */
+
+/* ---------- 局部令牌桥接：统一语义别名，便于三页复用 ---------- */
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page,
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page,
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page {
+    --lk-radius: var(--fd-card-radius, 12px);
+    --lk-line: var(--fd-border, #eee);
+    --lk-surface: var(--fd-surface, #fff);
+    --lk-ink: var(--fd-text, #333);
+    --lk-sub: var(--fd-muted, #989898);
+    --lk-accent: var(--fd-accent, #9856d9);
+    --lk-accent-ink: var(--fd-accent-ink, #7b3fc4);
+    --lk-accent-soft: var(--fd-accent-soft, #f1e8ff);
+}
+
+/* ==========================================================================
+ | 一、号码球：语义红蓝 + 细高光（三页通用，作用域内提权）
+ | ========================================================================== */
+html[data-fd-tpl] body.fd-mode-page .lip-ball {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .32), inset 0 -2px 3px rgba(0, 0, 0, .16);
+}
+html[data-fd-tpl] body.fd-mode-page .lip-ball-red {
+    background: linear-gradient(160deg, #ff4b58, #e60012);
+}
+html[data-fd-tpl] body.fd-mode-page .lip-ball-blue {
+    background: linear-gradient(160deg, #5aa9f5, #2a82e4);
+}
+
+/* ==========================================================================
+ | 二、开奖公告首页（卡片流）
+ | ========================================================================== */
+
+/* ① 大神推荐横幅：主题渐变 + 柔和品牌投影 */
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-banner {
+    margin: 2px 0 12px;
+    border-radius: var(--lk-radius);
+    background: linear-gradient(120deg, var(--lk-accent), var(--lk-accent-ink));
+    box-shadow: 0 6px 18px -10px var(--lk-accent);
+    overflow: hidden;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-banner-inner {
+    padding: 12px 16px;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-banner-tag {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .2);
+    letter-spacing: .5px;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-banner-text {
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-banner-arrow {
+    color: rgba(255, 255, 255, .9);
+}
+
+/* ② 彩种卡片：描边轻投影，悬停微抬升 */
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-card {
+    margin: 0 0 10px;
+    padding: 14px 16px 0;
+    background: var(--lk-surface);
+    border: 1px solid var(--lk-line);
+    border-radius: var(--lk-radius);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--lk-accent);
+    box-shadow: 0 10px 26px -14px var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--lk-accent), var(--lk-accent-ink));
+    box-shadow: 0 4px 10px -5px var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-name {
+    color: var(--lk-ink);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-meta {
+    color: var(--lk-sub);
+    font-size: 12px;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-name + .lip-meta {
+    color: var(--lk-accent-ink);
+    font-weight: 600;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-meta ~ .lip-meta::before {
+    content: '·';
+    margin-right: 6px;
+    color: var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-video {
+    color: var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-video:hover {
+    color: var(--lk-accent-ink);
+}
+
+/* ③ 号码区 */
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-row {
+    gap: 6px;
+}
+
+/* ④ 操作行：分段按钮，悬停主色淡底 */
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-actions {
+    margin: 12px -16px 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-action {
+    border-radius: 6px;
+    color: var(--lk-sub);
+    transition: color .15s ease, background .15s ease;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-action:hover {
+    color: var(--lk-accent-ink);
+    background: var(--lk-accent-soft);
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-action-accent {
+    color: var(--lk-accent);
+    font-weight: 600;
+}
+html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-sep {
+    background: var(--lk-line);
+}
+
+/* ==========================================================================
+ | 三、开奖列表页（Hero + 数据表）
+ | ========================================================================== */
+
+/* ① 最新一期 Hero：顶部品牌渐变条 + 统计分隔栏 */
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero {
+    margin: 10px 0 14px;
+    padding: 16px;
+    background: var(--lk-surface);
+    border: 1px solid var(--lk-line);
+    border-radius: var(--lk-radius);
+    box-shadow: 0 4px 18px -12px rgba(0, 0, 0, .22);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero::before {
+    height: 3px;
+    background: linear-gradient(90deg, var(--lk-accent), var(--lk-accent-ink));
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-name {
+    color: var(--lk-ink);
+    font-size: 17px;
+    letter-spacing: .3px;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-issue {
+    background: var(--lk-accent-soft);
+    color: var(--lk-accent-ink);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-issue b {
+    color: var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-balls .lip-ball {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-metric {
+    align-items: center;
+    border-right: 1px solid var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-metric:last-child {
+    border-right: 0;
+}
+
+/* ② 区块标题与「共 N 期」 */
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .list-box-title {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .list-box-title > span {
+    color: var(--lk-ink);
+    font-weight: 700;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .list-box-title .iconfont {
+    color: var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .list-box-title .ll-count {
+    border-radius: 999px;
+    background: var(--lk-accent-soft);
+    padding: 2px 9px;
+    color: var(--lk-accent-ink);
+}
+
+/* ③ 历史表格：圆角裁切 + 等宽数字 */
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .fd-table,
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .fd-table {
+    border: 1px solid var(--lk-line);
+    border-radius: var(--lk-radius);
+    background: var(--lk-surface);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .fd-table th,
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .fd-table td,
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .fd-table th,
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .fd-table td {
+    font-variant-numeric: tabular-nums;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-row-nums {
+    gap: 5px;
+}
+
+/* ④ 分页：当前页实心胶囊，其余描边按钮 */
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .page-list a,
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .page-list b {
+    min-width: 34px;
+    padding: 5px 12px;
+    border: 1px solid var(--lk-line);
+    border-radius: 8px;
+    background: var(--lk-surface);
+    color: var(--lk-sub);
+    font-weight: 500;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .page-list a:hover {
+    border-color: var(--lk-accent);
+    color: var(--lk-accent-ink);
+    background: var(--lk-accent-soft);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .page-list b {
+    border-color: var(--lk-accent);
+    background: var(--lk-accent);
+    color: #fff;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .page-list a.disabled {
+    opacity: .5;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+ | 四、开奖详情页（当期卡 + 近期开奖）
+ | ========================================================================== */
+
+/* ① 当期开奖卡：顶部渐变条 + 居中大号号码球 */
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page > .lip-card {
+    position: relative;
+    margin: 10px 0 14px;
+    padding: 20px 16px 18px;
+    background: var(--lk-surface);
+    border: 1px solid var(--lk-line);
+    border-radius: var(--lk-radius);
+    box-shadow: 0 4px 18px -12px rgba(0, 0, 0, .22);
+    overflow: hidden;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page > .lip-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lk-accent), var(--lk-accent-ink));
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-card-head,
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-card-title {
+    justify-content: center;
+    gap: 8px 12px;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-name {
+    color: var(--lk-ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-meta {
+    border-radius: 999px;
+    background: var(--lk-accent-soft);
+    padding: 2px 9px;
+    color: var(--lk-accent-ink);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-numbers {
+    padding: 8px 0 0;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-row {
+    justify-content: center;
+    gap: 10px;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-ball {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+}
+
+/* ② 近期开奖：卡片化标题 + 号码球列 */
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .list-box {
+    background: transparent;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .list-box > .list-box-title {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--lk-line);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .list-box-title > span {
+    color: var(--lk-ink);
+    font-weight: 700;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .list-box-title .iconfont {
+    color: var(--lk-accent);
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .ll-row-nums {
+    display: inline-flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .ll-row-nums .lip-ball {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+}
+
+/* ==========================================================================
+ | 五、响应式与可访问性
+ | ========================================================================== */
+@media (max-width: 600px) {
+    html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-card {
+        padding: 12px 12px 0;
+    }
+    html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-actions {
+        margin: 10px -12px 0;
+    }
+    html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero {
+        padding: 12px;
+    }
+    html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-hero-balls .lip-ball {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+    html[data-fd-tpl] body.fd-mode-page .lottery-detail-page .lip-ball {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-card:hover {
+        transform: none;
+    }
+    html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-card,
+    html[data-fd-tpl] body.fd-mode-page .lotteries-index-page .lip-action {
+        transition: none;
+    }
+}
+
+/* ── 开奖结果：特别号前的 “+” 分隔符（七星彩/双色球/大乐透/七乐彩）── */
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-ball-sep {
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--lk-accent, #7b3fc4);
+    font-size: 20px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+html[data-fd-tpl] body.fd-mode-page .lottery-list-page .ll-row-nums .ll-ball-sep {
+    margin: 0 4px;
+    font-size: 14px;
+}

@@ -1,0 +1,82 @@
+/* 福多多内容站补充样式：补齐数据驱动页面与响应式表现 */
+.fd-page{min-height:60vh}
+.fd-page a{color:inherit}
+
+/* 子栏目（默认折叠前 8 项） */
+.child-subnav a.extra{display:none}
+.child-subnav.expanded a.extra{display:inline-block}
+.child-subnav a.more{color:#9856d9;cursor:pointer}
+
+/* 开奖/走势/工具页通用数据表格 */
+.fd-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.fd-table th,.fd-table td{border-bottom:1px solid #eee;padding:9px 6px;text-align:center}
+.fd-table th{background:#fafafa;color:#666;font-weight:600;white-space:nowrap}
+.fd-table tr:hover td{background:#fcf9ff}
+.fd-chart-table{display:block;overflow-x:auto;white-space:nowrap}
+.fd-tip{padding:10px 12px;color:#999;font-size:12px;text-align:center}
+.lottery-list-page,.lottery-detail-page,.zoushi-chart-page,.zoushi-index-page,.tools-index-page{padding:0 10px 12px}
+.lottery-list-page .list-box-title,.lottery-detail-page .list-box-title,.zoushi-chart-page .list-box-title{margin-bottom:8px}
+
+/* 开奖卡片图标（参考站为内联 SVG，此处使用 iconfont 等价替换） */
+.lip-icon-text{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(135deg,#ffd45e,#ff8a3d);color:#fff;font-size:22px}
+.lip-icon-text .iconfont{font-size:22px;color:#fff}
+.lip-main{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.lip-main-right{flex:1 1 auto;min-width:0}
+
+/* 工具/走势分组：分组头 + 自适应链接网格 */
+.zoushi-section,.tools-section{margin:10px 0;background:#fff;border-radius:8px;overflow:hidden}
+.zoushi-section-head,.tools-section-head{padding:10px 12px;border-bottom:1px solid #f2f2f2}
+.zoushi-section-head-title,.tools-section-head-title{font-size:15px;font-weight:700;color:#333;display:flex;align-items:center;gap:6px}
+.zoushi-section-head-title .iconfont,.tools-section-head-title .iconfont{color:#9856d9}
+.zoushi-card-grid,.zoushi-link-grid,.tools-card-grid,.tools-icon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px 14px}
+.zoushi-link-grid,.tools-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zoushi-link,.tools-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:8px 4px;background:#faf8ff;border:1px solid #f0e9ff;border-radius:6px;font-size:13px;color:#4a4a4a;text-align:center;line-height:1.4;word-break:break-all}
+.zoushi-link:hover,.tools-card:hover{background:#f1e8ff;color:#7b3fc4}
+.tools-card .iconfont{color:#9856d9;margin-bottom:4px}
+
+/* 试机号表格列强调 */
+.sjh-yes{color:#e2453c;font-style:normal;font-weight:700}
+.sjh-no{color:#bbb}
+.sjh-trial{color:#9856d9;font-weight:700;letter-spacing:2px}
+.sjh-prize{color:#e2453c;font-weight:700;letter-spacing:2px}
+
+/* 会员 / 达人入驻 */
+.fd-member-page,.fd-404{padding:12px}
+.fd-form{display:flex;flex-direction:column;gap:10px;padding:12px;background:#fff;border-radius:8px}
+.fd-form-register{margin-top:14px;padding-top:14px;border-top:1px dashed #eee}
+.fd-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#666}
+.fd-form input,.fd-form select,.fd-form textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #e2e2e2;border-radius:5px;font-size:14px;color:#333;background:#fff}
+.fd-form input:focus,.fd-form select:focus,.fd-form textarea:focus{outline:none;border-color:#9856d9;box-shadow:0 0 0 2px rgba(152,86,217,.12)}
+.fd-form-tip{font-size:13px;color:#888;line-height:1.8}
+.fd-btn{display:inline-block;padding:9px 18px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#555;font-size:14px;cursor:pointer;text-align:center}
+.fd-btn-primary{background:#9856d9;border-color:#9856d9;color:#fff}
+.fd-btn-primary:hover{background:#8746c6}
+.fd-flash{padding:9px 12px;margin-bottom:10px;border-radius:5px;background:#fff3f3;color:#c33;font-size:13px}
+.fd-flash.ok{background:#f2fff5;color:#2a9a4c}
+.fd-member-card{padding:12px;background:#fff;border-radius:8px;margin-bottom:12px;font-size:14px;color:#555}
+
+/* 404 */
+.fd-404{text-align:center;padding:60px 12px;color:#999}
+.fd-404 .iconfont{font-size:56px;color:#d8c4ef}
+.fd-404 h1{font-size:44px;color:#9856d9;margin:6px 0}
+.fd-404 p{margin-bottom:20px;font-size:14px}
+
+/* 文章广告位 */
+.article-ads{margin:8px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.article-ads a{font-size:12px;color:#9856d9;border:1px dashed #ddc9f2;padding:4px 8px;border-radius:4px}
+
+/* 响应式：≤767 收窄为 3 列，≤480 收窄为 2 列 */
+@media (max-width:767px){
+  .zoushi-card-grid,.zoushi-link-grid,.tools-card-grid,.tools-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fd-table{font-size:12px}
+  .fd-table th,.fd-table td{padding:7px 3px}
+}
+@media (max-width:480px){
+  .zoushi-card-grid,.zoushi-link-grid,.tools-card-grid,.tools-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lip-icon-text{width:36px;height:36px;flex-basis:36px;font-size:18px}
+}
+
+/* 尊重系统「减少动态效果」偏好 */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}

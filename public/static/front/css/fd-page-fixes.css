@@ -1,0 +1,132 @@
+/* ============================================================
+   前台页面级修复收口层 fd-page-fixes.css | 2026-11-18a
+   ------------------------------------------------------------
+   1) 工具页内容板块去除额外左右内缩，与面包屑精确同宽
+   2) 栏目列表「热点阅读」补齐 BFC / 清浮动并重置行高，白底完整包裹列表
+   3) 开奖大厅列表图标统一为 44px 圆框，消除多套固定宽高竞争导致的变形
+   加载顺序：header.html 中位于 fd-home-refine.css 之后（公共层最后）。
+   ============================================================ */
+
+/* ---------- 1. 工具页：内容板块与面包屑同宽 ---------- */
+html[data-fd-tpl] body.fd-mode-tool .fd-page .tools-index-page {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+html[data-fd-tpl] body.fd-mode-tool .fd-page .tools-index-page .tools-index-intro,
+html[data-fd-tpl] body.fd-mode-tool .fd-page .tools-index-page .tools-section {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ---------- 2. 栏目列表热点阅读：白底高度与内容一致 ---------- */
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box {
+    display: flow-root;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box::after {
+    content: '';
+    display: block;
+    clear: both;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box .click-ul {
+    float: none;
+    width: 100%;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box .click-ul li {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 38px;
+    line-height: 1.5;
+    padding: 6px 2px;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box .click-ul em {
+    position: static;
+    top: auto;
+    float: none;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    margin: 0;
+    transform: none;
+    text-align: center;
+}
+html[data-page-key^="category:"] body.fd-mode-page .fd-page .list-box .click-ul a {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---------- 3. 开奖大厅：列表图标尺寸统一，不再被拉变形 ---------- */
+html[data-fd-tpl] body .lotteries-index-page .lip-icon {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    line-height: 1;
+    border-radius: 50%;
+    text-align: center;
+}
+html[data-fd-tpl] body .lotteries-index-page .lip-icon i.iconfont {
+    width: auto;
+    height: auto;
+    font-size: 22px;
+    line-height: 1;
+    transform: none;
+}
+html[data-fd-tpl] body .lotteries-index-page .lip-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+html[data-fd-tpl] body .lotteries-index-page .lip-ball {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    line-height: 1;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   [2026-11-21 频道页两列收口] 栏目在左 / 热点阅读在右（各 20 条）
+   --------------------------------------------------------------------------
+   .fd-box-grid 仅存在于频道页（app/front/view/category/channel.html），
+   容器内有两类卡片：正式栏目卡片 + 末尾「热点阅读」卡片。
+   平板/桌面固定两列：栏目统一落在左列纵向堆叠，热点阅读锁定右列并纵跨整列；
+   ≤767px 保持既有单列口径（长标题在手机上仍可读），不在此层改写。
+   ========================================================================== */
+@media (min-width: 768px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page .fd-box-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page .fd-box-grid > .list-box:not(:last-child) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page .fd-box-grid > .list-box:last-child {
+        grid-column: 2;
+        grid-row: 1 / -1;
+    }
+    /* 该彩种暂无栏目文章时，热点阅读独占整行，不留空列 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page .fd-box-grid > .list-box:only-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+}

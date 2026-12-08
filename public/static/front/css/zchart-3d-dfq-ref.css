@@ -1,0 +1,91 @@
+/* ==========================================================================
+   福彩3D / 排列三 达芬奇密码（dfq）1:1 复刻收口层 · 2026-11-27f1（2026-12-05 扩至 pl3）
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/3d/dfq
+   实页快照：tools/3d345_dfq_live.html（该页公共内联 CSS 与 kjfb/tu-fb 完全一致）
+
+   通用遗留层 zchart-legacy.css 的「hmfb 22px 圆球收口」会覆盖对标站原始口径：
+   单元格 26px 高 / mark-bg 22px 正圆 / 遗漏灰字 / 紫色隔行底色。
+   dfq 的命中内容是「2 - 1 = 1」这类公式文本，必须用对标站原生的
+   18px 行高 + 100% 宽蓝底文本块 + 蓝色遗漏数字，否则公式无法完整展示。
+
+   本层只作用于 .zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"]，
+   在 zchart-legacy.css 之后、zchart-guide-lines.css 之前加载：
+   竖线（1px 深灰）与每 5 行横线的最终裁决仍由辅助线层负责。
+   ========================================================================== */
+
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page table {
+    border-collapse: collapse !important;
+}
+
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page th,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page td {
+    height: 18px !important;
+    min-height: 0 !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: content-box !important;
+    background-clip: border-box !important;
+}
+
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page thead th,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+}
+
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tbody tr:nth-of-type(even) td,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tbody tr:nth-of-type(even):hover td {
+    background: #f9f9f9 !important;
+}
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tbody tr:nth-of-type(odd) td,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tbody tr:nth-of-type(odd):hover td {
+    background: var(--st-row-odd, #fff) !important;
+}
+
+/* 对标站固定列无独立底色，跟随整行条纹；仅保留右侧 1px 分隔 */
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tbody td.sticky-col {
+    background-color: transparent !important;
+    box-shadow: 1px 0 0 #ddd !important;
+}
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page thead th.sticky-col,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page tfoot th.sticky-col {
+    background-color: #f7f7f7 !important;
+}
+
+/* 命中公式为整格蓝底文本块（非圆球），遗漏数字取对标站蓝色 */
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page .mark-bg {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    line-height: 18px !important;
+    border-radius: 0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+}
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page .omit {
+    color: var(--blue, #3498db) !important;
+    font-size: 11px !important;
+}
+
+
+/* 【2026-12-01】字段长度调整：第一~四密码单元格容纳公式文本，密码集萃收窄。 */
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page td.dfq-cell,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page th.dfq-cell {
+    width: 68px !important;
+    min-width: 68px !important;
+    white-space: nowrap;
+}
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page td.dfq-jicui,
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page th.dfq-jicui {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px;
+}
+.zc-page--legacy:is([data-code="3d"],[data-code="pl3"])[data-chart="dfq"] .zoushi-chart-page td.dfq-jicui .mark-bg {
+    font-size: 11px !important;
+}

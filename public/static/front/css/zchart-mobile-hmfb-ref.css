@@ -1,0 +1,73 @@
+/* ==========================================================================
+   福彩3D 号码分布（/m/zoushi-chart/3d/hmfb）手机端复刻收口层
+   --------------------------------------------------------------------------
+   复用 PC 目标页同款 zchart.css + zchart-3d-hmfb-ref.css，本文件只处理
+   手机端特有的容器尺寸与滚动语义：
+     · 表格保持对标站 68/44/22/36 的列宽口径，不压缩到 390px 屏宽；
+     · 横向滚动留在表格内部，整页不溢出；
+     · 固定列 / 双层表头 / 命中方块 / SVG 连线 / 表尾柱图全部沿用复刻层。
+   作用域严格限制在 html[data-fd-mobile="1"]，PC 站零影响。
+   ========================================================================== */
+
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica {
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    width: 100%;
+    max-width: 100%;
+}
+
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-scroll {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+/* 对标站 intrinsic 宽度：2 固定列 + 40 数字列 + 10 类型/形态列。
+   zchart-3d-hmfb-ref.css 的 width:100% 是 PC 宽屏口径，手机上必须交还
+   max-content，否则 52 列被压进 390px 屏幕，方块与连线全部错位。 */
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table-wrap {
+    width: max-content;
+    min-width: 100%;
+}
+
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist {
+    width: max-content !important;
+    min-width: 1352px !important;
+    table-layout: auto !important;
+}
+
+/* 辅助线层在移动站同样加载（PC 的 §6 / §15 规则只按 [data-code="3d"] 命中），
+   但 §22 / §23 的 PC-only 收口不生效，这里按同一口径补齐：
+   竖线 z-index 1 < SVG 折线 2 < 命中方块 3；命中格 ::before 不做位移 / 不带阴影。 */
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist tbody tr.zc-row > td:not(.zc-sticky):not([class*="sticky-col"])::before {
+    z-index: 1 !important;
+}
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist tbody tr.zc-row > td.zc-cell.is-hit::before {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-indent: 0 !important;
+}
+
+/* 手机端固定列必须保持不透明背景，避免横向滚动时数字穿透；
+   配色与 PC 同源：表头 #f7f7f7、数据区 #fff、表尾由复刻层独立控制。 */
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist thead th,
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist tfoot th {
+    background: #f7f7f7 !important;
+}
+html[data-fd-mobile="1"] body.fd-mobile .zc-page.m-zc-replica .zc-table--dist tbody .zc-sticky {
+    background: #fff !important;
+}
+
+/* 提示文案不额外增高，手表头吸附高度与 PC 实测值同源。 */
+html[data-fd-mobile="1"] body.fd-mobile .m-zc-table-card .m-zc-replica + .m-zc-hint {
+    border-top: 1px solid var(--fd-ref-line);
+}

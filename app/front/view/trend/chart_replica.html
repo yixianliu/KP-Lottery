@@ -1,0 +1,184 @@
+<!--
+    排列三 / 排列五走势图「表格图表 1:1 复刻」模板（对标站 3d345.com StatTable 同构 DOM）
+    字段：LotteryChartCatalogService::buildRefPageModel() 取自逐页采集的字段契约
+    样式：zchart-ref.css（对标站内联样式原样本地化）+ zchart-ref-adapter.css
+          + zchart-replica.css（pl3 / p5 彩种差异收口）
+    交互：zchart-legacy.js（连线 / 期号日期切换 / 分区线）
+    增强：表格下方保留本站 ECharts 图表（对标站无此面板，不参与 1:1 表格契约），
+          由图表增强脚本驱动，沿用原有自动同步与维度切换。
+-->
+<div class="zc-page zc-page--legacy zc-page--ref"
+     data-chart="{$chartName}"
+     data-code="{$ocode}"
+     data-field-contract="1"
+     data-ref-skin="1"
+     data-replica-skin="1"
+     data-period="{$chartModel.limit}"
+     data-available="{$chartModel.available}"
+     data-window="{$chartModel.window}"
+     data-latest-issue="{$chartModel.latestIssue}"
+     data-auto-refresh="0"
+     data-auto-delay="60000">
+
+    <header class="zc-head">
+        <div class="zc-head-main">
+            <h1 class="zc-title">{$lottery.name} · {$chartTitle}</h1>
+            <p class="zc-desc">{$chartModel.description}</p>
+        </div>
+        <div class="zc-head-tools">
+            <span class="zc-live" data-role="live" title="开奖数据自动同步状态">共 {$chartModel.rowCount} 期 · 最新 {$chartModel.latestIssue}</span>
+            <button type="button" class="zc-tool" data-act="help" aria-expanded="false" aria-controls="zc-help">使用说明</button>
+        </div>
+    </header>
+
+    <section class="zc-help" id="zc-help" hidden>
+        <div class="zc-help-grid">
+            {volist name="chartModel.help" id="hint"}
+            <div class="zc-help-card">
+                <h3>{$hint.label}</h3>
+                <p>{$hint.text}</p>
+            </div>
+            {/volist}
+        </div>
+    </section>
+
+    <div class="zc-ctrl" role="toolbar" aria-label="走势图控制栏">
+        <div class="zc-ctrl-item">
+            <span class="zc-ctrl-label">期数</span>
+            <div class="zc-seg" data-ctrl="period" role="group" aria-label="选择期数">
+                {volist name="chartModel.periods" id="p" key="pk"}
+                <button type="button" data-period="{$p.value}"
+                        class="{if condition="$p.value eq $chartModel.defaultPeriod"}on{/if}"
+                        {if condition="!$p.enabled"}disabled{/if}>{$p.value}</button>
+                {/volist}
+            </div>
+        </div>
+        <label class="zc-switch"><input type="checkbox" data-ctrl="lines" checked><span>显示分区线</span></label>
+        <label class="zc-switch"><input type="checkbox" data-ctrl="omit" checked><span>显示遗漏</span></label>
+        <div class="zc-ctrl-item zc-ctrl-item--week">
+            <span class="zc-ctrl-label">星期</span>
+            <div class="zc-seg zc-seg--sm" data-ctrl="weekday" role="group" aria-label="按星期筛选">
+                <button type="button" data-weekday="" class="on">全周</button>
+                <button type="button" data-weekday="一">一</button>
+                <button type="button" data-weekday="二">二</button>
+                <button type="button" data-weekday="三">三</button>
+                <button type="button" data-weekday="四">四</button>
+                <button type="button" data-weekday="五">五</button>
+                <button type="button" data-weekday="六">六</button>
+                <button type="button" data-weekday="日">日</button>
+            </div>
+        </div>
+        <div class="zc-ctrl-item zc-ctrl-item--search">
+            <label class="zc-search">
+                <input type="search" data-ctrl="search" placeholder="按期号查找" aria-label="按期号查找" autocomplete="off">
+            </label>
+        </div>
+    </div>
+
+    <div class="zoushi-chart-page zc-legacy-chart">
+        <div class="zc-header">
+            <nav class="zc-chart-nav" aria-label="{$lottery.name}同级走势图">
+                <span class="zc-chart-nav-title">同级走势</span>
+                {volist name="chartSections" id="sec" key="sidx"}
+                <div class="zc-chart-nav-group">
+                    <span class="zc-chart-nav-label">{$sec.title}</span>
+                    {volist name="sec.links" id="sib"}
+                    <a class="zc-chart-nav-link {if condition="$sib.on"}is-on{/if}" href="{$sib.url}" target="_self" {if condition="$sib.on"}aria-current="page"{/if}>{$sib.name}</a>
+                    {/volist}
+                </div>
+                {/volist}
+                {empty name="chartSections"}<span class="zc-chart-nav-empty">暂无同级走势图</span>{/empty}
+                <a class="zc-chart-nav-all" href="/zoushi/{$ocode}" target="_self">全部走势</a>
+            </nav>
+        </div>
+
+        <div class="zoushi-toolbar">
+            <button type="button" class="toolbar-btn" data-act="issue">期号 / 日期</button>
+            <button type="button" class="toolbar-btn" data-act="clear-mark">清空筛选</button>
+            <span class="zc-ctrl-meta" data-role="meta" aria-live="polite"></span>
+        </div>
+
+        <div class="table-wrap" data-role="scroll">
+            <div class="loading-mask" style="display:none"><div class="loading-spinner"></div></div>
+            <table data-zoushi-chart-table data-col-count="{$chartModel.columnCount}" style="--zc-prize-w:44px">
+                <colgroup>
+                    {volist name="chartModel.stickyColDefs" id="scd" key="scdk"}
+                    <col class="{$scd.cls}" style="width:{$scd.width}px">
+                    {/volist}
+                    {volist name="chartModel.metricCols" id="mcol" key="mck"}
+                    <col class="zc-col-metric" style="width:44px">
+                    {/volist}
+                    {volist name="chartModel.sections" id="fsec" key="fsk"}
+                        {volist name="fsec.columns" id="fcol" key="fck"}
+                        <col class="zc-col-leaf-{$fsec.key}{if condition="!empty($fcol.narrow)"} zc-col-narrow{/if}">
+                        {/volist}
+                    {/volist}
+                </colgroup>
+                <thead>
+                    {volist name="chartModel.headRows" id="hr" key="hrk"}
+                    <tr class="{$hr.cls}">
+                        {volist name="hr.cells" id="hc" key="hck"}
+                        <th class="{$hc.cls}" rowspan="{$hc.rowspan}" colspan="{$hc.colspan}" {$hc.attrs|raw}>{$hc.html|raw}</th>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                </thead>
+                <tbody data-role="tbody">
+                    {volist name="chartModel.rows" id="row" key="ri"}
+                    <tr class="data-row" data-row-index="{$ri-1}" data-issue="{$row.issue}" data-weekday="{$row.weekday}">
+                        {volist name="row.leadingCells" id="lc" key="lck"}
+                        <td class="{$lc.cls}">{$lc.html|raw}</td>
+                        {/volist}
+                        {volist name="row.metrics" id="mv" key="mik"}
+                        <td class="zc-td-metric"{if condition="$mv.dim neq ''"} data-dim="{$mv.dim}" data-value="0" data-hit="0"{/if}>{$mv.value}</td>
+                        {/volist}
+                        {volist name="row.cells" id="cell" key="ci"}
+                        <td class="{$cell.class}" {$cell.attrs|raw}>{$cell.html|raw}</td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                    {volist name="chartModel.stats" id="stat" key="si"}
+                    <tr class="stat-row">
+                        <td colspan="{$chartModel.statLabelColspan}" class="sticky-col sticky-col-1 stat-label">{$stat.label|raw}</td>
+                        {volist name="stat.cells" id="sc" key="sci"}
+                        <td class="{$sc.class}">{$sc.html|raw}</td>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                </tbody>
+                <tfoot>
+                    {volist name="chartModel.headRows" id="hr" key="hrk"}
+                    <tr class="{$hr.cls}">
+                        {volist name="hr.cells" id="hc" key="hck"}
+                        <th class="{$hc.cls}" rowspan="{$hc.rowspan}" colspan="{$hc.colspan}" {$hc.attrs|raw}>{$hc.html|raw}</th>
+                        {/volist}
+                    </tr>
+                    {/volist}
+                </tfoot>
+            </table>
+            <svg class="trend-lines" data-line-groups='{$chartModel.lineGroupsJson|raw}'
+                 data-leading-cols="{$chartModel.leadingCols}" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        {if condition="$ocode eq 'pl3'"}
+        {$chartModel.infoBoxHtml|raw}
+        {else /}
+        <div class="info-box">
+            <div class="info-title" data-act="info"><span class="arrow down">&#9660;</span><i>i</i>使用说明</div>
+            <div class="info-content" data-role="info-content">
+                <p>{$chartModel.description}</p>
+                <p>{$chartModel.legend}</p>
+                <p>{$chartModel.tip}</p>
+            </div>
+        </div>
+        {/if}
+    </div>
+
+    <!-- [2026-11-16] 详情页只保留表格图表，已移除表格下方的 ECharts 增强面板 -->
+    {if condition="$ocode neq 'pl3'"}
+    <footer class="zc-foot">
+        <p class="zc-foot-legend">{$chartModel.legend}</p>
+        <p class="zc-foot-tip">{$chartModel.tip}</p>
+    </footer>
+    {/if}
+</div>

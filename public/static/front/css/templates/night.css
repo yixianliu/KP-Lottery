@@ -1,0 +1,15 @@
+/* ==========================================================================
+ | 福多多独立模板 · 夜间护眼 (night)
+ | 独立入口：基础层 ../fd-template.css + 本方案专属扩展。
+ | ========================================================================== */
+@import url('../fd-template.css');
+
+/* 深色方案：让原生表单/滚动条跟随暗色，降低夜间眩光 */
+html[data-fd-tpl='night'] {
+    color-scheme: dark;
+}
+html[data-fd-tpl='night'] .list-box,
+html[data-fd-tpl='night'] .tools-card,
+html[data-fd-tpl='night'] .fd-member-card {
+    box-shadow: 0 2px 14px rgb(0 0 0 / 28%);
+}

@@ -1,0 +1,35 @@
+<div class="lotteries-index-page">
+    {volist name="cards" id="card" key="cardIdx"}
+    <div class="lip-card">
+        <div class="lip-main">
+            <span class="lip-icon lip-icon-text"><i class="iconfont {$card.icon}"></i></span>
+            <div class="lip-main-right">
+                <div class="lip-card-head">
+                    <div class="lip-card-title">
+                        <span class="lip-name">{$card.name}</span>
+                        <span class="lip-meta">{$card.issue}</span>
+                        <span class="lip-meta">{$card.draw_rule}</span>
+                    </div>
+                    <a href="{$card.official}" target="_blank" rel="noopener noreferrer" class="lip-video" aria-label="视频回放"><i class="fa fa-play-circle"></i></a>
+                </div>
+                <div class="lip-numbers">
+                    <a href="{$card.detail_url}" class="lip-numbers-body">
+                        <span class="lip-row">
+                            {volist name="card.balls" id="ball" key="ballIdx"}
+                            <span class="lip-ball {$ball.class}">{$ball.number}</span>
+                            {/volist}
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <a href="{$card.detail_url}" class="lip-numbers-entry" aria-label="开奖详情"></a>
+        </div>
+        <div class="lip-actions">
+            {volist name="card.actions" id="act" key="actIdx"}
+            {if condition="$actIdx > 0"}<span class="lip-sep"></span>{/if}
+            <a href="{$act.url}" class="lip-action {if condition="$act.name == '视频回放'"}lip-action-accent{/if}">{$act.name}</a>
+            {/volist}
+        </div>
+    </div>
+    {/volist}
+</div>

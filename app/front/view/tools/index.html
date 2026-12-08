@@ -1,0 +1,20 @@
+<div class="tools-index-page">
+    <div class="tools-index-intro">
+        <h1>{$lottery.name}工具大全</h1>
+        <p>过滤缩水、奖金计算、模拟选号、跟随分析等 9 类专业工具，数据基于本站历史开奖记录。</p>
+    </div>
+    {volist name="sections" id="sec"}
+    <div class="tools-section">
+        <div class="tools-section-head"><div class="tools-section-head-title"><i class="iconfont icon-tool"></i>{$sec.title}</div></div>
+        <div class="tools-card-grid">
+            {volist name="sec.links" id="link"}
+            <a href="{$link.url}" class="tools-card tools-card-tool" target="_self">
+                <i class="iconfont {$link.icon} tools-card-icon"></i>
+                <span class="tools-card-title">{$link.name}</span>
+                <span class="tools-card-desc">{$link.desc}</span>
+            </a>
+            {/volist}
+        </div>
+    </div>
+    {/volist}
+</div>

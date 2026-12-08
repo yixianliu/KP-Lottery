@@ -1,0 +1,760 @@
+/* ==========================================================================
+   福彩3D「属性走势图」全部子版块 StatTable 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/3d/{jo,zh,p-yy,wx,tu-cd,dzx,dzx2,
+         ys3,dx,yy-t,tu-jo,tu-dx}
+   页面走 chart() → TrendFieldContractService::apply() → trend/chart.html，
+   公共 zchart.css 的紫色表头 / 26px 行高 / 1px 竖线 / 命中球投影与对标站不同。
+   本层按 12 个 data-chart 精确作用域收口：表头 #f7f7f7/#666/normal、
+   行高 22px、格线 inset .5px #e5e5e5 四边均匀、命中球 22px 正圆无投影、
+   灰竖线层级低于 SVG 折线。加载顺序在 zchart.css / guide-lines 之后。
+   ========================================================================== */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field {
+    /* 公共层大量规则用 var(--hmfb-cell)=26px 钉行高，这里按对标站 22px 收口，
+       比逐条覆盖 tr/th 更彻底（zh 等有 rowspan 固定列的页面尤其需要）。 */
+    --hmfb-cell: 22px !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    line-height: 18px !important;
+}
+
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field col.zc-col--issue { width: 68px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field col.zc-col--prize { width: 44px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field col.zc-col--field,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field col.zc-col--cat { width: 22px !important; }
+/* 期号默认显示、日期隐藏（对标站 TableHeader.vue 切换口径） */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-sticky--issue .zc-date { display: none !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+)[data-issue-date-mode="date"] .zc-sticky--issue .zc-issue { display: none !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+)[data-issue-date-mode="date"] .zc-sticky--issue .zc-date { display: inline !important; }
+
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead th,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tfoot th {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    border-left: 0 !important;
+    box-shadow: inset .5px .5px 0 #e5e5e5 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead tr { height: 22px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead tr th { height: 22px !important; }
+/* 公共层 §16.x 紫底表头特异性 (0,5) 高于通用收口，这里用完整类链压过 */
+.zc-page[data-field-contract="1"][data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead tr.zc-th-group th.zc-sticky,
+.zc-page[data-field-contract="1"][data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead tr.zc-th-group th.zc-th-metric {
+    background-color: #f7f7f7 !important;
+    color: #666 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead tr.zc-th-digit th { font-size: 12px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field .zc-sticky--issue { width: 68px !important; min-width: 68px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field .zc-sticky--prize { width: 44px !important; min-width: 44px !important; left: 72px !important; }
+
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody td {
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    border-left: 0 !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody td::before,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody td::after { z-index: 1 !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody .zc-hit-ball {
+    box-shadow: none !important;
+    line-height: 18px !important;
+    border: 0 !important;
+}
+/* zchart.css §field-contract 的 .zc-hit-ball 一律红底 !important，需按分区色类收回来 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody .zc-hit-ball.blue-bg { background: #3498db !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody .zc-hit-ball.gray-bg { background: #95a5a6 !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody .omit {
+    position: relative !important;
+    z-index: 3 !important;
+    font-size: 11px !important;
+    color: #3498db !important;
+    line-height: 18px !important;
+}
+
+/* ═══ 少列属性页（成对 / 奇偶分布 / 大小分布）：对标站固定 640px 宽表 ═══
+   目标站这三页数据列远宽于通用 22px 列（成对 88px、分布 53px、比例 81px），
+   本站 colgroup 的 26/39px 使整表只有 196~307px，版面明显挤窄。 */
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field {
+    width: 640px !important;
+    table-layout: fixed !important;
+}
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field col.zc-col--field,
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field tbody td[data-dim] {
+    width: 88px !important;
+    min-width: 88px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field {
+    width: 640px !important;
+    table-layout: fixed !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field col.zc-col--field,
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field tbody td[data-dim] {
+    width: 53px !important;
+    min-width: 53px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field th[data-dim="joRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field th[data-dim="dxRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field td[data-dim="joRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field td[data-dim="dxRatio"] {
+    width: 81px !important;
+    min-width: 81px !important;
+}
+
+/* 数据格宽度钉死：table-layout:auto 会按内容把 36px 类目列/12px 空白列
+   重新分配到 40px，导致 zh 等页整表被撑到 1300px（目标站 831px）。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table--field tbody td[data-dim] {
+    width: 22px !important;
+    min-width: 22px !important;
+}
+
+/* 少列页（成对 / 奇偶 / 大小分布）宽度收口，必须放在通用 22px 规则之后 */
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field tbody td[data-dim] {
+    width: 88px !important; min-width: 88px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field thead th[data-dim],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field tbody td[data-dim] {
+    width: 53px !important; min-width: 53px !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field th[data-dim="joRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field th[data-dim="dxRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field td[data-dim="joRatio"],
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field td[data-dim="dxRatio"] {
+    width: 81px !important; min-width: 81px !important;
+}
+
+/* 属性页表格容器按内容收缩：公共 .zc-scroll 继承 1300px 页面网格，
+   表格 width:100% 后被撑到 1300px（对标站容器 640px、表格按列宽自然展开）。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-scroll,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="dx"],
+    [data-chart="yy-t"], [data-chart="tu-jo"], [data-chart="tu-dx"]
+) .zc-table-wrap {
+    width: max-content !important;
+    max-width: 100% !important;
+}
+
+/* 少列页取消固定 640px + fixed 布局：按目标站点宽自然展开，避免列被均分拉宽 */
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field {
+    width: auto !important;
+    table-layout: auto !important;
+}
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field col.zc-col--field { width: 88px !important; }
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field col.zc-col--field { width: 53px !important; }
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field col:last-child { width: 81px !important; }
+
+/* 少列页固定列宽：对标站把期号/奖号列加宽以填满 640px 表格 */
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field col.zc-col--issue,
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field .zc-sticky--issue { width: 226px !important; min-width: 226px !important; }
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field col.zc-col--prize,
+.zc-page[data-code="3d"][data-chart="tu-cd"] .zc-table--field .zc-sticky--prize { width: 151px !important; min-width: 151px !important; left: 226px !important; }
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field col.zc-col--issue,
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field .zc-sticky--issue { width: 146px !important; min-width: 146px !important; }
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field col.zc-col--prize,
+.zc-page[data-code="3d"]:is([data-chart="tu-jo"], [data-chart="tu-dx"]) .zc-table--field .zc-sticky--prize { width: 97px !important; min-width: 97px !important; left: 146px !important; }
+
+/* 质合 zh：表格占满卡片宽度（对标站表格在自身容器内横向铺满） */
+.zc-page[data-code="3d"][data-chart="zh"] .zc-scroll,
+.zc-page[data-code="3d"][data-chart="zh"] .zc-table-wrap {
+    width: 100% !important;
+    max-width: none !important;
+}
+.zc-page[data-code="3d"][data-chart="zh"] .zc-table--field {
+    width: 100% !important;
+}
+
+/* 对标站折线不透明（默认公共层 0.85） */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="zh"], [data-chart="p-yy"],
+    [data-chart="wx"], [data-chart="tu-cd"], [data-chart="dzx"],
+    [data-chart="dzx2"], [data-chart="ys3"], [data-chart="tu-dx"]
+) .zc-line-layer line { opacity: 1 !important; }
+
+/* ═══ 2026-12-10 StatTable 逐计算样式收口（八页） ═══
+   对标站表格：22px 行高 / 18px 行距 / #f7f7f7 表头 / 四边 0.5px #e5e5e5 /
+   2px #bbb 区间竖线（层级低于 SVG 折线）。公共层是 26px 行高 + 1px 竖线，
+   这里按 chart key 精确覆盖，不改其它彩种/其它页。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field thead tr,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tfoot tr { height: 22px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field thead th,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tfoot th {
+    height: 18px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+    color: #666 !important;
+    background: #f7f7f7 !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+    border-left: 0 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row > td {
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+    border-left: 0 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(th, td).l-line::before {
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: auto !important;
+}
+
+/* 最终收口：上面一组被公共 var(--hmfb-cell) 规则按同等特异性压过时，这里用
+   td[data-dim] 抬特异性，确保 StatTable 22px 行高与 2px #bbb 竖线生效。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row td[data-dim] {
+    height: 22px !important;
+    min-height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).l-line::before {
+    content: "" !important;
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+
+/* 固定列同样压到 22px，否则整行被期号/奖号格撑到 26px */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row td.zc-sticky {
+    height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px !important;
+    box-sizing: border-box !important;
+}
+
+/* 空白列头底色：对标站与普通表头同为 #f7f7f7（公共层给 is-blank 单独设了 #f1f1f4） */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field .zc-th-digit th.is-blank {
+    background: #f7f7f7 !important;
+}
+
+/* 跨两行分组表头保留 40px（22×2-4），命中格与其它数据格共用同一套四边格线 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field thead tr.zc-th-group th[rowspan] { height: 40px !important; }
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row td[data-hit="1"] {
+    box-shadow: inset 0 0 0 .5px #e5e5e5 !important;
+}
+
+/* tu-cd / tu-dx 的表格不是 --field 变体，竖线规则补挂到通用 .zc-table */
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"]) .zc-table :is(th, td).l-line::before {
+    content: "" !important;
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+
+/* ═══ 2026-12-11 奖号列重叠根因收口（八页） ═══
+   公共层 `.zc-table td { position: relative }` 特异性 (0,1,1) 高于
+   `.zc-sticky { position: sticky }` (0,1,0)，固定列被降级为 relative；
+   此时 left:72px / 226px 变成物理位移，奖号格整体压在第一数据列上，
+   正是用户看到的「奖号与旁边列内容重叠」。目标站固定列是 position:sticky，
+   left 只在横向滚动时生效，常规视图不产生位移。这里按八页恢复 sticky。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).zc-sticky {
+    position: sticky !important;
+    z-index: 10 !important;
+}
+
+/* 目标站 sticky-col-1/2 声明 68/44px + 左右各 2px padding（content-box），
+   实测计算宽 72/48px；本站 cell 是 border-box，按计算宽对齐。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field col.zc-col--issue,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).zc-sticky--issue {
+    width: 72px !important;
+    min-width: 72px !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field col.zc-col--prize,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).zc-sticky--prize {
+    width: 48px !important;
+    min-width: 48px !important;
+    left: 72px !important;
+}
+
+/* 目标站空白列 `min-width:1.2rem`(19.2px) + 2px×2 padding = 23.2px */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).is-blank {
+    width: 23.2px !important;
+    min-width: 23.2px !important;
+}
+
+/* 期号 / 日期切换按钮：公共层只给 dlt 定义，属性页按目标站 TableHeader.vue 补齐 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-issue-date-switch {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-switch-btn {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: #333 !important;
+    padding: 0 !important;
+    line-height: 18px !important;
+    background: linear-gradient(to bottom, #fdfdfd, #e8e8e8) !important;
+    border: 1px solid #ccc !important;
+    transition: all .15s !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-switch-btn:first-child {
+    border-radius: 3px 0 0 3px !important;
+    border-right: 0 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-switch-btn:last-child {
+    border-radius: 0 3px 3px 0 !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-switch-btn.is-active {
+    color: #3498db !important;
+    background: linear-gradient(to bottom, #e8e8e8, #fdfdfd) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1) !important;
+    font-weight: 500 !important;
+}
+
+/* 成对 / 大小页表尾「共 N 期 / 出现次数」柱状统计：与六页分布图同构，
+   目标站 .stat-row 高 60px、柱区 38px、数字 11px、柱宽 6px 顶部圆角。 */
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot tr.zc-tfoot-row--count td {
+    background: #fff !important;
+    vertical-align: bottom !important;
+    padding: 2px 2px 4px !important;
+    height: 66px !important;
+    line-height: normal !important;
+    text-align: center !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot tr.zc-tfoot-row--count .zc-tfoot-label {
+    position: sticky !important;
+    left: 0 !important;
+    z-index: 11 !important;
+    background: #fff !important;
+    font-size: 11px !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-cell {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-count {
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    line-height: 13px !important;
+    color: #666 !important;
+    font-weight: normal !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-bar {
+    flex: 1 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 38px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-bar i {
+    display: inline-block !important;
+    width: 6px !important;
+    min-height: 1px !important;
+    border-radius: 2px 2px 0 0 !important;
+    transform-origin: bottom !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-bar i.zz-red { background: #e74c3c !important; }
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tfoot .zc-stat-bar i.zz-blue { background: #3498db !important; }
+
+/* 大小比列：目标站用 span.kpi-text（12px / line-height:26px），整行随之 30px */
+.zc-page[data-code="3d"][data-chart="tu-dx"] .zc-table--field tbody .zc-kpi-text {
+    display: inline-block;
+    font-size: 12px !important;
+    line-height: 26px !important;
+    color: #333 !important;
+}
+
+/* ═══ 2026-12-11 表格右侧铺满（八页） ═══
+   页面卡片宽 1300px，而表格按列宽自然展开只有 ~900px，右侧留下大块空白。
+   目标站表格铺满其容器；这里同样让表格占满 .zc-scroll / .zc-table-wrap，
+   固定列（期号/奖号）继续钉死目标站宽度，仅让数据列按可用空间均分伸展，
+   命中球依旧 22px 居中，不影响格线、折线与统计行。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-scroll,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table-wrap {
+    width: 100% !important;
+    max-width: none !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field {
+    width: 100% !important;
+    table-layout: auto !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field col.zc-col--field,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field col.zc-col--cat {
+    width: auto !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td)[data-dim] {
+    width: auto !important;
+    min-width: 22px !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field :is(thead, tbody, tfoot) :is(th, td).is-blank {
+    width: auto !important;
+    min-width: 23.2px !important;
+}
+
+/* ═══ 2026-12-11 斑马纹与奖号底色收口（八页） ═══
+   目标站整行交替 #fff / #f9f9f9，固定列（含奖号）同色。
+   本站两处偏差：① 公共层偶数行用紫调 #faf9fc；② jo/p-yy/wx/dzx/dzx2/ys3
+   SSR 输出 105 行、zchart.js 再隐藏前 75 行，CSS nth-child 按原始 DOM 计数，
+   可见首行落在 DOM 第 78 行（偶），导致斑马纹相位与目标站相反。
+   按 SSR 行数分两组纠正，固定列背景由 .zc-sticky 的 !important 一并覆盖。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field tbody tr:nth-child(even) > td {
+    background: #fff !important;
+}
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="dzx"], [data-chart="dzx2"], [data-chart="ys3"]
+) .zc-table--field tbody tr:nth-child(odd) > td {
+    background: #f9f9f9 !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tbody tr:nth-child(even) > td {
+    background: #f9f9f9 !important;
+}
+.zc-page[data-code="3d"]:is([data-chart="tu-cd"], [data-chart="tu-dx"])
+.zc-table--field tbody tr:nth-child(odd) > td {
+    background: #fff !important;
+}
+
+/* ═══ 2026-12-06 奖号胶囊清除 + 每 5 行横线对齐 hmfb + 表头边框灰（八页） ═══
+   对标站 3d345.com 属性走势图（jo/p-yy/wx/tu-cd/dzx/dzx2/tu-dx/ys3）：
+   ① 奖号 .zc-prize-text 无胶囊底色（hmfb 同款：transparent / 无投影）；
+   ② 每 5 条可见数字数据一条 1px #ccc 横线，只走 zchart.js 按可见行打标的
+      .zc-guide-split 通道，关闭 CSS :nth-child(5n+1) 通道 —— 后者按 105 行
+      SSR 全量 DOM 计数，与可见行错位，形成行 1/5/6/10/11… 的双线交错
+      （与 §20b/§28.1 的 dxjozs/dxzhzs/fwkdzs 同规约修复）；
+   ③ 表头下边框统一 1px #ccc（与每 5 行横线同灰阶）。
+   作用域与上方斑马纹收口同款：精确 8 个 data-chart，其余彩种 / 子版块零影响。 */
+
+/* ① 奖号胶囊清除：仅去背景与投影，不动字号 / 字重 / padding */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-scroll .zc-prize-text {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ②a 关闭 CSS :nth-child 通道：只杀非 JS 打标行，放行 .zc-guide-split 行 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row:nth-child(5n + 1):not(:first-child):not(.zc-guide-split) > td::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* ②b JS 可见行通道收为 1px #ccc（与 hmfb 同口径） */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field tbody tr.zc-row.zc-guide-split > td::after {
+    content: "" !important;
+    display: block !important;
+    background: #ccc !important;
+}
+
+/* ③ 表头下边框统一 1px #ccc（与每 5 行横线同灰阶）。
+   必须限定 tr.zc-th-group / tr.zc-th-digit（含 tr 类型选择器，特异性 0,5,3），
+   否则 guide-lines §14 的 `.zc-table thead tr.zc-th-group th`（0,4,3）更高而 #666 胜出。 */
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field thead tr.zc-th-group th,
+.zc-page[data-code="3d"]:is(
+    [data-chart="jo"], [data-chart="p-yy"], [data-chart="wx"],
+    [data-chart="tu-cd"], [data-chart="dzx"], [data-chart="dzx2"],
+    [data-chart="tu-dx"], [data-chart="ys3"]
+) .zc-table--field thead tr.zc-th-digit th {
+    border-bottom: 1px solid #ccc !important;
+}

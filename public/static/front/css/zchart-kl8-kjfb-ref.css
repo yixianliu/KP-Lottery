@@ -1,0 +1,57 @@
+/* ==========================================================================
+   快乐8「开奖走势」（/zoushi-chart/kl8/kjfb）表格图表 1:1 复刻收口层
+   --------------------------------------------------------------------------
+   来源：https://www.3d345.com/zoushi-chart/kl8/kjfb（tools/_refkl8/kjfb.html）
+   基础皮肤沿用 zchart-ref.css（对标站 StatTable 内联样式逐条本地化）；本层只处理
+   该页与目标站不一致的三处 DOM/视觉口径：
+     ① 奖号列不是 sticky 列，colgroup 为 auto + plain 150px；
+     ② 命中块是 .mark-bg 方形铺满（红/蓝逐列由皮肤 JSON 提供），不是圆球；
+     ③ 统计行标签跨 1 列，右侧补一枚空奖号格，共 6 行统计。
+   作用域严格限定 kl8/kjfb，其它彩种与 kl8 其余 250 个子模块零影响。
+   ========================================================================== */
+
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-fixed-1 {
+    width: auto !important;
+}
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] col.zc-col-plain {
+    width: 150px !important;
+}
+
+/* 奖号 td/th 走对标站普通单元格，不吸附、不叠加 sticky 背景与层级。 */
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] .zc-col-plain,
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row > td:nth-child(2) {
+    position: relative !important;
+    left: auto !important;
+    z-index: auto !important;
+    background: inherit !important;
+}
+
+/* 命中块：目标站 .red-bg/.blue-bg + .mark-bg = 铺满单元格的方形色块。
+   本站为兼容旧 DOM 契约在外层保留 .zc-hit-ball，这里中和其圆形/22px 限制。 */
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page .zc-hit-ball.mark-bg {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    line-height: 18px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+/* 统计行：标签只跨期号列，紧随其后的空奖号格与 tbody 对齐；
+   六行口径由皮肤 JSON 的 statLabels 提供，本层只负责视觉收口。 */
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page .stat-row .stat-label {
+    border-right: none !important;
+}
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page .stat-row .stat-label + td {
+    border-left: none !important;
+}
+.zc-page[data-code="kl8"][data-chart="kjfb"][data-ref-skin="1"] .zoushi-chart-page .stat-row .stat-label + td + td {
+    border-left: 2px solid var(--st-line-color, #bbb) !important;
+}

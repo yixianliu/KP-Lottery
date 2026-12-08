@@ -1,0 +1,336 @@
+/* ==========================================================================
+   福多多前台：首页导航层级化 + 全站底部快捷菜单
+   --------------------------------------------------------------------------
+   ① 导航层级化（2026-11-17）
+      顶部导航只保留前 8 个栏目直显，其余按业务归属归入父级子菜单：
+      开奖公告 → 开奖大厅；各彩种走势 → 走势图。
+      · 桌面端：父级磁贴悬停 / 聚焦展开下拉面板；
+      · 移动端：父级磁贴点击展开（手风琴），展开时磁贴横跨整行；
+      · 不改 DOM 语义与既有磁贴视觉（图标色块 + 文案），只新增层级。
+   ② 全站底部快捷菜单（2026-11-17）
+      参考手机版网站底部菜单规范：固定底部、图标 + 文案两行式、5 个一级入口
+      （首页 / 开奖 / 走势 / 工具 / 预测），【不含注册 / 登录入口】。
+   铁律：颜色走 --fd-* 令牌；圆角走 --fd-card-radius；不新增硬编码品牌色。
+   ========================================================================== */
+
+/* ═══ ① 导航层级化 ═══ */
+
+/* 磁贴栅格只作用于一级列表（子菜单列表不能继承栅格 / 胶囊流） */
+html[data-fd-tpl] body.fd-mode-index .index-nav > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 10px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+html[data-fd-tpl] body.fd-mode-page .index-nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 父级磁贴：相对定位（下拉面板的锚点） */
+html[data-fd-tpl] body .index-nav .index-nav-item.is-group {
+    position: relative;
+    /* 栅格轨道内不允许被下拉面板撑宽，保持与前 8 个磁贴同一网格宽度 */
+    min-width: 0;
+}
+html[data-fd-tpl] body .index-nav .index-nav-group-title {
+    position: relative;
+}
+/* 父级磁贴的展开箭头（CSS 三角，避免额外图片依赖）。
+   【2026-11-17 修复】首页磁贴图标规则 `html[data-fd-tpl] body.fd-mode-index
+   .index-nav li a i`（fd-front-polish.css，特异性 0,3,5）与频道页
+   `body.fd-mode-page .index-nav li a i`（front-upgrade.css，0,3,4）会把这个空
+   <i> 误渲染成 40px / 20px 色块；fd-template.css 的品牌底色规则也参与污染。
+   结果：最后两个分组菜单项（走势图 / 开奖大厅）比前 8 个直显磁贴突兀、三角箭头失效。
+   这里用更高特异性 + !important 复位为纯 CSS 三角；颜色显式取 --fd-accent
+   （普通 / 悬停态在浅底上清晰可见），选中态翻白以适配主色实心磁贴。 */
+html[data-fd-tpl] body.fd-mode-index .index-nav li a > i.index-nav-caret,
+html[data-fd-tpl] body.fd-mode-page .index-nav li a > i.index-nav-caret,
+html[data-fd-tpl] body .index-nav li a > i.index-nav-caret {
+    position: absolute;
+    /* 【2026-11-17c】箭头落在图标区右上角：原 bottom:8px 与「开奖大厅 / 走势图」
+       文案行同高，长文案会与三角重叠，使最后两个磁贴比直显 8 项拥挤、对齐不齐。 */
+    top: 10px;
+    right: 10px;
+    display: block !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-left: 4px solid transparent !important;
+    border-right: 4px solid transparent !important;
+    border-top: 5px solid currentColor !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--fd-accent, #9856d9) !important;
+    opacity: .5;
+    /* 与磁贴图标同款节奏，避免 hover / 展开时箭头突变 */
+    transition: transform .18s ease, opacity .18s ease, color .18s ease;
+    pointer-events: none;
+}
+/* 选中磁贴是主色实心底：箭头翻白，保证对比度 */
+html[data-fd-tpl] body .index-nav li a.active > i.index-nav-caret {
+    color: #fff !important;
+    opacity: .85;
+}
+html[data-fd-tpl] body .index-nav .index-nav-item.is-open .index-nav-caret {
+    transform: rotate(180deg);
+    opacity: .9;
+}
+
+/* 子菜单面板：默认隐藏。
+   需压过首页磁贴栅格（.index-nav ul）与频道页胶囊流（body.fd-mode-page .index-nav ul），
+   故统一用 !important 复位 display / 栅格 / 浮动等布局属性。 */
+html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub,
+html[data-fd-tpl] body.fd-mode-page .index-nav .index-nav-sub,
+html[data-fd-tpl] body .index-nav .index-nav-sub {
+    display: none !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: initial !important;
+    flex-wrap: nowrap !important;
+    float: none !important;
+    gap: 0 !important;
+    margin: 0;
+    padding: 6px;
+    /* 【2026-11-17d】全局 reset 只重置 margin/padding，未设 border-box；
+       面板显式声明后 min-width 才包含内边距，不再比声明值宽出 12px。 */
+    box-sizing: border-box;
+    list-style: none;
+    text-align: left;
+}
+html[data-fd-tpl] body .index-nav .index-nav-sub li {
+    float: none !important;
+    width: auto !important;
+    margin: 0;
+    text-align: left;
+}
+/* 子菜单链接：横向排布（父级磁贴是纵向布局，子项改为行内） */
+html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub li a,
+html[data-fd-tpl] body.fd-mode-page .index-nav .index-nav-sub li a,
+html[data-fd-tpl] body .index-nav .index-nav-sub li a {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px;
+    width: 100%;
+    height: auto !important;
+    /* 【2026-11-17d 关键修复】默认 content-box 下 width:100% 再叠加左右 padding
+       20px + 边框 2px 会溢出父级 22px，表现为悬停高亮框超出下拉菜单右缘。 */
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--fd-card-radius, 12px) - 3px);
+    background: transparent !important;
+    color: var(--fd-text, #333);
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    /* 【2026-11-17c】显式声明过渡：不再依赖祖先 .index-nav li a 规则，
+       保证各浏览器下背景 / 文字 / 边框的进入与退出都平滑一致。 */
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+/* 悬停：文字色加 !important，防止被下方 .active 规则反压导致反馈不一致 */
+html[data-fd-tpl] body .index-nav .index-nav-sub li a:hover {
+    background: var(--fd-accent-soft, #f3ecff) !important;
+    color: var(--fd-accent-ink, #6b3fb5) !important;
+    border-color: var(--fd-accent-soft, #f3ecff) !important;
+    outline: none;
+}
+/* 键盘聚焦：保留可见焦点环（原合并规则里的 outline:none 会让键盘用户失去反馈） */
+html[data-fd-tpl] body .index-nav .index-nav-sub li a:focus-visible {
+    background: var(--fd-accent-soft, #f3ecff) !important;
+    color: var(--fd-accent-ink, #6b3fb5) !important;
+    border-color: var(--fd-accent, #9856d9) !important;
+    outline: 2px solid var(--fd-accent, #9856d9);
+    /* 焦点环内缩绘制，避免 2px 描边 + 外偏移溢出面板边界 */
+    outline-offset: -2px;
+}
+html[data-fd-tpl] body .index-nav .index-nav-sub li a.active {
+    color: var(--fd-accent, #9856d9) !important;
+    font-weight: 600;
+}
+/* 当前栏目 + 悬停：翻为实心主色 + 白字，层级清晰且不与普通项混淆 */
+html[data-fd-tpl] body .index-nav .index-nav-sub li a.active:hover,
+html[data-fd-tpl] body .index-nav .index-nav-sub li a.active:focus-visible {
+    background: var(--fd-accent, #9856d9) !important;
+    color: #fff !important;
+    border-color: var(--fd-accent, #9856d9) !important;
+}
+
+/* 桌面端：悬停 / 聚焦 / 展开态显示下拉面板 */
+@media (min-width: 768px) {
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-sub,
+    html[data-fd-tpl] body.fd-mode-page .index-nav .index-nav-sub,
+    html[data-fd-tpl] body .index-nav .index-nav-sub {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 80;
+        min-width: 156px;
+        background: var(--fd-surface, #fff);
+        border: 1px solid var(--fd-border, #e6e6ef);
+        border-radius: var(--fd-card-radius, 12px);
+        box-shadow: 0 6px 20px rgba(80, 40, 120, .12);
+    }
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:hover .index-nav-sub,
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:focus-within .index-nav-sub,
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group.is-open .index-nav-sub {
+        display: block !important;
+    }
+    /* 【2026-11-17c】4px 间隙桥接：面板 top 为 100%+4px，鼠标跨越该空隙会短暂
+       脱离父级 :hover 导致面板闪退（Chrome/Firefox/Safari/Edge 均有此行为）。
+       用透明伪元素填补空隙，使悬停状态连续；z-index 低于面板，不遮挡内容。 */
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 6px;
+        display: block;
+        z-index: 1;
+    }
+    /* 父级磁贴悬停 / 键盘聚焦：箭头同步翻转，与面板展开反馈保持一致 */
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:hover > a > i.index-nav-caret,
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:focus-within > a > i.index-nav-caret {
+        transform: rotate(180deg);
+        opacity: .9;
+    }
+}
+
+/* 移动端：点击父级磁贴手风琴展开，展开时磁贴横跨整行 */
+@media (max-width: 767px) {
+    html[data-fd-tpl] body.fd-mode-index .index-nav .index-nav-item.is-group.is-open,
+    html[data-fd-tpl] body.fd-mode-page .index-nav .index-nav-item.is-group.is-open {
+        grid-column: 1 / -1;
+    }
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group.is-open .index-nav-sub {
+        display: block !important;
+        position: static;
+        transform: none;
+        width: 100%;
+        background: var(--fd-accent-soft, #f7f3ff);
+        border: 1px solid var(--fd-border, #e6e6ef);
+        border-radius: calc(var(--fd-card-radius, 12px) - 2px);
+        margin-top: 6px;
+    }
+    html[data-fd-tpl] body .index-nav .index-nav-sub li a {
+        white-space: normal;
+    }
+}
+
+/* ═══ ② 全站底部快捷菜单 ═══ */
+.fd-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background: var(--fd-surface, #fff);
+    border-top: 1px solid var(--fd-border, #e6e6ef);
+    box-shadow: 0 -2px 12px rgba(80, 40, 120, .08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.fd-bottom-nav ul {
+    display: flex;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fd-bottom-nav li {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.fd-bottom-nav li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 2px 6px;
+    color: var(--fd-text, #333);
+    font-size: 12px;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+.fd-bottom-nav li a i {
+    font-size: 20px;
+    line-height: 1;
+    color: var(--fd-muted, #999);
+    transition: color .18s ease, transform .18s ease;
+}
+.fd-bottom-nav li a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fd-bottom-nav li a:hover {
+    color: var(--fd-accent, #9856d9);
+}
+.fd-bottom-nav li a:hover i {
+    color: var(--fd-accent, #9856d9);
+    transform: translateY(-1px);
+}
+.fd-bottom-nav li a:focus-visible {
+    outline: 2px solid var(--fd-accent, #9856d9);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+.fd-bottom-nav li a.is-on {
+    color: var(--fd-accent, #9856d9);
+    font-weight: 600;
+}
+.fd-bottom-nav li a.is-on i {
+    color: var(--fd-accent, #9856d9);
+}
+
+/* 桌面端：底部 dock 居中限宽，视觉与内容栅格一致 */
+@media (min-width: 1024px) {
+    .fd-bottom-nav ul {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+}
+
+/* 固定底栏留白：避免遮挡页脚版权与正文末行 */
+body {
+    padding-bottom: 62px;
+}
+@media (min-width: 1024px) {
+    body {
+        padding-bottom: 58px;
+    }
+}
+
+/* 减少动效偏好：关闭底部菜单与导航下拉的位移动画 */
+@media (prefers-reduced-motion: reduce) {
+    .fd-bottom-nav li a,
+    .fd-bottom-nav li a i {
+        transition: none;
+    }
+    .fd-bottom-nav li a:hover i {
+        transform: none;
+    }
+    /* 导航下拉：关闭新增过渡与箭头翻转，仅保留静态高亮反馈 */
+    html[data-fd-tpl] body .index-nav .index-nav-sub li a,
+    html[data-fd-tpl] body .index-nav li a > i.index-nav-caret {
+        transition: none !important;
+    }
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:hover > a > i.index-nav-caret,
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-group:focus-within > a > i.index-nav-caret,
+    html[data-fd-tpl] body .index-nav .index-nav-item.is-open .index-nav-caret {
+        transform: none;
+    }
+}

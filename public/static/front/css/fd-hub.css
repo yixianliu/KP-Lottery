@@ -1,0 +1,317 @@
+/* ============================================================
+   fd-hub.css | 2026-11-26a
+   ------------------------------------------------------------
+   ① 全彩种走势 / 工具总览独立页（PC 桌面，手机站由 fd-mobile.css 接管）
+   ② PC 自适应中的「手机端」同步层：仅 @media (max-width:767px)
+      与独立移动站保持一致（栏目抽屉分组网格 / 大标题下线 / 翻页卡片）。
+   PC 桌面端（≥768px）除新增总览页本身外零改动。
+   ============================================================ */
+
+/* ---------- 1. PC 全彩种总览页 ---------- */
+.fd-hub-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin: 18px auto 28px;
+    padding: 0 16px;
+}
+.fd-hub-hero {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 24px 26px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e02642 0%, #b80d26 100%);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(150, 12, 34, .18);
+}
+.fd-hub-hero::after {
+    position: absolute;
+    top: -46px;
+    right: -30px;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    content: "";
+}
+.fd-hub-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    opacity: .72;
+}
+.fd-hub-hero h1 { margin: 6px 0 4px; font-size: 28px; font-weight: 800; letter-spacing: .5px; }
+.fd-hub-hero p { margin: 0; font-size: 13px; line-height: 1.7; opacity: .92; }
+.fd-hub-card {
+    margin-bottom: 14px;
+    padding: 18px 20px;
+    border: 1px solid #eceef1;
+    border-radius: 12px;
+    background: #fff;
+}
+.fd-hub-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.fd-hub-ordinal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #fff0f2;
+    color: #c8102e;
+    font-size: 13px;
+    font-weight: 800;
+}
+.fd-hub-card-head h2 { flex: 1 1 auto; margin: 0; font-size: 18px; font-weight: 700; }
+.fd-hub-card-head h2 a { color: #1f2329; text-decoration: none; }
+.fd-hub-count { flex: none; color: #a0a4ac; font-size: 12px; }
+.fd-hub-entry {
+    flex: none;
+    padding: 6px 12px;
+    border: 1px solid #f3c9d0;
+    border-radius: 999px;
+    color: #c8102e;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.fd-hub-entry .iconfont { margin-left: 3px; font-size: 10px; }
+.fd-hub-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fd-hub-tags span { padding: 3px 9px; border-radius: 5px; background: #f5f7fa; color: #8a9099; font-size: 11px; }
+.fd-hub-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+.fd-hub-links a {
+    display: block;
+    min-width: 0;
+    padding: 9px 11px;
+    overflow: hidden;
+    border: 1px solid #e9eaed;
+    border-radius: 7px;
+    color: #4a4f58;
+    font-size: 13px;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+.fd-hub-links a:hover { border-color: #f3c9d0; background: #fff8f9; color: #c8102e; }
+.fd-hub-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.fd-hub-tools a {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 2px 9px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e9eaed;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: border-color .16s ease, background .16s ease;
+}
+.fd-hub-tools a:hover { border-color: #f3c9d0; background: #fff8f9; }
+.fd-hub-tools a .iconfont { grid-row: 1 / 3; align-self: center; color: #c8102e; font-size: 22px; }
+.fd-hub-tools strong { color: #303133; font-size: 14px; }
+.fd-hub-tools small { grid-column: 2; overflow: hidden; color: #a0a4ac; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 2. PC 自适应中的手机端同步层（桌面零影响） ---------- */
+.fd-drawer-mobile-groups,
+.fd-drawer-title-mobile,
+.fd-drawer-close-text,
+.fd-drawer-menu-bars { display: none; }
+@media (max-width: 767px) {
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-panel {
+        top: 0;
+        right: 0;
+        width: min(100vw, 430px);
+        max-height: 100vh;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, .16);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-panel::before { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 16px;
+        border-bottom: 1px solid #dcdfe6;
+        border-radius: 0;
+        background: #fff;
+        color: var(--fd-ref-ink);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-head strong {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-title-desktop { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-title-mobile { display: inline; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-menu-bars {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 14px;
+        height: 11px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-menu-bars i { display: block; height: 2px; border-radius: 1px; background: var(--fd-ref-muted); }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-close {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        width: auto;
+        height: auto;
+        padding: 2px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--fd-ref-muted);
+        font-size: 14px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-close-text { display: inline; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-flat { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mobile-groups {
+        display: block;
+        margin: 0;
+        padding: 2px 16px 26px;
+        border-radius: 0;
+        background: #fff;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-mgroup { padding: 14px 0 13px; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-mgroup-head {
+        margin-bottom: 11px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e4e6eb;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-mgroup-head h3 {
+        margin: 0;
+        color: var(--fd-ref-ink);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-drawer-mgroup-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mgroup-grid a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 36px;
+        padding: 5px 4px;
+        overflow: hidden;
+        border: 1px solid #dcdfe6;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--fd-ref-muted);
+        font-size: 13px;
+        line-height: 1.25;
+        text-align: center;
+        text-decoration: none;
+    }
+    /* 覆写 fd-pc-small 的「最后一项无下边框」，保证工具按钮四边完整 */
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mgroup-grid a {
+        border-bottom: 1px solid #dcdfe6;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mgroup-grid a.is-on {
+        border-color: var(--fd-ref-line);
+        background: var(--fd-ref-soft);
+        color: var(--fd-ref-primary);
+        font-weight: 600;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mgroup-grid a.is-new::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        border-top: 18px solid #2fb578;
+        border-left: 18px solid transparent;
+        content: "";
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) .fd-nav-drawer-list .fd-drawer-mgroup-grid a.is-new::after {
+        position: absolute;
+        top: 1px;
+        right: 1px;
+        color: #fff;
+        content: attr(data-badge);
+        font-size: 8px;
+        line-height: 1;
+    }
+
+    /* 大栏目大标题在手机宽度下线，子栏目自身即板块头部 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="channel:"] body.fd-mode-page .fd-page .fd-portal-title { display: none; }
+
+    /* 文章翻页：与独立移动站同款双卡，保持 PC 桌面 DOM/样式不变 */
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 66px;
+        padding: 9px 11px;
+        border: 1px solid #eceef1;
+        border-left: 3px solid #c8102e;
+        border-radius: 9px;
+        background: linear-gradient(180deg, #fff, #fafbfc);
+        color: #303133;
+        font-size: 13px;
+        text-decoration: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a:last-child {
+        border-left: 1px solid #eceef1;
+        border-right: 3px solid #c8102e;
+        align-items: flex-end;
+        text-align: right;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a::before,
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a::after { display: none; }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a .article-nav-label {
+        color: #c8102e;
+        font-size: 11px;
+        font-weight: 700;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile]) body .fd-page .article-next-prev a .article-nav-title {
+        display: -webkit-box;
+        width: 100%;
+        overflow: hidden;
+        color: #303133;
+        white-space: normal;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    /* 总览页在窄屏收敛为单列 */
+    .fd-hub-page { margin: 12px auto 22px; padding: 0 12px; }
+    .fd-hub-hero { padding: 18px 16px; }
+    .fd-hub-hero h1 { font-size: 22px; }
+    .fd-hub-card { padding: 14px; }
+    .fd-hub-card-head { flex-wrap: wrap; }
+    /* 手机宽度与独立移动站一致：走势总览不展示灰底分组标签 */
+    .fd-hub-trend .fd-hub-tags { display: none; }
+    /* 工具列表图标兜底，与独立移动站使用同一套既有字形 */
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-tool::before { content: "\e603"; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-select::before { content: "\e644"; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-calc::before { content: "\e65f"; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-chart::before { content: "\e601"; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-date::before { content: "\e62f"; }
+    html[data-fd-tpl]:not([data-fd-mobile]) .iconfont.icon-list::before { content: "\e73d"; }
+    .fd-hub-tools { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fd-hub-links a, .fd-hub-tools a { transition: none; }
+}

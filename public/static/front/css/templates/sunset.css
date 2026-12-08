@@ -1,0 +1,12 @@
+/* ==========================================================================
+ | 福多多独立模板 · 暖阳橙 (sunset)
+ | 独立入口：基础层 ../fd-template.css + 本方案专属扩展。
+ | ========================================================================== */
+@import url('../fd-template.css');
+
+/* 暖色微投影让活动期内容板块更有温度 */
+html[data-fd-tpl='sunset'] .list-box,
+html[data-fd-tpl='sunset'] .tools-card,
+html[data-fd-tpl='sunset'] .fd-member-card {
+    box-shadow: 0 2px 10px rgb(226 118 27 / 9%);
+}

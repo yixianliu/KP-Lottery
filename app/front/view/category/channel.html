@@ -1,0 +1,91 @@
+<div class="fd-channel-portal">
+    <!-- 对标 cz89.com/3d 的频道抬头：左侧彩种名 + 右侧一行「｜」分隔的快捷入口 -->
+    <div class="fd-portal-heading">
+        <h1 class="fd-portal-title">{$lottery.name}</h1>
+        <div class="fd-portal-quick">
+            {volist name="boardTags" id="bt"}<a href="{$bt.url}" target="_self"{if condition="!empty($bt['on']) && $bt['on']"} class="is-on"{/if}>{$bt.name}</a>{/volist}
+        </div>
+    </div>
+
+    <div class="fd-portal-body{if condition="$portalLayout eq 'split'"} fd-portal-body-split{/if}">
+    <!-- 一行三列：开奖结果 / 热门专栏 / 走势图 / 工具；分栏版左侧追加「技巧」卡片 -->
+    <div class="fd-portal-top">
+        <div class="list-box fd-portal-draw">
+            <div class="list-box-title">
+                <span><i class="iconfont icon-update"></i>{notempty name="portalDraw.issue"}{$portalDraw.issue}期{/notempty}开奖结果</span>
+                <a class="fd-portal-more" href="{$portalDraw.url}" target="_self">详情&gt;&gt;</a>
+            </div>
+            {notempty name="portalDraw.balls"}
+            <div class="fd-portal-balls">
+                {volist name="portalDraw.balls" id="ball"}<span class="lip-ball {$ball.class}">{$ball.number}</span>{/volist}
+            </div>
+            {else /}
+            <div class="fd-portal-empty">暂无开奖数据</div>
+            {/notempty}
+            <ul class="fd-portal-meta">
+                {notempty name="portalDraw.date"}<li><span>开奖日期</span><b>{$portalDraw.date}</b></li>{/notempty}
+                {notempty name="portalDraw.kaiji_balls"}<li><span>开机号</span><span class="fd-machine-balls">{volist name="portalDraw.kaiji_balls" id="kb" key="kk"}<i class="fd-machine-ball {if condition="$kk gt 5"}is-blue{/if}">{$kb}</i>{/volist}</span></li>{/notempty}
+                {notempty name="portalDraw.trial_balls"}<li><span>试机号</span><span class="fd-machine-balls">{volist name="portalDraw.trial_balls" id="tb" key="tk"}<i class="fd-machine-ball {if condition="$tk gt 5"}is-blue{/if}">{$tb}</i>{/volist}</span></li>{/notempty}
+            </ul>
+        </div>
+        <div class="list-box fd-portal-tags">
+            <div class="list-box-title"><span>{$lottery.name}热门专栏</span></div>
+            <ul class="fd-portal-taglist">
+                {volist name="boardTags" id="bt"}<li><a href="{$bt.url}" target="_self"{if condition="!empty($bt['on']) && $bt['on']"} class="is-on"{/if}>{$bt.name}</a></li>{/volist}
+            </ul>
+        </div>
+        <div class="list-box fd-portal-tools">
+            <div class="list-box-title"><span>走势图 / 工具</span></div>
+            <ul class="fd-portal-toollist">
+                {volist name="portalTools" id="pt"}<li><a href="{$pt.url}" target="_self">{$pt.name}</a></li>{/volist}
+            </ul>
+        </div>
+        {notempty name="portalSkill"}
+        <div class="list-box fd-portal-skill">
+            <div class="list-box-title">
+                <span><a href="{$portalSkill.url}" target="_self">{$portalSkill.title}</a></span>
+                <a class="fd-portal-more" href="{$portalSkill.more}" target="_self">更多&gt;&gt;</a>
+            </div>
+            <ul class="list-box-ul">
+                {empty name="portalSkill.items"}
+                <li class="fd-portal-skill-empty">暂无内容</li>
+                {else /}
+                {volist name="portalSkill.items" id="si"}<li><a href="{$si.url}" target="_self">{$si.title}</a></li>{/volist}
+                {/empty}
+            </ul>
+        </div>
+        {/notempty}
+    </div>
+
+
+    <!-- 其他子栏目同样一行三列 -->
+    <div class="fd-box-grid">
+        {volist name="boxes" id="box"}
+        {if condition="$portalLayout eq 'split' && !empty($box['role']) && $box['role'] eq 'skill'"}
+        {else /}
+        <div class="list-box fd-portal-box{if condition="!empty($box['role']) && $box['role'] eq 'predict'"} fd-portal-predict{/if}">
+            <div class="list-box-title">
+                <span><a href="{$box.url}" target="_self">{$box.title}</a></span>
+                <a class="fd-portal-more" href="{$box.more}" target="_self">更多&gt;&gt;</a>
+            </div>
+            <ul class="list-box-ul">
+                {volist name="box.items" id="vo"}<li><a href="{$vo.url}" target="_self">{$vo.title}</a></li>{/volist}
+            </ul>
+        </div>
+        {/if}
+        {/volist}
+        <!-- 2026-11-25 排版调整：频道页「热点阅读」板块暂时下线，整块以 HTML 注释保留。
+             后期恢复：删除紧随其后的注释起始符与本节末尾的注释结束符即可，模板标签与取数逻辑无需改动。 -->
+        <!--
+        <div class="list-box fd-portal-box fd-portal-hot">
+            <div class="list-box-title"><span>热点阅读</span></div>
+            <ul class="click-ul">
+                {volist name="hotReads" id="hr" key="hrIdx"}
+                <li><em>{$hrIdx}</em><a href="{$hr.url}" target="_self">{$hr.title}</a></li>
+                {/volist}
+            </ul>
+        </div>
+        -->
+    </div>
+    </div>
+</div>

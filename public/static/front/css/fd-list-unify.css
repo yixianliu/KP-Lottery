@@ -1,0 +1,288 @@
+/* ============================================================
+   福多多前台 · PC 文章列表风格统一收口层 fd-list-unify.css | 2026-11-26b
+   ------------------------------------------------------------
+   目标：小栏目文章列表页（data-page-key^="category:"）的文章列表
+   与七星彩频道页（qxc.html 等 data-page-key^="channel:"）的门户
+   文章列表使用同一套视觉语言，逐条对齐 fd-channel-portal.css §3/§4/§8：
+
+     · 卡片：var(--fd-ref-line) 细边 + 6px 圆角 + 品牌淡投影；
+     · 标题条：var(--fd-ref-soft) 浅色底 + 左侧 3px 品牌竖条 + 36px 行高；
+     · 列表项：30px 单行、13px 常规字重、虚线分隔、品牌色 hover；
+     · 双列：24px 中缝，奇项右竖线 / 偶项左内边距（与频道预测栏同构）；
+     · 2026-11-26b：右侧补充语义化发布时间（复用 format().date），
+       与「热点关注」板块之间补足 20px 呼吸间距。
+
+   【铁律】
+   1. 只作用于 PC 骨架：html[data-fd-tpl]:not([data-fd-mobile]) 且
+      @media (min-width:768px)；独立移动站 /m 不加载本文件，窄屏视口
+      继续走既有样式，手机端零改动。
+   2. 不动 JS / 业务逻辑；模板只新增语义化 <time> 节点（移动站使用独立
+      模板，不受影响）；颜色与圆角全部复用频道页同源的 --fd-ref-* 令牌。
+   3. 不污染频道页、搜索页、首页、详情页：仅 [data-page-key^="category:"]。
+   4. 加载顺序：header.html 中置于 fd-hub.css 之后（最后一层），
+      选择器特异性亦高于 fd-article.css / fd-pc-small.css，双重保证胜出。
+   ============================================================ */
+/* 默认不展示：标签页等复用 category/list.html 的场景保持原样，仅 PC 栏目页开启 */
+.fd-list-date { display: none; }
+
+/* 左下角技巧 + 热点关注：窄屏先上下堆叠，PC 端由 @media 切为左右两栏 */
+.fd-list-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+.fd-list-bottom-grid .fd-list-skill {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 12px 10px;
+    border: 1px solid var(--fd-ref-line, #f3c9d0);
+    border-radius: 6px;
+    background: var(--fd-surface, #fff);
+    box-shadow: 0 1px 4px rgba(200, 16, 46, .05);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-title {
+    float: none;
+    height: 36px;
+    margin: 0 -12px 6px;
+    padding: 0 10px;
+    border: 0;
+    border-bottom: 1px solid var(--fd-ref-line, #f3c9d0);
+    border-left: 3px solid var(--fd-ref-primary, #c8102e);
+    background: var(--fd-ref-soft, #fff0f2);
+    line-height: 36px;
+    box-sizing: border-box;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-title span {
+    float: none;
+    color: var(--fd-ref-ink, #333);
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 0;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-title span a {
+    color: inherit;
+    text-decoration: none;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-title span i {
+    color: var(--fd-ref-primary, #c8102e);
+    font-size: 14px;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-ul li {
+    height: 30px;
+    line-height: 30px;
+    overflow: hidden;
+    border-bottom: 1px dashed var(--fd-ref-line, #f3c9d0);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-ul li:last-child { border-bottom: 0; }
+.fd-list-bottom-grid .fd-list-skill .list-box-ul li a {
+    display: block;
+    color: var(--fd-ref-ink, #333);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.fd-list-bottom-grid .fd-list-skill .list-box-ul li a:hover { color: var(--fd-ref-primary, #c8102e); }
+.fd-list-bottom-grid .fd-list-skill .list-box-ul li.fd-list-skill-empty {
+    color: var(--fd-ref-muted, #a0a4ac);
+    font-size: 13px;
+}
+
+@media (min-width: 768px) {
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news {
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-radius: 6px;
+        background: var(--fd-surface, #fff);
+        box-shadow: 0 1px 4px rgba(200, 16, 46, .05);
+    }
+
+    /* 标题条：与频道 .fd-channel-portal .list-box-title 同构 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        height: 36px;
+        margin: 0;
+        padding: 0 10px;
+        border: 0;
+        border-bottom: 1px solid var(--fd-ref-line, #f3c9d0);
+        border-left: 3px solid var(--fd-ref-primary, #c8102e);
+        background: var(--fd-ref-soft, #fff0f2);
+        line-height: 36px;
+        box-sizing: border-box;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: var(--fd-ref-ink, #333);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 36px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title > span::before {
+        display: none;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title > span a {
+        color: inherit;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-box-title > span i.iconfont {
+        color: var(--fd-ref-primary, #c8102e);
+    }
+
+    /* 列表容器：与频道预测栏一致的两列栅格 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 0;
+        align-items: start;
+        margin: 0;
+        padding: 6px 10px 10px;
+        background: transparent;
+        list-style: none;
+    }
+
+    /* 列表项：30px 单行 + 虚线分隔；标题左自适应、发布时间右对齐 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: relative;
+        float: none;
+        min-width: 0;
+        width: auto;
+        height: 30px;
+        min-height: 30px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: none;
+        border: 0;
+        border-bottom: 1px dashed var(--fd-ref-line, #f3c9d0);
+        border-radius: 0;
+        line-height: 30px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:last-child,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:hover {
+        border-bottom-color: var(--fd-ref-line, #f3c9d0);
+        background: none;
+    }
+
+    /* 中缝：与频道预测栏完全相同的 16px / 8px 留白与竖线 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:nth-child(odd) {
+        padding-right: 16px;
+        border-right: 1px solid var(--fd-ref-line, #f3c9d0);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li:nth-child(even) {
+        padding-left: 8px;
+    }
+
+    /* 链接：单行省略 + 品牌色 hover（频道页同款排版口径），为右侧时间让出宽度 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a {
+        display: block;
+        flex: 1 1 auto;
+        float: none;
+        min-width: 0;
+        width: auto;
+        max-width: none;
+        height: 30px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        color: var(--fd-ref-ink, #333);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 30px;
+        text-decoration: none;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .item,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .item h2 {
+        display: block;
+        float: none;
+        width: 100%;
+        max-width: none;
+        height: 30px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        color: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: 30px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    /* 发布时间：与频道页日期同口径（11px 弱色、定宽靠右），语义节点 datetime 保留完整时间 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li .fd-list-date {
+        display: block;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        color: var(--fd-ref-muted, #a0a4ac);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        line-height: 30px;
+        opacity: .8;
+        white-space: nowrap;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a:visited,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a:visited .item h2 {
+        color: var(--fd-ref-ink, #333);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a:hover,
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .list-news .list-news-ul li a:hover .item h2 {
+        color: var(--fd-ref-primary, #c8102e);
+    }
+
+    /* 「热点关注」与上方列表卡片之间补足呼吸间距（PC 栏目页专属，手机端独立模板不受影响） */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-cz89-hot {
+        margin-top: 20px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-list-bottom-grid {
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+        margin-top: 0;
+    }
+    /* 2026-11-28：3D / 排列三 / 双色球没有技巧卡片，热点关注必须独占整行，
+       否则会被塞进 310px 窄列，七列链接被压成 44px 并出现大片空白。 */
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-list-bottom-grid--single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-list-bottom-grid .fd-list-skill {
+        margin-top: 20px;
+    }
+    html[data-fd-tpl]:not([data-fd-mobile])[data-page-key^="category:"] body.fd-mode-page .fd-page .fd-list-bottom-grid .fd-cz89-hot {
+        min-width: 0;
+        margin-top: 20px;
+    }
+}

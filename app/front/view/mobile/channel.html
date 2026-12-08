@@ -1,0 +1,17 @@
+<!-- 2026-11-26：大栏目大标题下线，子栏目各自成为独立板块 -->
+<div class="m-channel">
+    {volist name="boxes" id="box"}
+    <section class="m-channel-plate" aria-labelledby="plate-{$box.title}">
+        <div class="m-channel-plate-head">
+            <h2 id="plate-{$box.title}"><span class="m-channel-plate-mark" aria-hidden="true"></span><a href="{$box.url}" target="_self">{$box.title}</a></h2>
+            <a class="m-channel-plate-more" href="{$box.url}" target="_self">全部<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+        </div>
+        <ul class="m-list m-channel-list">
+            {volist name="box.items" id="vo" key="vi"}
+            <li class="{if condition="$vi eq 1"}is-lead{/if}"><a href="{$vo.url}" target="_self">{$vo.title}</a><time>{$vo.date}</time></li>
+            {/volist}
+        </ul>
+    </section>
+    {/volist}
+    {empty name="boxes"}<p class="m-empty">该频道暂无内容</p>{/empty}
+</div>

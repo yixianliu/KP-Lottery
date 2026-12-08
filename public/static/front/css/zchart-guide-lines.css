@@ -1,0 +1,1020 @@
+/* ==========================================================================
+   走势图表格加粗灰色辅助线（每格底线 + 每 5 条数据横线 + 分区/右边界竖线，字段标题不加横线）· 2026-11-26a
+   --------------------------------------------------------------------------
+   面向频道页 → 走势图列表 → 号码分布（及同构分布图）详情页的表格：
+   ① 每 5 条数字数据行之间加一条 2px 灰色横线（第 6 / 11 / 16 … 行顶部），
+      **字段标题行（分组行 / 列标签行）不加横线**，严格保持对标站表头口径；
+      3D 号码分布（hmfb）与分布图（tu-fb）按前台显式口径收为 1px 深灰（§8）；
+        3D 号码分布（hmfb）的数据格底边保留 1px 细线（方块格下沿可见），
+        不再画顶部细线；加粗横线只认 JS 按「可见数据行」打标的那一条，
+        CSS :nth-child 会把隐藏行 / 表头计入分组，在首行顶边多画一条，已对本页关闭；
+     ② 每个字段分区（号码分布 / 百位 / 十位 / 个位 / 类型 / 形态）的起始列
+        加一条 2px 灰色竖线，贯穿字段标题（两行表头）与全部数字数据行；
+        hmfb 号码分布 / 百 / 十 / 个位的分区首列曾被命中球清零规则吃掉竖线，
+        按 pl3 同款口径在 tbody 重新接管，即各数字分区右缘都有加粗灰线；
+        另在数据区最右侧补一条 2px 灰色竖线，自表头下方贯穿数据区与表尾。
+
+   【实现约束】
+   · 本层由 Trend::chart 的 extraCss 在**所有复刻层之后**加载，故同特异性时
+     本层胜出；不再与 zchart.css / zchart-3d-*-ref.css 做特异性博弈。
+   · 单元格普遍存在 `border:none !important` 与 `background:<色> !important`
+     简写，横线改用 td::after 独立绘制，竖线沿用既有 ::before 通道，
+     均不修改单元格底色、阴影、行高，隔行条纹与命中球完全不受影响。
+   · 横线 z-index 固定为 1，严格低于 SVG 折线层（.zc-line-layer / .trend-lines
+     均为 z-index 2）与命中圆球（z-index 3），加粗后仍不遮挡折线。
+   · 灰色取项目灰阶令牌 --st-line-color（复刻层为 #bbb），兜底 #999 略加深，
+     保证在 #fff / #f9f9f9 隔行底色上都能清晰辨识；不参与动效降级。
+   ========================================================================== */
+
+.zc-page,
+.zoushi-chart-page {
+    --zc-guide-hline: var(--st-line-color, #999);
+    --zc-guide-vline: var(--st-line-color, #999);
+}
+
+/* ── 1. 数据格定位上下文：只为非固定列补 position:relative ──
+   固定列本身是 sticky（本身就是定位元素），不能被 relative 覆盖，
+   否则 left 偏移会从「粘滞阈值」退化为「相对位移」导致列重叠。 */
+.zc-page table td:not(.zc-sticky):not([class*="sticky-col"]),
+.zoushi-chart-page table td:not(.zc-sticky):not([class*="sticky-col"]) {
+    position: relative;
+}
+
+/* ── 2. 每 5 条数字数据一条加粗灰色横线 ──
+   :nth-child(5n+1):not(:first-child) → 第 6 / 11 / 16 … 行顶部画线，
+   即「第 1-5 行、第 6-10 行 …」每组之间恰好一条分隔线；仅命中 tbody 数据行，
+   字段标题行（thead th）不会命中。::after 贴在格子顶边，左到右铺满，
+   连续单元格拼成 2px 整行横线。z-index:1 保证其在 SVG 折线层（z-index:2）之下。 */
+.zc-page table tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page table tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zoushi-chart-page table tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+/* JS 按期数窗口/筛选后的「可见行」重标：隐藏行不参与计数，横线间距恒定 */
+.zc-page table tbody tr.zc-guide-split > td::after,
+.zoushi-chart-page table tbody tr.zc-guide-split > td::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--zc-guide-hline);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ── 3. 字段标题不加横线 ──
+   公共层 zchart.css 给 .zc-th-group th 设了 2px 紫色 border-bottom；
+   对标站 hmfb 表头只有 0.5px inset 网格阴影，没有额外横线，
+   这里显式清零（含两行表头与对标站复刻页），不影响 tbody 数据格。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist thead tr.zc-th-group th,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist thead tr.zc-th-digit th,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field thead tr.zc-th-group th,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field thead tr.zc-th-digit th,
+.zoushi-chart-page table[data-zoushi-chart-table] thead tr.group-row th,
+.zoushi-chart-page table[data-zoushi-chart-table] thead tr.col-label-row th {
+    border-bottom: 0 !important;
+}
+
+/* ── 4. 字段分区加粗灰色竖线（贯穿表头 + 数据） ──
+   覆盖三套既有分区标记：
+     · 3D 号码分布 hmfb：st-zone-start（两行表头 th / 数据 td，六分区齐全）
+     · 字段契约页 tu-fb / dlt 等：zc-cell--section-start / l-line
+     · 对标站复刻页（ssq / kl8 / p3 …）：zc-cell--section-start
+   每条竖线由分区首列的 ::before 绘制，左起号码分布、右至形态共 6 条，
+   逐行拼接即贯穿整个表格的字段标题与数字数据区。 */
+.zc-page[data-code][data-chart] .zc-table td.st-zone-start::before,
+.zc-page[data-code][data-chart] .zc-table th.st-zone-start::before,
+.zc-page[data-code][data-chart] .zc-table td.zc-cell--section-start::before,
+.zc-page[data-code][data-chart] .zc-table td.l-line::before,
+.zc-page table[data-zoushi-chart-table] td.zc-cell--section-start::before,
+.zoushi-chart-page table[data-zoushi-chart-table] td.zc-cell--section-start::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--zc-guide-vline);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 3D hmfb 复刻层把 `.zc-cell:not(.is-hit)::before` 全局置为 content:none!important，
+   会吃掉号码分布 / 百 / 十 / 个位分区首列的竖线（类型 / 形态是 .zc-cat 不受影响）。
+   按 pl3 复刻层同款口径在 tbody 重新接管 ::before：分区首列左缘的 2px 灰线
+   正是上一分区数字数据的右缘，因此四个数字分区右缘均有加粗灰线。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody td.zc-cell.st-zone-start::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--zc-guide-vline);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 表头是纵向粘滞层：分区 th 上的竖线不能把 sticky 降级成 relative，
+   否则滚动时字段标题跟页面滚走，竖线也随之断开。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist thead th.st-zone-start {
+    position: sticky !important;
+}
+
+/* 公共层给字段契约页分区首列留了 2px 紫色 border-left（!important），
+   与本层灰色竖线并存会形成双线；这里只改颜色，不动宽度与布局。 */
+.zc-page[data-code][data-chart] .zc-table tbody td.zc-cell--section-start {
+    border-left-color: var(--zc-guide-vline) !important;
+}
+
+/* ── 5. 3D 号码分布：表头分区间分隔线改为 1px 浅灰竖线 ──
+   两行表头（分组行 / 列标签行）的 6 个分区首列均绘制一条 1px 浅灰竖线，
+   与数据区数字列浅灰竖线同色阶（#ccc），不再使用深灰 #666；仍保持 th
+   的 sticky 定位（见下方守卫），不影响表头横向吸附。选择器额外限定
+   .zc-table 以高于 §10 的同等特异性，稳定覆盖后置的 #666 收口规则；
+   仅作用于 3d hmfb 表头，数据区分区线不受影响。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table.zc-table--dist thead th.st-zone-start::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #ccc;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* ── 6. 3D 号码分布：每格底边 1px 细线 + 每 5 行粗线 + 右边界竖线 ──
+   复刻层的 `box-shadow: inset 0 0 0 .5px #e5e5e5` 让数据格四边都有细线；
+   按本页口径重排为：左右两道 0.5px 竖向网格（2026-11-28 调浅为 #f0f0f0，
+   仅改左右网格）、底部 1px 细线保持复刻层同源 #e5e5e5，顶部不画线
+   （表头与每 5 行分组的横线互不干扰）。表头区间竖线、每 5 行横线、
+   表尾网格与隔行底色均不动。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row > td {
+    box-shadow: inset 0.5px 0 0 0 #f0f0f0, inset -0.5px 0 0 0 #f0f0f0, inset 0 -1px 0 0 #e5e5e5 !important;
+}
+
+/* CSS :nth-child 按 tbody 全部行（含期数窗口隐藏的前若干行）计数，首条线会
+   落在当前可见窗口的第 1 行顶边，看起来像把表头算进了分组，后续间距也错位。
+   hmfb 只保留 zchart.js 按可见行打标的 .zc-guide-split，恰好每 5 条数据一条；
+   其它彩种 / 子图表仍照旧用 5n+1 规则，不受本收口影响。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* 数字数据区最右侧的 2px 灰色竖线：从两行表头下方起，逐行贯穿 tbody 数据格
+   与 tfoot 统计格，和六个分区左边界竖线同色同宽。复用 ::before 通道，
+   不与「每 5 行横线」的 td::after 冲突；z-index 4 与分区竖线齐平，
+   仅占末列右缘 2px，pointer-events:none 不拦截点击与悬停。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row > td:last-child::before,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tfoot tr.zc-tfoot-row > td:last-child::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--zc-guide-vline);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* ── 7. 3D 分布图（tu-fb）：清除多余横线，只保留可见行每 5 条一条 ──
+   与 hmfb 同源：公共 :nth-child(5n+1) 把期数窗口隐藏的前若干行也计入分组，
+   在可见区第 4 / 9 / 14 … 行顶边多画一条灰线，与 JS 按可见行打标的
+   .zc-guide-split（第 6 / 11 / 16 … 行）形成两套横线，视觉上像每行都有粗线。
+   本层最后加载且选择器更具体，仅关闭 tu-fb 的 :nth-child 通道；
+   zchart.js 的可见行打标通道保留，故筛选 / 期数切换后仍是每 5 条数据一条。
+   字段标题（两行 th）在 §3 已清零 border-bottom，不参与任何横线绘制。 */
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* ── 8. 3D 号码分布 / 分布图：1px 深灰分组横线 ──
+   前台显式口径：3D hmfb（号码分布）与 3D tu-fb（分布图）在表头下每 5 条可见
+   数字数据行之间画 1px 深灰横线（#666，与表头文字同色阶），只走 JS 可见行
+   打标的 .zc-guide-split 通道；分区竖线与其它彩种的 2px 横线保持对标站口径。
+   本段置于 §7 之后，选择器多带两个属性限定，特异性高于 §2 通用规则。 */
+.zc-page[data-code="3d"][data-chart="hmfb"],
+.zc-page[data-code="3d"][data-chart="tu-fb"] {
+    --zc-guide-hline: #666;
+}
+
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row.zc-guide-split:nth-child(n) > td::after,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody tr.zc-row.zc-guide-split:nth-child(n) > td::after {
+    content: "" !important;
+    display: block !important;
+    height: 1px;
+}
+
+/* ── 9. 3D 分布图 / 号码分布：表头与数据分区竖线统一 1px 深灰 ──
+   前台显式口径：两个页面的字段分区（表头分组行 + 列标签行 + tbody 数据行 +
+   tfoot 统计行）分隔竖线统一收为 1px 深灰 #666，与 §5 表头线、§8 每 5 行
+   横线同色阶；仅作用于 3d hmfb / tu-fb，其它彩种与子图表仍走 §4 的 2px
+   灰线口径。选择器比 §4 多带彩种 / 图表属性且后置，故稳定覆盖 2px/#bbb。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody td.zc-cell.st-zone-start::before,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody td.zc-cat.st-zone-start::before,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tfoot td.st-zone-start::before,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody td.l-line::before,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field tbody td.zc-cell--section-start::before,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field thead th.zc-cell--section-start::before,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table--field tfoot td.zc-cell--section-start::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 数字数据区右边界线同步收为 1px 深灰，与分区竖线同口径。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row > td:last-child::before,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tfoot tr.zc-tfoot-row > td:last-child::before {
+    width: 1px;
+    background: #666;
+}
+
+/* ── 10. 全部 3D 图表：分区竖线与每 5 行横线统一 1px 深灰 ──
+   前台显式口径覆盖福彩3D 模块下所有走势图（hmfb / tu-fb / kjfb /
+   tu-zx|hz|kj|lh / line-hmfb / hzfx / 遗留图）：表头字段间隔与表头下数字
+   数据的间隔竖线、每 5 条可见数字数据的横线，统一 1px 深灰 #666。
+   选择器只多带一个 [data-code="3d"] 限定，特异性不低于 §4/§2 通用规则且
+   最后加载；hmfb / tu-fb 的既有 §5/§8/§9 收口规则特异性更高，保持原样。 */
+.zc-page[data-code="3d"][data-chart] .zc-table thead th.zc-cell--section-start::before,
+.zc-page[data-code="3d"][data-chart] .zc-table thead th.st-zone-start::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tbody td.zc-cell--section-start::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tbody td.l-line::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tbody td.st-zone-start::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tfoot td.zc-cell--section-start::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tfoot td.l-line::before,
+.zc-page[data-code="3d"][data-chart] .zc-table tfoot td.st-zone-start::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 表头两/三行的分区 th 是粘滞层，不能因 ::before 改写降级为 relative。 */
+.zc-page[data-code="3d"] .zc-table thead th.zc-cell--section-start {
+    position: sticky !important;
+}
+
+/* 每 5 条可见数字数据一行横线：JS 可见行打标 + CSS :nth-child 两条通道
+   都收为 1px 深灰；hmfb / tu-fb 已在 §6/§7 关闭 :nth-child 通道。 */
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-guide-split > td::after {
+    content: "" !important;
+    display: block !important;
+    height: 1px;
+    background: #666;
+}
+
+/* ── 11. 百/十/个位数字分区起点竖线 + 遗留 3D 图表线宽收口 · 2026-11-27e ──
+   ① 开奖走势（kjfb）等 3 行表头契约页的字段契约只在「奖号」大区首列打了
+      zc-cell--section-start，十位 / 个位两段数字区的起点没有分区标记，
+      视觉上百十个位之间只有 0.5px 浅色网格。这里用列标签与数据格已有的
+      data-dim/data-value 属性补 1px 深灰竖线；分组标题行补 data-dim 后
+      同样从十位 / 个位起点起线，与列标签行、数据行、表尾纵向对齐。
+      选择器带 :not(.zc-page--legacy) 限定，避免命中遗留图表的同源属性。
+   ② 遗留 3D 图表（zc-page--legacy）的表格无 zc-table 类，§10 的 1px 收口
+      覆盖不到：l-line / r-line 仍是 2px #bbb，每 5 行横线仍是 2px。
+      本段在同一辅助线层内按遗留 DOM 结构补齐 1px / #666；竖线带
+      :not(.hide-lines) 守卫，保留「显示分区线」开关的隐藏能力。 */
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table thead th.zc-th-subgroup[data-dim="shi"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table thead th.zc-th-subgroup[data-dim="ge"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table thead th[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table thead th[data-dim="ge"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table tbody td[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table tbody td[data-dim="ge"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table tfoot th[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not(.zc-page--legacy) .zc-table tfoot th[data-dim="ge"][data-value="0"]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.l-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.l-line::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.r-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.r-line::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-guide-split > td::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: #666;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ── 12. 3D 全部子版块兜底：StatTable 与 zc-table 两套 DOM 统一 1px 灰线 ──
+   前台口径是「福彩3D 板块下所有表格图表」：既有 zc-table（标准/字段契约页），
+   也有 table[data-zoushi-chart-table]（遗留 StatTable 页）。§10/§11 已分别覆盖，
+   这里再按 [data-code="3d"] 做一次同构兜底，避免个别子模块模板切换 DOM 后漏线。 */
+.zc-page[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.l-line::before,
+.zc-page[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.l-line::before,
+.zc-page[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.r-line::before,
+.zc-page[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.r-line::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    background: #666;
+    pointer-events: none;
+    z-index: 4;
+}
+.zc-page[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-guide-split > td::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: #666;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ── 13. 命中格圆球残样式清零：修复百/十/个位「0」左侧白色小块 · 2026-11-27j ──
+   zchart.css 的 .zc-cell.is-hit::before 是旧版圆球皮肤，带
+   transform: translate(-50%,-50%)、border-radius:50%、box-shadow。
+   本层把同一个 ::before 复用作分区竖线后，命中格（百/十/个位数字 0 常命中）
+   的竖线被整体上移半个行高并圆角化，0 左侧出现白色小块把间隔线挡断。
+   统一清空圆球残样式后，竖线可在所有行逐行拼接成连续的 1px 灰线；
+   真实 DOM 命中球（.zc-hit-ball / .ball）不在此列，颜色与形状不受影响。 */
+.zc-page[data-code] table td.is-hit.st-zone-start::before,
+.zc-page[data-code] table th.is-hit.st-zone-start::before,
+.zc-page[data-code] table td.is-hit.zc-cell--section-start::before,
+.zc-page[data-code] table th.is-hit.zc-cell--section-start::before,
+.zc-page[data-code] table td.is-hit.l-line::before,
+.zc-page[data-code] table th.is-hit.l-line::before,
+.zc-page[data-code] table td.is-hit.r-line::before,
+.zc-page[data-code] table th.is-hit.r-line::before,
+.zc-page[data-code] table tbody tr.zc-guide-split > td.is-hit::after,
+.zc-page[data-code] table tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td.is-hit::after,
+.zc-page[data-code] table tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td.is-hit::after {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-indent: 0 !important;
+}
+
+/* 号码分布最右侧边界线复用同一 ::before 通道，命中格同样要复位 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row > td.is-hit:last-child::before,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tfoot tr.zc-tfoot-row > td.is-hit:last-child::before {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ── 14. 全部 3D 子版块：旧皮肤 2px 紫色间隔线统一收为 1px 灰色 · 2026-11-27j ──
+   字段契约页（ys3 / kd / jo 等）与 zc-table 公共层仍给表头分组行、指标列、
+   分区首列留了 2px 紫色边框（#c9bde0 / #b9a7d8）；§10-§12 画的 1px 灰线
+   是独立伪元素，两者并存会形成「1px 灰线 + 2px 紫线」双线。这里只改既有
+   边框的宽度与颜色（不改 border-style，原本 none 的格子不会凭空多线），
+   将 3D 板块所有表格图表的间隔横线/竖线统一为 1px 灰 #666。
+   hmfb / tu-fb 表头在 §3 以更高特异性清零 border-bottom，保持对标站口径。 */
+.zc-page[data-code="3d"] .zc-table thead tr.zc-th-group th,
+.zc-page[data-code="3d"][data-field-contract="1"] .zc-table--field thead th,
+.zc-page[data-code="3d"][data-field-contract="1"] .zc-table--field tfoot th {
+    border-bottom-width: 1px !important;
+    border-bottom-color: #666 !important;
+}
+.zc-page[data-code="3d"] .zc-table thead th.zc-th-metric,
+.zc-page[data-code="3d"] .zc-table tbody td.zc-td-metric {
+    border-right-width: 1px !important;
+    border-right-color: #666 !important;
+}
+.zc-page[data-code="3d"] .zc-table thead th.zc-cell--section-start,
+.zc-page[data-code="3d"] .zc-table tbody td.zc-cell--section-start,
+.zc-page[data-code="3d"] .zc-table tfoot td.zc-cell--section-start,
+.zc-page[data-code="3d"] .zc-table thead th.l-line,
+.zc-page[data-code="3d"] .zc-table tbody td.l-line,
+.zc-page[data-code="3d"] .zc-table tbody td.r-line {
+    border-left-width: 1px !important;
+    border-left-color: #666 !important;
+    border-right-width: 1px !important;
+    border-right-color: #666 !important;
+}
+
+/* 字段契约页分区表头首列的 2px 紫色 border-left 来自 zchart.css §16 的
+   相邻兄弟选择器（特异性 0,5,1），需以同等以上特异性接管，否则会与
+   §9/§10 的 1px 灰线并存形成双线。 */
+.zc-page[data-code="3d"][data-field-contract="1"] .zc-table--field thead th.zc-th-zone--field.zc-cell--section-start,
+.zc-page[data-code="3d"][data-field-contract="1"] .zc-table--field tbody td.zc-cell--section-start,
+.zc-page[data-code="3d"][data-field-contract="1"] .zc-table--field tfoot td.zc-cell--section-start {
+    border-left-width: 1px !important;
+    border-left-color: #666 !important;
+}
+
+/* ── 15. 福彩3D 全部子版块：表头下每 5 条数字数据间 1px 浅色横线，
+   以及表头字段区间与表头字段数字数据的整条 1px 浅色竖线 · 2026-11-27 ──
+   作用域：[data-code="3d"] 所有走势图子版块（kjfb / line-hmfb / hzfx / hmfb / tu-fb …）。
+   横线 z-index:1 低于 SVG 折线层与命中圆球，不遮挡连线；
+   竖线 z-index:4 与现有分区竖线齐平，落在单元格左缘，不遮挡命中球。
+   固定列（期号/试机号/奖号/和值等）与表尾统计行不参与此层。 */
+
+/* 1. 横线：每 5 条数字数据一条。
+   hmfb/tu-fb 走 JS 可见行打标通道 zc-guide-split；其它子版块走 CSS :nth-child 通道。
+   两者互斥，hmfb/tu-fb 已在 §6/§7 关闭 :nth-child，此处不重复命中，避免双线。 */
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]):not([data-chart="tu-fb"])
+  .zc-table tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table tbody tr.zc-row.zc-guide-split > td::after,
+.zc-page[data-code="3d"][data-chart="tu-fb"] .zc-table tbody tr.zc-row.zc-guide-split > td::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    height: 1px !important;
+    background: #ccc !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+/* 2. 竖线：表头列标签行 + 全部数字数据行，覆盖 col-digit / col-cat / zc-cell / zc-cat
+   等各子版块单元格类系统，左缘各绘制一条 1px 浅色竖线，贯穿表头至数据区底部。 */
+.zc-page[data-code="3d"] .zc-table thead tr.zc-th-digit > th::before,
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-row > td.col-digit::before,
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-row > td.col-cat::before,
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-row > td.zc-cell::before,
+.zc-page[data-code="3d"] .zc-table tbody tr.zc-row > td.zc-cat::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 100% !important;
+    background: #ccc !important;
+    pointer-events: none !important;
+    z-index: 4 !important;
+}
+
+/* ── 15b. 2026-11-28：仅调浅 3D 号码分布「数字数据格」的左右边框 ──
+   §15.2 给所有数字格左缘画 1px #ccc 竖线；这里把非分区首列的普通数据格
+   收为 #f0f0f0。分区首列 .st-zone-start（表头区间下的整条竖线）与每 5 行
+   ::after 横线均被排除，宽度、定位、层级与 pointer-events 全部保持原样。 */
+.zc-page[data-code="3d"][data-chart="hmfb"] .zc-table--dist tbody tr.zc-row > td.zc-cell:not(.st-zone-start):not(.l-line):not(.zc-cell--section-start)::before {
+    background: #f0f0f0 !important;
+}
+
+/* ── 16. 双色球：表格网格线收口——每 5 行浅横线、字段区间/数字列浅竖线（1px） · 2026-11-27 ──
+   作用域严格限定 [data-code="ssq"]（双色球全部子版块），其它彩种 / 3D / 排列三零影响。
+   ① 表头下数字数据每隔 5 条一条 1px 浅色横线（贴在行顶，连续单元格拼成整行）；
+   ② 表头字段区间与表头字段数字数据的整条竖线改为 1px 浅色（l-line、分区起始列、
+       基础信息列组↔分布区边界）；表尾统计标签右缘属普通边框，见 §19 说明。
+   其它线条（单元格细网格等）保持 zchart-ref.css 原貌，不作调整。
+   注意：竖线只改 width/background，不碰 display，保留「显示分区线」开关的
+   hide-lines display:none 控制能力。
+   2026-11-29：横/竖线色值统一取福彩3D 号码分布页
+   （/zoushi-chart/3d/hmfb）实测值 #ccc，线宽 1px 与层级不变；本层只在 PC
+   布局的 extraCss 中加载，移动端独立模板不受影响。 ── */
+
+/* 1. 横线：每 5 条数字数据一条 1px 浅色横线 */
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after {
+    height: 1px !important;
+    background: #ccc !important;
+}
+
+/* 2. 竖线：字段区间与数字数据列 1px 浅色整条竖线（仅改宽与色，保留 position/height/content） */
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] th.l-line::before,
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] td.l-line::before,
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] th.zc-cell--section-start::before,
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] td.zc-cell--section-start::before {
+    width: 1px !important;
+    background: #ccc !important;
+}
+
+/* 3. 基础信息列组 ↔ 分布区边界竖线：2px → 1px 浅色。
+   适配层的同规则带 [data-ref-skin="1"] 限定，这里补齐同等限定；本层后加载胜出。 */
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead .zc-th-metric + .zc-th-zone--field,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead .zc-sticky--prize + .zc-th-zone--field,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot .zc-th-metric + .zc-th-zone--field,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot .zc-sticky--prize + .zc-th-zone--field,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-td-metric + td,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-sticky--prize + td {
+    border-left: 1px solid #ccc !important;
+}
+
+/* 统计行标签右缘：适配层带 [data-ref-skin="1"] 且 !important，这里补同等限定
+   并以更高特异性覆盖，把 2px #bbb 收为 1px 浅色；不属于受保护的两种线。 */
+[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] .stat-row .stat-label,
+.zc-page[data-code="ssq"][data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] .stat-row .stat-label {
+    border-right: 1px solid #e5e5e5 !important;
+}
+
+/* ── 17. 福彩3D 除号码分布外：表头区间/数字列竖线收为 1px 浅灰 · 2026-11-28 ──
+   §10-§14 曾把全部 3D 分区线统一为 #666；号码分布 hmfb 的表头已在 §5 单独
+   收口，本段只处理其余 3D 子版块（含传统 zc-table 与遗留 StatTable 两套 DOM）。
+   每 5 条横线已由 §15 处理，本段仅补 §10/§11/§12/§14 仍为深灰的竖线，
+   不动单元格底色、横细网格、折线层与移动端模板。 */
+
+/* 1. 字段契约页 / 标准页：分区首列、数字列、数据区起点与右边界伪元素竖线 */
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.zc-cell--section-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.st-zone-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead tr.zc-th-digit > th::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.zc-cell--section-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.l-line::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.st-zone-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.col-digit::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.col-cat::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.zc-cell::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.zc-cat::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot td.zc-cell--section-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot td.l-line::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot td.st-zone-start::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.zc-th-subgroup[data-dim="shi"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.zc-th-subgroup[data-dim="ge"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th[data-dim="ge"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td[data-dim="ge"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot th[data-dim="shi"][data-value="0"]::before,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot th[data-dim="ge"][data-value="0"]::before {
+    background: #ccc !important;
+}
+
+/* 2. 公共层遗留的真实边框：只换颜色，宽度已在 §14 收为 1px */
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.zc-th-metric,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.zc-td-metric {
+    border-right-color: #ccc !important;
+}
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.zc-cell--section-start,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.zc-cell--section-start,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tfoot td.zc-cell--section-start,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table thead th.l-line,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.l-line,
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody td.r-line {
+    border-left-color: #ccc !important;
+    border-right-color: #ccc !important;
+}
+.zc-page[data-code="3d"][data-field-contract="1"]:not([data-chart="hmfb"]) .zc-table--field thead th.zc-th-zone--field.zc-cell--section-start,
+.zc-page[data-code="3d"][data-field-contract="1"]:not([data-chart="hmfb"]) .zc-table--field tbody td.zc-cell--section-start,
+.zc-page[data-code="3d"][data-field-contract="1"]:not([data-chart="hmfb"]) .zc-table--field tfoot td.zc-cell--section-start {
+    border-left-color: #ccc !important;
+}
+
+/* 3. 遗留 StatTable 子版块：分区/右边界竖线与每 5 行横线同步收浅 */
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.l-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.l-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] th.r-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] td.r-line::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-guide-split > td::after {
+    background: #ccc !important;
+}
+
+/* ── 18. 福彩3D 全部子版块：数字数据格细边框统一调浅 · 2026-11-29 ──
+   以 /zoushi-chart/3d/hmfb 为基准：普通数字格左右细网格 #f0f0f0、
+   底边 #e5e5e5，逐格 inset 阴影；比原先四边一律 #e5e5e5 更轻。
+   本段只改「普通数字格」的 box-shadow 与 ::before 竖线颜色：
+     · 每 5 行横线（::after）与表头区间下的整条竖线（.l-line /
+       .st-zone-start / .zc-cell--section-start / .r-line）全部保持原样；
+     · 固定列 sticky 的第二道分隔阴影、底色、行高、命中球与折线层零影响；
+     · hmfb 已是该口径，跳过以完全保留参考页观感。 */
+
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody tr.zc-row > td:not(.sticky-col):not(.zc-sticky):not(.l-line):not(.r-line):not(.st-zone-start):not(.zc-cell--section-start),
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row > td:not(.sticky-col):not(.zc-sticky):not(.l-line):not(.r-line):not(.st-zone-start):not(.zc-cell--section-start) {
+    box-shadow: inset .5px 0 0 0 #f0f0f0, inset -.5px 0 0 0 #f0f0f0, inset 0 -1px 0 0 #e5e5e5 !important;
+}
+
+.zc-page[data-code="3d"]:not([data-chart="hmfb"]) .zc-table tbody tr.zc-row > td:not(.sticky-col):not(.zc-sticky):not(.l-line):not(.r-line):not(.st-zone-start):not(.zc-cell--section-start)::before,
+.zc-page--legacy[data-code="3d"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row > td:not(.sticky-col):not(.zc-sticky):not(.l-line):not(.r-line):not(.st-zone-start):not(.zc-cell--section-start)::before {
+    background: #f0f0f0 !important;
+}
+
+
+/* ── 19. 双色球全部子版块：数字数据格细边框统一调浅 · 2026-11-29 ──
+   以福彩3D 号码分布页（/zoushi-chart/3d/hmfb）为基准：普通数字格
+   左右细网格 #f0f0f0、底边 #e5e5e5；比原先四边一律 #e5e5e5 更轻。
+   本段只改数字数据格的 box-shadow；分区首列虽带 l-line / zc-cell--section-start
+   等标记，其 ::before 竖线仍保持 §16 的 1px #ccc 原口径，仅把格子本身的
+   细边框收口为与参考页一致：
+     · 每 5 行横线（::after）、表头区间下的整条竖线（::before）零改动；
+     · 固定列 sticky 的第二道分隔阴影、底色、行高、命中球与折线层零影响。
+   2026-11-29f 复核：数值与参考页实测一致，不随 §16 横/竖线改色而变动；
+   表尾统计标签残留的 2px #bbb 已在 §16.3 以同等 ref-skin 限定收为 1px 浅色。 */
+.zc-page[data-code="ssq"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row > td:not(.sticky-col):not(.zc-sticky) {
+    box-shadow: inset .5px 0 0 0 #f0f0f0, inset -.5px 0 0 0 #f0f0f0, inset 0 -1px 0 0 #e5e5e5 !important;
+}
+
+
+/* ── 20. 福彩3D 开奖走势（kjfb）：每 5 行横线对齐号码分布（hmfb） · 2026-11-29 ──
+   kjfb 原先同时存在两套横线：zchart.js 按可见行打标的 .zc-guide-split
+   （第 6 / 11 / 16 … 行，正确位置，#666）与 CSS :nth-child(5n+1) 把期数窗口
+   隐藏行计入后多画的错位线（可见区第 4 / 9 / 14 … 行，#ccc），视觉上像多出
+   一组横线。这里与 §6/§7 的 hmfb / tu-fb 同规约：关闭 :nth-child 通道，
+   只保留 JS 可见行通道，并把颜色统一为 hmfb 的 #ccc（1px / z-index 1 不变）。
+   仅作用于 [data-code="3d"][data-chart="kjfb"]，其它子版块与竖线零影响。 */
+.zc-page[data-code="3d"][data-chart="kjfb"] .zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after {
+    content: none !important;
+    display: none !important;
+}
+.zc-page[data-code="3d"][data-chart="kjfb"] .zc-table--kjfb tbody tr.zc-row.zc-guide-split > td::after {
+    background: #ccc !important;
+}
+
+/* ── 20b. 福彩3D 大小奇偶/质合组合统计（dxjozs/dxzhzs）：每 5 行横线对齐号码分布 ──
+   与 §20 的 kjfb 同规约：这两个遗留组合统计页原先同时存在两套横线 ——
+   zchart-legacy.js 按可见行打标的 .zc-guide-split（第 6 / 11 / 16 … 行，正确位置）
+   与 CSS :nth-child(5n+1) 把星期 / 期数窗口隐藏行计入后多画的错位线，视觉上
+   像多出一组横线。这里关闭 :nth-child 通道，只保留 JS 可见行通道（§17.3 已
+   将其收为 1px #ccc），与竖线同口径，表头字段标题不加横线。 */
+.zc-page--legacy[data-code="3d"][data-chart="dxjozs"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child):not(.zc-guide-split) > td::after,
+.zc-page--legacy[data-code="3d"][data-chart="dxzhzs"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child):not(.zc-guide-split) > td::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* ── 21. 福彩3D 开奖走势（kjfb）：百位/十位/个位分组边界整条竖线 · 2026-11-29 ──
+   hmfb 的百位走势 / 十位走势 / 个位走势分区首列（0 列）自表头至数据行
+   均为 1px #ccc 竖线。kjfb 的十位 / 个位首列数据格被 §18 细边框收口
+   误降为 #f0f0f0，与表头 #ccc 断色，看起来像缺了一整条竖线。
+   这里仅对 3d/kjfb 的 bai/shi/ge 分区首列（data-value="0"）显式补齐
+   position/content/display/width/background，使表头→数据整条连续为 #ccc；
+   其它数字列仍保持 §18 的 #f0f0f0 细网格，水平横线与命中球零影响。
+   仅 PC（html[data-fd-tpl]:not([data-fd-mobile])），移动站不加载。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="bai"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="shi"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="ge"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 100% !important;
+    background: #ccc !important;
+    pointer-events: none !important;
+    z-index: 4 !important;
+}
+
+/* ── 22. 福彩3D 号码分布（hmfb）：数字格边框让位于折线层 · 2026-11-29g ──
+   对标站 3d345.com 的层级口径：折线 SVG（.trend-lines）z-index:2，命中数字
+   （.ball / .mark-bg）z-index:3，格子边框只是 td 的 inset 阴影与无正层级的
+   ::before，所以折线压住格线、又从数字下方穿过。本站 §15.2 为逐格竖线补了
+   z-index:4!important，折线层（z-index:2）每经过一格左缘都会被 1px 边框遮断。
+   这里只把 3d/hmfb 的 tbody 数据格 ::before 收回到 z-index:1（与每 5 行
+   横线同层），使折线位于格子边框之上、命中球之下；sticky 固定列（10/20）、
+   表头、柱图与隔行底色均不变。仅 PC，移动站独立模板不加载本层。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="hmfb"]
+  .zc-table--dist tbody tr.zc-row > td:not(.zc-sticky):not([class*="sticky-col"])::before {
+    z-index: 1 !important;
+}
+
+/* ── 23. 福彩3D 号码分布（hmfb）：清除命中格旧圆球投影 · 2026-11-29h ──
+   §15.2 复用 td::before 画逐格竖线时，命中格仍继承 zchart.css 旧圆球皮肤的
+   transform:translate(-50%,-50%)、border-radius:50% 与蓝色 box-shadow
+   (rgba(52,152,219,.4) 0 1px 3px)，于是数字方块左侧多出一条上移半行、
+   带蓝色柔光的短竖条（目标站无此投影）。§13 只复位了分区首列 / 右边界等
+   特殊命中格，普通命中格漏网；这里按 3d/hmfb 全部 tbody 命中格统一复位，
+   使其 1px 竖线与普通格同形（无位移、无圆角、无投影）。真实 DOM 命中球、
+   连线层级与移动端均不受影响。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="hmfb"]
+  .zc-table--dist tbody tr.zc-row > td.zc-cell.is-hit::before {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-indent: 0 !important;
+}
+
+/* ── 24. 福彩3D 分布图（tu-fb）/ 开奖走势（kjfb）：数字格边框让位于折线层 · 2026-11-29i ──
+   §22 已把 hmfb 的 tbody 数据格 ::before 收到 z-index:1，使折线 SVG（z-index:2）
+   压住格线、又在命中球（z-index:3）下方穿过；tu-fb / kjfb 仍沿用 §4/§15.2 的
+   z-index:4，折线每经过一格左缘就被 1px 边框遮断。这里把两页同口径收口，
+   只改 z-index：线宽 / 颜色（含 §21 百十个位整条竖线）、每 5 行横线、命中球、
+   表头与 sticky 固定列（10/20）全部保留。仅 PC，移动站独立模板不加载本层。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="tu-fb"]
+  .zc-table.zc-table--dist tbody tr.zc-row > td:not(.zc-sticky):not([class*="sticky-col"])::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist tbody tr.zc-row > td:not(.zc-sticky):not([class*="sticky-col"])::before,
+/* §21 的百/十/个位首列用了更长选择器显式设 z-index:4，这里按同构选择器覆盖 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="bai"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="shi"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="3d"][data-chart="kjfb"]
+  .zc-table.zc-table--dist.zc-table--field.zc-table--kjfb tbody tr.zc-row
+  > td.col-digit[data-dim="ge"][data-value="0"]:not([data-dim="dist"]):not([data-dim="sum"]):not([data-dim="span"])::before {
+    z-index: 1 !important;
+}
+
+/* ── 25. 排列三（pl3）全部子版块：每 5 条数字数据横线收为 1px 浅灰 · 2026-11-29i ──
+   以 /zoushi-chart/3d/hmfb 的 1px #ccc 为基准（与 §20 的 kjfb 同色阶）。排列三
+   有两套 DOM：对标站 StatTable 复刻页（table[data-zoushi-chart-table] 的
+   tr.data-row）与号码分布复刻入口（zc-table 的 tr.zc-row / JS .zc-guide-split）。
+   只改 ::after 的 height / background；content、display、left/right/top、
+   z-index:1（折线 SVG z=2 在其上）与可见行打标位置全部保持原样。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child) > td::after,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] tbody tr.zc-guide-split > td::after,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table tbody tr.zc-row:nth-child(5n + 1):not(:first-child) > td::after,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table tbody tr.zc-guide-split > td::after {
+    height: 1px !important;
+    background: #ccc !important;
+}
+
+/* ── 26. 排列三（pl3）全部子版块：字段区间 / 数字数据整条竖线收为 1px 浅灰 · 2026-11-29i ──
+   同样以 3d/hmfb 的 1px #ccc 为基准：复刻页的 l-line / r-line（对标站分区粗线）
+   与号码分布复刻入口的 st-zone-start（表头 + 数据）统一收口。只改 width / color，
+   不写 content / display / position，保留「显示分区线」开关的 hide-lines 控制能力；
+   单元格 0.5px 细网格、每 5 行横线、命中球与折线层零影响。仅 PC 加载。 */
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] th.l-line::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] td.l-line::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] th.r-line::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] td.r-line::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] th.zc-cell--section-start::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zoushi-chart-page table[data-zoushi-chart-table] td.zc-cell--section-start::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table thead th.st-zone-start::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table tbody td.st-zone-start::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table thead tr.zc-th-digit > th::before,
+html[data-fd-tpl]:not([data-fd-mobile]) body.fd-mode-page
+  .zc-page[data-code="pl3"] .zc-table tbody td.l-line::before {
+    width: 1px !important;
+    background: #ccc !important;
+}
+
+/* 福彩3D 五行(洛书/易经)分析图：目标站每个字段区间用 2px #bbb 竖线贯通
+   表头子分区行、数据行与统计行；公共 legacy 层是 1px #ccc，这里精确覆盖。 */
+.zc-page--legacy[data-code="3d"]:is([data-chart="wxfx1"], [data-chart="wxfx"])
+  .zoushi-chart-page:not(.hide-lines) table[data-zoushi-chart-table] :is(th, td).l-line::before {
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+
+/* 福彩3D 和值振幅：目标站 0-27 列宽统一 26px（本站首列被 l-line 撑到 28px、
+   占位列只有 19.2px），按列统一收口。 */
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] :is(thead th, tbody td)[data-dim="sumAmp"] {
+    width: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    box-sizing: border-box !important;
+}
+
+/* 福彩3D 复隔中：每个字段区间竖线按目标站 2px #bbb 贯通表头/数据/表尾 */
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page:not(.hide-lines)
+  table[data-zoushi-chart-table] :is(th, td).l-line::before {
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+
+/* colgroup 仍保留 28px 的旧列宽，auto 布局会覆盖单元格上的 26px 声明 */
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 6) {
+    width: 26px !important;
+}
+
+/* auto 布局下 colgroup 的 28px 无法被单元格 width 覆盖；hzzf 改用 fixed 布局，
+   前 5 个固定/指标列按目标站实测宽度钉死，其余数据列一律 26px（0-27 标题等宽）。 */
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] {
+    table-layout: fixed !important;
+}
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(1) { width: 72px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(2) { width: 54px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(3) { width: 48px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(4) { width: 31px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(5) { width: 28px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="hzzf"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 6) { width: 26px !important; }
+
+/* 重复号分析图：三个指标列在 auto 布局下被均分到 240/342px，目标站是 50.4px。
+   用 fixed 布局并把前 7 列按目标站实测宽度钉死，数据列保持 26px。 */
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] { table-layout: fixed !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(1) { width: 72px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(2) { width: 53.3px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(3) { width: 48px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(4) { width: 55.6px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 5):nth-child(-n + 7) { width: 50.4px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 8) { width: 26px !important; }
+
+/* 复隔中：固定列与首列空白按目标站宽度收口，其余数据格 26px */
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] { table-layout: fixed !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(1) { width: 72px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(2) { width: 53.3px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(3) { width: 48px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(4) { width: 30.9px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(5) { width: 23.2px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 6) { width: 26px !important; }
+
+/* 连号分析图：固定列按目标站钉死，数据格 26px；区间竖线 2px #bbb */
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] { table-layout: fixed !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(1) { width: 72px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(2) { width: 53.3px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(3) { width: 48px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(4) { width: 30.9px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(n + 5) { width: 26px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page:not(.hide-lines)
+  table[data-zoushi-chart-table] :is(th, td).l-line::before {
+    width: 2px !important;
+    background: #bbb !important;
+    z-index: 1 !important;
+}
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] { width: 640px !important; max-width: 100% !important; }
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page
+  table[data-zoushi-chart-table] { width: max-content !important; }
+
+/* 连号 / 重复号：表格铺满页面卡片，固定列仍按目标站宽度，数据列吸收剩余宽度 */
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page table[data-zoushi-chart-table],
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page table[data-zoushi-chart-table] {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+.zc-page--legacy[data-code="3d"][data-chart="lhfx"] .zoushi-chart-page table[data-zoushi-chart-table] colgroup col:nth-child(n + 5),
+.zc-page--legacy[data-code="3d"][data-chart="chfx"] .zoushi-chart-page table[data-zoushi-chart-table] colgroup col:nth-child(n + 5) {
+    width: auto !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   §27. 福彩3D legacy 复刻细节收口 · 2026-12-04
+   ───────────────────────────────────────────────────────────────────
+   27.1 质合2（zhzs2）「组选质合图」数字角标放行
+   27.2 复隔中（fgzzs）复/隔/中三字段区间列宽对齐目标站
+   27.3 五行(洛书/易经)分析图（wxfx1/wxfx）实心框按分区 dim 分色
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 27.1 福彩3D 质合2（zhzs2）组选质合图数字角标放行 ──
+   §15 默认 .hit-badge { display:none }（纯球页面契约），zhzs2 的
+   「组选质合图」分区重复次数角标（0/6/0/2 各重复 2 次，与目标站
+   3d345.com/zoushi-chart/3d/zhzs2 完全一致）被一并隐藏。
+   按既有放行列表（bwzxylwszs / zuxylzzhwzs 等）同口径放行，
+   角标样式复用 zchart-legacy.css 的标准绿底角标，与 lmhw 对齐。 */
+.zc-page--legacy[data-code="3d"][data-chart="zhzs2"] .zoushi-chart-page .hit-badge {
+    display: block !important;
+}
+
+/* ── 27.2 福彩3D 复隔中（fgzzs）复/隔/中三字段区间列宽 ──
+   目标站 3d345.com/zoushi-chart/3d/fgzzs 实测：复=28px / 隔=28px /
+   中=46px（中列 5 位数字串撑宽）。本站复/隔/中三列被既有
+   colgroup col:nth-child(n+6){width:26px} 规则（§ 上方 fgzzs 收口段）
+   压到 26px，5 位数字溢出。
+   fgzzs 表是 table-layout:fixed，单元格 min-width 不生效；必须
+   直接覆写 colgroup col 宽度（选择器结构/特异性与既有规则一致，
+   且本段在其后 → 级联胜出），按目标站口径把第 20/21/22 列钉死。
+   列号推导：数据行复/隔/中 cellIndex=19/20/21（col 全部 span=1，
+   无 colspan 偏移），即 colgroup col:nth-child(20/21/22)。 */
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(20) { width: 28px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(21) { width: 28px !important; }
+.zc-page--legacy[data-code="3d"][data-chart="fgzzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] colgroup col:nth-child(22) { width: 46px !important; }
+
+/* ── 27.3 福彩3D 五行(洛书/易经)分析图（wxfx1/wxfx）实心框按 dim 分色 ──
+   目标站 3d345.com 规则：百/个位与火码/木码 = 红，十位与合/形态/
+   金码/水码/土码 = 蓝（#e74c3c / #3498db）。本站 .cat-drawn 默认
+   全红（zchart-legacy.css §240），按分区 dim 覆盖为蓝，1:1 对齐。
+   红 dim（baiWx/geWx/wxHuoCount/wxMuCount，Yj 同）保持默认红色。 */
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="shiWx"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="wxCom"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="wxForm"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="wxJinCount"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="wxShuiCount"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx1"] .zoushi-chart-page td[data-dim="wxTuCount"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="shiWxYj"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="wxYjCom"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="wxYjForm"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="wxYjJinCount"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="wxYjShuiCount"] .cat-drawn,
+.zc-page--legacy[data-code="3d"][data-chart="wxfx"] .zoushi-chart-page td[data-dim="wxYjTuCount"] .cat-drawn {
+    background: var(--blue) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   §28. 福彩3D 分位跨度（fwkdzs）复刻收口 · 2026-12-04
+   ───────────────────────────────────────────────────────────────────
+   任务：表头字段区间与数字数据整条竖线 / 每 5 条数字数据横线 / 表格铺满，
+   样式一律对齐 3D hmfb（/zoushi-chart/3d/hmfb）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 28.1 每 5 条横线走 JS 可见行通道（与 hmfb / kjfb / dxjozs / dxzhzs 同规约）：
+   关闭 CSS :nth-child(5n+1) 通道（会把星期 / 期数窗口隐藏行计入后错位），
+   只保留 zchart-legacy.js 按可见行打标的 .zc-guide-split（§17.3 已收为 1px #ccc）。 */
+.zc-page--legacy[data-code="3d"][data-chart="fwkdzs"] .zoushi-chart-page
+  table[data-zoushi-chart-table] tbody tr.data-row:nth-child(5n + 1):not(:first-child):not(.zc-guide-split) > td::after {
+    content: none !important;
+    display: none !important;
+}

@@ -1,0 +1,168 @@
+/* ==========================================================================
+   2026-11-15b 双色球走势图 1:1 复刻 · 本地适配层
+   --------------------------------------------------------------------------
+   zchart-ref.css 是对标站内联样式的原样本地化，本文件只处理「本站外壳」带来的
+   差异：① 抵消 zchart.css 旧字段契约皮肤对 .zc-prize-text / .zc-hit-ball /
+   .zc-omit-num 的 !important 规则；② 把对标站由 Alpine.js 驱动的三个交互状态
+   （期号/日期切换、显示遗漏、显示分区线）接到 zchart-legacy.js 的 class 上；
+   ③ 让 .zc-page 外壳与对标站 .zoushi-chart-page 的 #ededed 底一致；
+   ④ 补齐「期号/日期 + 奖号 + 和值 + 极距」基础信息列组与分布区的边界。
+   作用域限定 .zc-page[data-ref-skin="1"]，不影响其它彩种 / 3D / 排列三。
+   ========================================================================== */
+
+.zc-page[data-ref-skin="1"] {
+    padding: 0;
+    background: #ededed;
+}
+
+/* 奖号：对标站 sticky-col-2 内是纯文本 12px，无胶囊底色与加粗 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .zc-prize-text {
+    display: inline !important;
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #333 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    letter-spacing: 0 !important;
+    line-height: 18px !important;
+}
+
+/* 命中球：对标站 .ball = 22px 正圆；覆盖旧皮肤可能留下的缩进 / 尺寸 / 阴影 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .ball.zc-hit-ball {
+    text-indent: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .ball.red-bg {
+    background: var(--red) !important;
+    color: #fff !important;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .ball.blue-bg,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .ball.zc-hit-ball--blue {
+    background: var(--blue) !important;
+    color: #fff !important;
+}
+
+/* 遗漏值：对标站 .omit = 蓝色 11px */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .omit.zc-omit-num {
+    color: var(--blue) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+}
+
+/* 期号 / 日期二选一切换（对标站 issueDateMode，本站 zchart-legacy.js setSwitch） */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page [data-cell="date"] { display: none; }
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.show-date [data-cell="issue"] { display: none; }
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.show-date [data-cell="date"] { display: inline; }
+
+/* 显示遗漏 / 显示分区线开关 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.hide-omit .omit { visibility: hidden; }
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.hide-lines .l-line::before,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.hide-lines .r-line::before { display: none; }
+.zc-page[data-ref-skin="1"] .zoushi-chart-page.hide-lines svg.trend-lines { visibility: hidden; }
+
+/* 固定列与表格：对标站 StatTable 口径 */
+/* 固定列宽度统一交给 colgroup（按对标站契约生成：2 列 68/150，3 列 96/68/150），
+   此处只给下限，避免 kjfb 等 3 固定列页的「开奖时间」列被压到 68px 裁切。 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .sticky-col-1 {
+    min-width: 68px;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] caption {
+    display: none;
+}
+
+/* 表尾重复表头 / 统计行与对标站保持同色 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page tfoot th {
+    background: #f7f7f7;
+    color: #666;
+    font-weight: normal;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page .stat-row td {
+    vertical-align: bottom;
+    padding-bottom: 4px;
+}
+
+/* 外壳控件沿用本站 zc-* 皮肤，但整体按对标站紧凑排布 */
+.zc-page[data-ref-skin="1"] .zc-head,
+.zc-page[data-ref-skin="1"] .zc-ctrl {
+    background: #fff;
+}
+
+/* ==========================================================================
+   2026-11-15c / 2026-11-15d 基础信息列组：期号/日期 + 奖号 + 和值 + 极距
+   --------------------------------------------------------------------------
+   和值 / 极距是对标站 rowspan=表头行数的独立指标列，紧邻期号/日期、奖号，
+   【不属于】右侧号码分布分区，也没有二级列标签。zchart.css 的基础信息组
+   样式限定 .zc-table--field，而 1:1 复刻模板 chart_ref.html 的 table 不带
+   该 class，故在此按 ref 皮肤补齐。
+
+   2026-11-15d 严格 1:1 收口：对标站 StatTable 的 th/td 是 border:none、
+   thead th color:#666 / font-weight:normal、body 文字 12px normal，分区边界
+   只有 .l-line::before 的 2px var(--st-line-color,#bbb)。此前本站自创的
+   1px 内线、紫色边界、700 粗体均非对标样式，全部撤除。
+   仅作用于 [data-ref-skin="1"]；其它彩种 / 3D / 排列三零影响。
+   ========================================================================== */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead .zc-th-metric,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot .zc-th-metric {
+    background: #f7f7f7 !important;
+    color: #666 !important;
+    font-weight: normal !important;
+    text-align: center !important;
+    border-right: none !important;
+}
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-td-metric {
+    color: #333 !important;
+    font-weight: normal !important;
+    font-size: 12px !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
+    border-right: none !important;
+}
+/* 信息组 ↔ 分布区：复用对标站分区线色，不再引入站点没有的紫色 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead .zc-th-metric + .zc-th-zone--field,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] thead .zc-sticky--prize + .zc-th-zone--field,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot .zc-th-metric + .zc-th-zone--field,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tfoot .zc-sticky--prize + .zc-th-zone--field,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-td-metric + td,
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-sticky--prize + td {
+    border-left: 2px solid var(--st-line-color, #bbb) !important;
+}
+/* 七星彩冷热页：对标站「三区比」指标列左侧带粗分割线（l-line）。 */
+.zc-page[data-chart="qxc-lengre"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-td-metric {
+    position: relative;
+}
+.zc-page[data-chart="qxc-lengre"] .zoushi-chart-page table[data-zoushi-chart-table] tbody .zc-td-metric::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--st-line-color, #bbb);
+}
+/* 表尾统计行标签跨「期号 + 奖号 + 和值 + 极距」，与基础信息组同宽 */
+.zc-page[data-ref-skin="1"] .zoushi-chart-page table[data-zoushi-chart-table] .stat-row .stat-label {
+    background: #f7f7f7 !important;
+    border-right: 2px solid var(--st-line-color, #bbb) !important;
+}
+/* == /2026-11-15c 基础信息列组 == */

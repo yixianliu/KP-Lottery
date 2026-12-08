@@ -1,0 +1,1302 @@
+/* ==========================================================================
+ | 福多多前台升级样式（2026-11-12）
+ | 覆盖四个需求：开奖列表美化 / 走势图可视化 / 全局面包屑 / 号码球统一
+ | 加载于所有既有样式之后，确保升级规则稳定生效。
+ | ========================================================================== */
+
+:root {
+    --fu-accent: #9856d9;
+    --fu-accent-ink: #7b3fc4;
+    --fu-accent-soft: #f3ecfc;
+    --fu-accent-grad: linear-gradient(135deg, #b06ef0, #8a45d6);
+    --fu-red: #e60012;
+    --fu-blue: #2a82e4;
+    --fu-surface: #ffffff;
+    --fu-page: #ededed;
+    --fu-text: #333333;
+    --fu-muted: #989898;
+    --fu-border: #eee;
+    --fu-radius: 10px;
+    --fu-shadow: 0 2px 10px rgba(80, 40, 120, .06);
+}
+
+/* ---------- 号码球（全局通用，解除 .lotteries-index-page 作用域限制） ---------- */
+.lip-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    box-shadow: inset 0 -2px 3px rgba(0, 0, 0, .18);
+}
+.lip-ball-red  { background: var(--fu-red); }
+.lip-ball-blue { background: var(--fu-blue); }
+.lip-pending {
+    display: inline-block;
+    font-size: 12px;
+    color: #999;
+    padding: 4px 0;
+}
+
+/* ==========================================================================
+ | 一、全局面包屑导航（header 顶部）
+ | ========================================================================== */
+.fd-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+}
+.fd-breadcrumb::-webkit-scrollbar { display: none; }
+.fd-bc-item {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    max-width: 8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #666;
+    text-decoration: none;
+    padding: 4px 2px;
+    border-radius: 4px;
+    transition: color .15s ease, background .15s ease;
+}
+.fd-bc-item .fd-bc-home {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 3px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/></svg>") center/contain no-repeat;
+}
+a.fd-bc-item:hover { color: var(--fu-accent); background: var(--fu-accent-soft); }
+a.fd-bc-item:focus-visible { outline: 2px solid var(--fu-accent); outline-offset: 1px; }
+.fd-bc-item.is-current {
+    color: var(--fu-accent);
+    font-weight: 600;
+    max-width: 12em;
+}
+.fd-bc-sep {
+    flex: 0 0 auto;
+    color: #c4c4c4;
+    margin: 0 2px;
+    font-size: 12px;
+    user-select: none;
+}
+/* 让 .header 顶栏由居中改为「面包屑 + 菜单」两端布局；
+   内边距 12px 与内容卡片内边距一致，保证面包屑文字起止与下方板块严格对齐 */
+html body > .header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    justify-content: flex-start;
+    text-align: left;
+}
+html body > .header .icon-menu { position: static; margin-left: auto; }
+
+/* ==========================================================================
+ | 二、开奖列表页（/lotteries/{code}）美化
+ | ========================================================================== */
+.lottery-list-page { padding: 0 10px 12px; }
+
+/* 最新一期 Hero 卡片 */
+.ll-hero {
+    background: var(--fu-surface);
+    border-radius: var(--fu-radius);
+    box-shadow: var(--fu-shadow);
+    padding: 14px 14px 12px;
+    margin: 10px 0 12px;
+    position: relative;
+    overflow: hidden;
+}
+.ll-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--fu-accent-grad);
+}
+.ll-hero-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.ll-hero-name { font-size: 16px; font-weight: 700; color: var(--fu-text); }
+.ll-hero-issue { font-size: 12px; color: var(--fu-muted); }
+.ll-hero-issue b { color: var(--fu-accent); font-weight: 700; }
+.ll-hero-balls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ll-hero-balls .lip-ball { width: 34px; height: 34px; font-size: 16px; }
+.ll-hero-date { margin-left: auto; font-size: 12px; color: var(--fu-muted); }
+.ll-hero-metrics {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--fu-border);
+}
+.ll-metric { display: flex; flex-direction: column; gap: 2px; }
+.ll-metric .ll-metric-val { font-size: 16px; font-weight: 700; color: var(--fu-accent-ink); }
+.ll-metric .ll-metric-lab { font-size: 11px; color: var(--fu-muted); }
+
+/* 列表标题右侧「共 N 期」 */
+.lottery-list-page .list-box-title { margin-bottom: 8px; }
+.lottery-list-page .list-box-title .ll-count {
+    float: right;
+    font-size: 12px;
+    color: var(--fu-muted);
+    font-weight: 400;
+    border: 0;
+}
+
+/* 历史表格美化 */
+.lottery-list-page .fd-table { border-radius: var(--fu-radius); overflow: hidden; box-shadow: var(--fu-shadow); }
+.lottery-list-page .fd-table th { font-size: 12px; }
+.lottery-list-page .fd-table td { font-size: 13px; vertical-align: middle; }
+.ll-row-nums { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.ll-row-nums .lip-ball { width: 22px; height: 22px; font-size: 11px; }
+.ll-sum { color: var(--fu-accent-ink); font-weight: 600; }
+.ll-span { color: #2a82e4; font-weight: 600; }
+
+/* 分页按钮（复用既有 .page-list 造型，增加圆角与 hover） */
+.lottery-list-page .page-list { background: transparent; padding: 16px 4px 4px; }
+.lottery-list-page .page-list a,
+.lottery-list-page .page-list b {
+    border-radius: 6px;
+    transition: background .15s ease, color .15s ease;
+}
+
+/* ==========================================================================
+ | 三、走势图可视化
+ | ========================================================================== */
+.zchart-page { padding: 10px 10px 12px; }
+.zchart-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fu-surface);
+    border-radius: var(--fu-radius) var(--fu-radius) 0 0;
+    padding: 11px 12px;
+    box-shadow: var(--fu-shadow);
+}
+.zchart-title-main { font-size: 15px; font-weight: 700; color: var(--fu-text); display: inline-flex; align-items: center; gap: 6px; }
+.zchart-title-main .iconfont { color: var(--fu-accent); }
+.zchart-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--fu-accent-ink);
+    background: var(--fu-accent-soft);
+    border-radius: 20px;
+    padding: 2px 9px;
+}
+
+.zchart-empty {
+    background: var(--fu-surface);
+    border-radius: var(--fu-radius);
+    box-shadow: var(--fu-shadow);
+    padding: 40px 12px;
+    text-align: center;
+    color: var(--fu-muted);
+}
+.zchart-empty .iconfont { font-size: 40px; color: #d8c4ef; display: block; margin-bottom: 8px; }
+.zchart-empty p { font-size: 13px; }
+
+/* 分布网格（号码分布 / 连线走势） */
+.zchart-scroll {
+    background: var(--fu-surface);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 0 var(--fu-radius) var(--fu-radius);
+    box-shadow: var(--fu-shadow);
+}
+.zchart-table { border-collapse: separate; border-spacing: 0; font-size: 11px; min-width: 100%; }
+.zchart-table th, .zchart-table td {
+    border-bottom: 1px solid #f3f0f7;
+    border-right: 1px solid #f6f4f9;
+    padding: 0;
+    text-align: center;
+    height: 26px;
+    position: relative;
+    white-space: nowrap;
+}
+.zchart-head-pos th {
+    background: var(--fu-accent-soft);
+    color: var(--fu-accent-ink);
+    font-weight: 700;
+    height: 28px;
+}
+.zchart-head-digit th {
+    background: #faf7fd;
+    color: var(--fu-muted);
+    font-weight: 500;
+    height: 22px;
+    font-size: 10px;
+}
+.zchart-sticky {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 3;
+    box-shadow: 1px 0 0 #eee;
+}
+.zchart-corner { left: 0; z-index: 4; }
+.zchart-sticky + .zchart-sticky { left: 52px; }
+.zchart-table td.zchart-sticky,
+.zchart-table th.zchart-sticky { font-size: 11px; color: var(--fu-text); padding: 0 6px; }
+
+.zchart-nums { display: flex; gap: 3px; align-items: center; justify-content: center; padding: 2px 4px !important; }
+.zchart-nums .lip-ball { width: 18px; height: 18px; font-size: 10px; }
+
+.zcell { color: #bbb; font-size: 10px; }
+/* 每个数字列形成纵向「轨道」，相邻同列命中即呈现连线感 */
+.zcell::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: #f0ecf6;
+}
+.zcell.is-hit {
+    background: var(--fu-accent-grad);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    margin: 3px auto;
+    font-weight: 700;
+    z-index: 1;
+    box-shadow: 0 1px 3px rgba(120, 60, 200, .45);
+}
+.zcell.is-hit::after { display: none; }
+.zcell.is-omit { color: #c9a7e8; font-size: 9px; }
+
+.zmetric { color: var(--fu-text); font-size: 11px; }
+.zstat { color: var(--fu-accent-ink); font-weight: 600; font-size: 10px; }
+.zchart-foot-note { background: #faf7fd; color: var(--fu-muted); font-size: 10px; text-align: right; padding-right: 8px !important; }
+
+/* 数值条形（和值/跨度走势） */
+.zchart-value { background: var(--fu-surface); border-radius: 0 0 var(--fu-radius) var(--fu-radius); box-shadow: var(--fu-shadow); padding: 12px 12px 6px; }
+.zbar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.zbar-label { flex: 0 0 58px; font-size: 11px; color: var(--fu-muted); text-align: right; }
+.zbar-track { flex: 1 1 auto; position: relative; height: 18px; background: #f4f0f9; border-radius: 9px; overflow: hidden; }
+.zbar-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--fu-accent-grad);
+    border-radius: 9px;
+    transition: width .4s ease;
+}
+.zbar-val { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: var(--fu-accent-ink); }
+.zchart-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--fu-muted); margin-top: 4px; }
+
+/* 属性网格（奇偶/质合/大小/五行/定位） */
+.zchart-attr { background: var(--fu-surface); border-radius: 0 0 var(--fu-radius) var(--fu-radius); box-shadow: var(--fu-shadow); padding: 6px 0; }
+.zchart-attr-head, .zchart-attr-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 56px;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-bottom: 1px solid #f3f0f7;
+}
+.zchart-attr-head { background: var(--fu-accent-soft); color: var(--fu-accent-ink); font-weight: 700; font-size: 12px; }
+.zchart-attr-head .zchart-sticky { position: static; box-shadow: none; background: transparent; }
+.zchart-attr-row .zchart-sticky { position: static; box-shadow: none; background: transparent; font-size: 12px; color: var(--fu-text); }
+.zchart-attr-row .zchart-nums { justify-content: flex-start; padding: 0 !important; }
+.zattr-tag {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 22px; padding: 0 6px;
+    border-radius: 6px; font-size: 12px; font-weight: 700;
+    background: var(--fu-accent-soft); color: var(--fu-accent-ink);
+}
+
+.zchart-legend { padding: 10px 12px 0; font-size: 12px; color: var(--fu-muted); line-height: 1.6; }
+
+/* 减少动效偏好：关闭条形过渡 */
+@media (prefers-reduced-motion: reduce) {
+    .zbar-fill { transition: none; }
+    .fd-bc-item, .lottery-list-page .page-list a, .lottery-list-page .page-list b { transition: none; }
+}
+
+/* ==========================================================================
+ | 四、走势图 2.0 升级（控制栏 / 连线 / 形态分析 / 和值和尾折线）
+ | ========================================================================== */
+
+/* 控制栏：期数分段选择 + 连线 / 遗漏开关 */
+.zchart-ctrl {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    background: var(--fu-surface);
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1ecf7;
+}
+.zctrl-group { display: flex; align-items: center; gap: 8px; }
+.zctrl-label { font-size: 12px; color: var(--fu-muted); }
+.zctrl-seg { display: inline-flex; background: #f4f0f9; border-radius: 8px; padding: 2px; }
+.zctrl-seg button {
+    border: 0; background: transparent; cursor: pointer;
+    font-size: 12px; color: var(--fu-text); padding: 4px 11px; border-radius: 6px;
+    transition: background .15s ease, color .15s ease;
+}
+.zctrl-seg button.on { background: #fff; color: var(--fu-accent-ink); font-weight: 700; box-shadow: 0 1px 3px rgba(120,60,200,.18); }
+.zctrl-seg button:hover { color: var(--fu-accent-ink); }
+.zctrl-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--fu-text); cursor: pointer; user-select: none; }
+.zctrl-toggle input { accent-color: var(--fu-accent); width: 14px; height: 14px; }
+
+/* 隐藏行（期数切换） */
+.zrow.is-hidden { display: none; }
+
+/* 纵向连线：相邻两期同列命中时，圆点上下各引出一半连线 */
+.zchart-dist.show-lines .zcell.is-hit.conn-up::before,
+.zchart-dist.show-lines .zcell.is-hit.conn-down::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--fu-accent);
+    z-index: 0;
+}
+.zchart-dist.show-lines .zcell.is-hit.conn-up::before { top: 0; height: 13px; }
+.zchart-dist.show-lines .zcell.is-hit.conn-down::after { bottom: 0; height: 13px; }
+
+/* 遗漏开关：关闭时隐藏遗漏数字 */
+.zchart-dist:not(.show-omit) .zcell.is-omit { color: transparent; }
+
+/* 衍生指标：组选类型 / 大小形态 着色 */
+.zmetric.zt-type[data-type="豹子"] { color: #e60012; font-weight: 700; }
+.zmetric.zt-type[data-type="组三"] { color: #e2950f; font-weight: 700; }
+.zmetric.zt-type[data-type="组六"] { color: var(--fu-accent-ink); font-weight: 600; }
+.zmetric.zt-form { letter-spacing: 1px; color: var(--fu-text); }
+
+/* 形态分析面板 */
+.zanalysis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--fu-surface);
+    border-radius: 0 0 var(--fu-radius) var(--fu-radius);
+    box-shadow: var(--fu-shadow);
+    padding: 12px;
+}
+.za-block { background: #faf7fd; border-radius: 8px; padding: 10px 12px; }
+.za-title { font-size: 13px; font-weight: 700; color: var(--fu-accent-ink); margin-bottom: 8px; }
+.za-bars { display: flex; flex-direction: column; gap: 6px; }
+.za-bar { display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 8px; font-size: 12px; color: var(--fu-text); }
+.za-bar-name { text-align: right; color: var(--fu-muted); }
+.za-bar-track { height: 10px; background: #eee6f6; border-radius: 6px; overflow: hidden; }
+.za-bar-track i { display: block; height: 100%; background: var(--fu-accent-grad); border-radius: 6px; }
+.za-bar-val { text-align: right; font-weight: 700; color: var(--fu-accent-ink); }
+
+/* 和值和尾折线图 */
+.zline-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+.zll-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--fu-text); }
+.zll-item i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.zll-hot i { background: #e60012; border-radius: 50%; }
+.zll-cold i { background: #2a82e4; border-radius: 50%; }
+.zchart-value { position: relative; }
+.zline-canvas { width: 100%; }
+.zline-svg { width: 100%; height: 260px; display: block; }
+.zline-grid { stroke: #f0ecf6; stroke-width: 1; }
+.zline-area { transition: opacity .3s ease; }
+.zline-dot { fill: #fff; stroke-width: 1.5; cursor: pointer; transition: r .12s ease; }
+.zline-dot.hot { fill: #e60012; stroke: #e60012; }
+.zline-dot.cold { fill: #2a82e4; stroke: #2a82e4; }
+.zline-dot:hover { r: 5; }
+.zline-tip { font-size: 11px; color: var(--fu-muted); margin-top: 6px; }
+.zline-tipbox {
+    position: absolute;
+    transform: translate(-50%, -135%);
+    background: rgba(51,51,51,.92);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* 响应式：窄屏控制栏换行、分析面板单列 */
+@media (max-width: 600px) {
+    .zanalysis { grid-template-columns: 1fr; }
+    .zline-legend { width: 100%; margin-left: 0; }
+    .zline-svg { height: 200px; }
+}
+
+/* 走势图入口页 Hero */
+.zoushi-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--fu-surface);
+    border-radius: var(--fu-radius);
+    box-shadow: var(--fu-shadow);
+    padding: 14px 16px;
+    margin: 10px 10px 4px;
+}
+.zh-left { flex: 1 1 auto; min-width: 220px; }
+.zh-title { font-size: 18px; font-weight: 800; color: var(--fu-text); display: flex; align-items: center; gap: 7px; margin: 0 0 4px; }
+.zh-title .iconfont { color: var(--fu-accent); }
+.zh-desc { font-size: 12px; color: var(--fu-muted); line-height: 1.6; margin: 0; }
+.zh-quick { display: flex; gap: 10px; flex: 0 0 auto; }
+.zh-quick-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    color: #fff; background: var(--fu-accent-grad);
+    box-shadow: 0 3px 10px rgba(120,60,200,.28);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.zh-quick-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(120,60,200,.36); }
+.zh-quick-btn .iconfont { font-size: 14px; }
+
+@media (max-width: 600px) {
+    .zh-quick { width: 100%; }
+    .zh-quick-btn { flex: 1 1 0; justify-content: center; }
+}
+
+/* ==========================================================================
+ | 16. 面包屑升级（2026-11-13）· 简洁路径条 / 层级明确 / 全站共用
+ | --------------------------------------------------------------------------
+ | ① 语义化 ol > li + CSS 细箭头，层级一眼可读，当前页用主色胶囊 + aria-current
+ | ② 首页之外每一级都带可点击 url（见 Base::render + Trend 控制器），路径可回溯
+ | ③ 白底细边独立条带，横滑不换行；压制 style.css 的 .header span 旧规则
+ | ④ 保留 .icon-menu 与 #js-nav 等既有 JS 钩子，零业务改动
+ | 本块置于文件末尾且用 html body > ... 提升特异性，稳定覆盖第 47-109 行旧规则。
+ | ========================================================================== */
+html body > .header.fd-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+    min-height: 44px;
+    padding: 7px 12px;
+    overflow: hidden;
+    background: var(--fu-surface);
+    border-bottom: 1px solid #f0edf5;
+    text-align: left;
+    justify-content: flex-start;
+}
+html body > .header.fd-header .fd-breadcrumb {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    font-size: 12.5px;
+    line-height: 1;
+}
+.fd-breadcrumb::-webkit-scrollbar { display: none; }
+.fd-bc-list {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+}
+.fd-bc-crumb { display: inline-flex; align-items: center; flex: 0 0 auto; min-width: 0; }
+.fd-bc-crumb + .fd-bc-crumb::before {
+    content: "";
+    display: inline-block;
+    box-sizing: border-box;
+    width: 5px;
+    height: 5px;
+    margin: 0 9px;
+    flex: 0 0 auto;
+    border-right: 1.5px solid #c8c4d2;
+    border-top: 1.5px solid #c8c4d2;
+    transform: rotate(45deg);
+}
+.fd-bc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    max-width: 10em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 5px 8px;
+    border-radius: 7px;
+    color: #6f6a7c;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s ease, background .15s ease;
+}
+a.fd-bc-item:hover { color: var(--fu-accent-ink); background: var(--fu-accent-soft); }
+a.fd-bc-item:focus-visible { outline: 2px solid var(--fu-accent); outline-offset: 1px; }
+html body > .header .fd-bc-text {
+    float: none;
+    padding-left: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+.fd-bc-item .fd-bc-home {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-right: 0;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/></svg>") center/contain no-repeat;
+}
+.fd-bc-crumb:first-child .fd-bc-item { color: var(--fu-accent-ink); }
+.fd-bc-crumb.is-current .fd-bc-item {
+    max-width: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--fu-accent-soft);
+    color: var(--fu-accent-ink);
+    font-weight: 600;
+}
+.fd-bc-crumb.is-current .fd-bc-item::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--fu-accent);
+}
+html body > .header.fd-header .icon-menu { position: static; margin-left: auto; flex: 0 0 auto; }
+
+/* ==========================================================================
+ | 17. 面包屑下方快捷选项（2026-11-13）· 单行横滑胶囊 / 简洁大方
+ | --------------------------------------------------------------------------
+ | 统一 .nav（频道）/ .subnav（栏目）/ .lottery-top-nav（彩种）三类快捷条：
+ | 白底圆角容器 + 灰色小标签 + 单行横滑胶囊；当前项主色实心，其余淡灰底。
+ | 修复 extra.css:612-641 的 .ltn-row/.ltn-chip 死规则（模板实际输出
+ | .lottery-top-nav-row + 裸 a），用 display:contents 把两行合并为一条带。
+ | 保留 #js-nav / #js-child-subnav / .on / .extra 等既有 JS 与样式钩子。
+ | ========================================================================== */
+body .fd-quickbar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 8px 12px 0;
+    padding: 7px 10px;
+    background: var(--fu-surface);
+    border: 1px solid #f0edf5;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+    overflow: hidden;
+}
+body .fd-quickbar-label {
+    flex: 0 0 auto;
+    padding-right: 9px;
+    border-right: 1px solid #eeecf2;
+    color: #a19bab;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 18px;
+}
+body .fd-quickbar .fd-quickbar-scroll {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    white-space: nowrap;
+}
+body .fd-quickbar .fd-quickbar-scroll::-webkit-scrollbar { display: none; }
+body .fd-quickbar .fd-quickbar-scroll > li { flex: 0 0 auto; float: none; }
+body .fd-quickbar .fd-quickbar-scroll a,
+body .fd-quickbar .fd-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 26px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #f7f6fa;
+    color: #625d70;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+body .fd-quickbar .fd-quickbar-scroll a:hover,
+body .fd-quickbar .fd-chip:hover {
+    background: var(--fu-accent-soft);
+    border-color: #e4d3f7;
+    color: var(--fu-accent-ink);
+}
+body .fd-quickbar .fd-quickbar-scroll a:focus-visible,
+body .fd-quickbar .fd-chip:focus-visible { outline: 2px solid var(--fu-accent); outline-offset: 1px; }
+body .fd-quickbar .fd-quickbar-scroll a.on,
+body .fd-quickbar .fd-quickbar-scroll a.is-on,
+body .fd-quickbar .fd-quickbar-scroll a.active,
+body .fd-quickbar .fd-chip.is-on,
+body .fd-quickbar .fd-quickbar-scroll a.on span,
+body .fd-quickbar .fd-quickbar-scroll a.on i {
+    background: var(--fu-accent);
+    border-color: var(--fu-accent);
+    color: #fff !important;
+    font-weight: 600;
+}
+body .fd-quickbar .fd-quickbar-scroll a.on:hover,
+body .fd-quickbar .fd-chip.is-on:hover { color: #fff !important; background: var(--fu-accent-ink); }
+
+/* 彩种切换：两行链接合并成一条横滑带（原 .ltn-* 规则从不命中，这里按真实 DOM 写） */
+body .lottery-top-nav.fd-quickbar .lottery-top-nav-row { display: contents; }
+
+/* 频道菜单：搜索框收进同一条，避免占满两行 */
+body .nav.fd-quickbar .search {
+    position: static;
+    float: none;
+    flex: 0 0 148px;
+    width: 148px;
+    min-width: 0;
+    margin: 0;
+}
+body .nav.fd-quickbar .search form { position: relative; margin: 0; }
+body .nav.fd-quickbar .search input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 26px;
+    padding: 0 26px 0 10px;
+    border: 1px solid #efedf3;
+    border-radius: 999px;
+    background: #f7f6fa;
+    color: #625d70;
+    font-size: 12px;
+    line-height: 26px;
+}
+body .nav.fd-quickbar .search button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: #a19bab;
+    cursor: pointer;
+}
+
+/* 子栏目「更多」折叠：保留既有 display 逻辑，不被胶囊规则反向点亮 */
+body .child-subnav.fd-quickbar .fd-quickbar-scroll a.extra { display: none; }
+body .child-subnav.fd-quickbar.expanded .fd-quickbar-scroll a.extra { display: inline-flex; }
+body .child-subnav.fd-quickbar .fd-quickbar-scroll a.more {
+    background: transparent;
+    border-color: #e9e5f0;
+    color: var(--fu-accent-ink);
+}
+
+@media (max-width: 600px) {
+    html body > .header.fd-header { padding: 6px 10px; min-height: 40px; }
+    .fd-bc-crumb + .fd-bc-crumb::before { margin: 0 6px; }
+    .fd-bc-item { font-size: 12px; padding: 5px 6px; }
+    body .fd-quickbar { margin: 6px 10px 0; padding: 6px 10px; gap: 7px; }
+    body .fd-quickbar-label { display: none; }
+    body .nav.fd-quickbar .search { flex-basis: 108px; width: 108px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fd-bc-item,
+    body .fd-quickbar .fd-quickbar-scroll a { transition: none; }
+}
+
+/* ==========================================================================
+ | 18. 列表页 / 内容页 重构（2026-11-13）
+ | ① 列表页与内容页外缘与面包屑同宽（gutter = header 的 12px）
+ | ② 搜索框移至面包屑正下方，独立圆角条带
+ | ③ 彩种切换替换为「板块文章标签」
+ | ④ 栏目整合成两行，溢出可展开 / 收起
+ | 作用域：全站内容页 body.fd-mode-page（channel / plain / tool 三类板块页共用频道页基准），首页 fd-mode-index 不受影响。
+ | ========================================================================== */
+
+/* ① 内容区与面包屑/导航/标签同宽：统一 12px 外缘（gutter），左右边缘严格对齐。
+   【关键修复】复位 legacy style.css 的 float:left;width:100% —— 旧规则 width:100% 再叠加
+   margin:12px 会让内容容器比视口宽出 24px，导致内容区比导航/标签卡片更宽、左右不对齐、
+   出现横向滚动（即「排版乱、宽度不一致」根因）。改 width:auto + float:none 让 margin 决定
+   外缘，与导航/标签卡片精确同宽。 */
+/* 内容外缘统一收口到 .fd-page 这一唯一包装层：左右 12px 沟槽，
+   与面包屑/搜索/导航/标签/页脚严格同宽。各内容容器（list-news/list-box/article/fd-box-grid）
+   不再各自带左右 margin，改由 .fd-page 提供，杜绝「内容比面包屑宽/窄」的错位 */
+body.fd-mode-page .fd-page {
+    margin: 0 12px;
+    box-sizing: border-box;
+}
+body.fd-mode-page .list-news {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    float: none;
+    margin: 8px 0 0;
+    /* 关键：与面包屑/导航/标签共用 12px 内缘，内部文字起止严格对齐，
+       消除「面包屑左缩进、板块宽度不一致」；显式白底卡片 */
+    padding: 12px;
+    background: var(--fd-surface);
+    border: 1px solid #f0edf5;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+    box-sizing: border-box;
+}
+body.fd-mode-page .list-box,
+body.fd-mode-page .article {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    float: none;
+    margin: 8px 0 0;
+    padding: 12px;
+    box-sizing: border-box;
+    background: var(--fd-surface);
+    border: 1px solid #f0edf5;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+}
+/* 频道页内容板块网格：统一 2 列等宽 + 同行等高，保证各板块「高度和宽度一致」且白底统一 */
+body.fd-mode-page .fd-box-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 8px 0 0;
+}
+body.fd-mode-page .fd-box-grid > .list-box {
+    /* 间距交由 grid gap 控制，避免与卡片外缘重复 */
+    margin: 0;
+    width: auto;
+    float: none;
+    padding: 12px;
+    background: var(--fd-surface);
+    border: 1px solid #f0edf5;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+/* 列表撑满卡片，使同一行的卡片高度一致；「查看更多」始终贴底 */
+body.fd-mode-page .fd-box-grid > .list-box .list-box-ul,
+body.fd-mode-page .fd-box-grid > .list-box .click-ul {
+    flex: 1 1 auto;
+    margin-bottom: 4px;
+}
+body.fd-mode-page .fd-box-grid > .list-box .list-box-more-text {
+    margin-top: auto;
+}
+
+/* 列表标题与内容块同宽（去掉 legacy 的 96% 缩进），左右对齐 */
+body.fd-mode-page .list-news .list-box-title,
+body.fd-mode-page .list-box .list-box-title {
+    width: 100%;
+    margin: 0 0 8px;
+    box-sizing: border-box;
+}
+/* 主列表容器改为透明，露出外层白底卡片；列表项以细分隔线区分，
+   整体呈现白底观感（修复 legacy .list-news-ul 灰底导致「内容板块没白底」） */
+body.fd-mode-page .list-news .list-news-ul {
+    background: transparent;
+}
+body.fd-mode-page .list-news .list-news-ul li {
+    background: var(--fd-surface);
+    border-bottom: 1px solid #f2eff6;
+    border-radius: 0;
+    margin: 0 0 8px;
+    padding: 10px 2px;
+}
+body.fd-mode-page .list-news .list-news-ul li:last-child {
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+/* 面包屑 header：清掉 legacy style.css 的 .header{width:100%;max-width:640px} 残留上限，
+   并改 border-box 防止 content-box + padding 撑宽溢出。
+   【2026-11-13n】原服务于「12px 沟槽 / 616px 同宽」方案；
+   【2026-11-14】产品决策改为全宽 640px：左右 margin 由文末「全宽对齐收口层」归零，
+   此处 max-width:none / box-sizing:border-box 依然必需且继续生效。 */
+body.fd-mode-page .header.fd-header {
+    max-width: none;
+    box-sizing: border-box;
+    margin: 8px 12px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+}
+/* 栏目导航 / 频道导航菜单：与面包屑、标签、内容同为 12px 外缘卡片。
+   作为页面「上层」：z-index 高于内容/标签，并加更清晰的投影，强化层级感。
+   显式 #ffffff 白底（不依赖 CSS 变量），确保任何情况下频道导航菜单都有白底。 */
+body.fd-mode-page .index-nav {
+    position: relative;
+    z-index: 5;
+    width: auto;
+    float: none;
+    margin: 8px 12px 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #ece8f3;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(80, 40, 120, .10);
+    box-sizing: border-box;
+}
+/* 修正 legacy .index-nav li{width:20%;float:left} 的浮动网格：
+   改为自适应横向胶囊流，白底卡片更连贯，各彩种/频道清晰成行且可换行。 */
+body.fd-mode-page .index-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+body.fd-mode-page .index-nav li {
+    float: none;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    line-height: normal;
+}
+body.fd-mode-page .index-nav li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f7f6fa;
+    color: #625d70;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+body.fd-mode-page .index-nav li a:hover {
+    background: var(--fu-accent-soft);
+    color: var(--fu-accent-ink);
+}
+/* 栏目导航图标：横向胶囊布局下统一收为 20px 小圆点（覆盖 legacy 48px 竖排大图标），
+   解决「图标过大」撑破胶囊排版；背景沿用品牌色，仅白色字形 */
+body.fd-mode-page .index-nav li a i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    color: #fff;
+    margin: 0;
+}
+/* 选中态：紫色实心背景 + 纯白文字/图标。
+   强制 !important 压过 legacy 的「.index-nav li a.active span{color:#9856d9}」等规则，
+   彻底消除「紫字叠紫底」看不清的冲突（子元素的自有 color 不会被父级 !important 覆盖，必须显式提升）。 */
+body.fd-mode-page .index-nav li a.active,
+body.fd-mode-page .index-nav li a.active span,
+body.fd-mode-page .index-nav li a.active i {
+    color: #fff !important;
+}
+body.fd-mode-page .index-nav li a.active {
+    background: var(--fu-accent) !important;
+    border-color: transparent !important;
+    font-weight: 600;
+}
+/* 选中态图标：半透明白底圆点 + 白色字形，避免与紫色背景撞色
+   （legacy nth-child 彩点 / fd-template 紫底圆点 在选中时都会与紫底冲突）。 */
+body.fd-mode-page .index-nav li a.active i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .22) !important;
+    margin: 0;
+}
+
+/* ② 搜索框：面包屑正下方独立条带（避开 .search 旧样式 94% 宽度） */
+.fd-searchbar {
+    margin: 8px 12px 0;
+    box-sizing: border-box;
+}
+.fd-searchbar form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 6px 0 14px;
+    background: var(--fu-surface);
+    border: 1px solid #ece8f2;
+    border-radius: 0;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .05);
+}
+.fd-searchbar .icon-search {
+    flex: 0 0 auto;
+    color: #b9b2c6;
+    font-size: 15px;
+}
+.fd-searchbar input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    height: 36px;
+    font-size: 13px;
+    color: var(--fu-text);
+    outline: none;
+}
+.fd-searchbar input::placeholder { color: var(--fu-muted); }
+.fd-searchbar button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 0;
+    background: var(--fu-accent-grad);
+    color: #fff;
+    cursor: pointer;
+}
+.fd-searchbar button .iconfont { font-size: 15px; line-height: 1; }
+.fd-searchbar button:focus-visible { outline: 2px solid var(--fu-accent); outline-offset: 2px; }
+
+/* ③ 板块文章标签条（替换原彩种切换）：标签较多时单行横滑 */
+.fd-tagsbar .fd-quickbar-scroll { overflow-x: auto; }
+/* 标签板块：与导航/内容同为 12px 外缘卡片，不被父级 overflow:hidden 裁切，
+   严格位于导航菜单正下方、与上下板块左右边缘对齐；层级介于导航与内容之间 */
+body.fd-mode-page .fd-tagsbar {
+    position: relative;
+    z-index: 3;
+    margin: 8px 12px 0;
+    /* 与导航/内容同为 12px 内缘，保证文字起止对齐；clear 防止任何浮动贴边，
+       确保标签条严格位于导航菜单正下方（独立成条，绝不与导航同行） */
+    padding: 7px 12px;
+    overflow: visible;
+    clear: both;
+}
+/* 无 boardTags 时降级为频道栏（.nav.fd-quickbar），同样位于导航下方并对齐 */
+body.fd-mode-page .nav.fd-quickbar {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* ④ 栏目：整合成两行，溢出时显示「更多」展开 / 收起 */
+.fd-subnav { align-items: flex-start; }
+.fd-subnav .fd-quickbar-label {
+    align-self: flex-start;
+    line-height: 26px;
+    margin-bottom: 0;
+}
+.fd-subnav .fd-quickbar-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 58px;          /* 约两行（chip 26 + gap 6 + chip 26） */
+    overflow: hidden;
+}
+.fd-subnav.expanded .fd-quickbar-scroll { max-height: none; }
+.fd-subnav .more {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    display: none;
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid #e9e5f0;
+    color: var(--fu-accent-ink);
+    font-size: 12px;
+    line-height: 24px;
+    text-decoration: none;
+}
+.fd-subnav.has-overflow .more { display: inline-flex; }
+.fd-subnav .more:focus-visible { outline: 2px solid var(--fu-accent); outline-offset: 1px; }
+
+/* ==========================================================================
+ | 19. 页脚升级（2026-11-13）· 友好美观 / 与内容同宽 / 去除冗余版权声明
+ | --------------------------------------------------------------------------
+ | ① 页脚收为与内容板块同宽的圆角卡片，左右边缘严格对齐（消除「页脚全宽、内容内缩」错位）
+ | ② 顶部品牌行（站名 + slogan）醒目但不喧宾夺主
+ | ③ 去除原 siteCopyright 冗余声明，版权行改为简洁「保留所有权利」
+ | 作用域：全站内容页 body.fd-mode-page，首页 fd-mode-index 不受影响。
+ | ========================================================================== */
+body.fd-mode-page .footer {
+    /* 关键：压过 style.css 的 .footer{width:100%}，与内容板块共用 12px 沟槽严格同宽 */
+    width: auto;
+    margin: 10px 12px 14px;
+    background: var(--fu-surface);
+    border: 1px solid #f0edf5;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(80, 40, 120, .04);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 14px 12px;
+    border-bottom: 1px solid #f1edf7;
+    background: linear-gradient(135deg, #faf5ff, #f4effb);
+}
+.footer-logo {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--fu-accent-ink);
+    letter-spacing: .5px;
+}
+.footer-slogan { font-size: 12px; color: #8b8499; }
+body.fd-mode-page .lottery-official-links,
+body.fd-mode-page .news-footer-links {
+    margin: 10px 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #f3eff8;
+    background: #fff;
+}
+body.fd-mode-page .lottery-official-links .lo-row:last-child { margin-bottom: 0; }
+body.fd-mode-page .news-footer-links { margin-bottom: 4px; }
+body.fd-mode-page .copyright {
+    margin: 0 12px 14px;
+    padding: 12px 0 0;
+    border-top: 1px solid #f1edf7;
+    text-align: center;
+    color: #9a93a8;
+    font-size: 12px;
+    line-height: 1.8;
+    background: transparent;
+}
+body.fd-mode-page .copyright a { color: var(--fu-accent-ink); text-decoration: none; }
+body.fd-mode-page .copyright a:hover { text-decoration: underline; }
+body.fd-mode-page .copyright .copyright-line { display: inline-block; }
+
+@media (max-width: 600px) {
+    /* 移动端：内容外缘统一收口到的 .fd-page（与桌面端一致由包装层提供沟槽） */
+    body.fd-mode-page .fd-page { margin: 0 10px; }
+    body.fd-mode-page .list-news { margin: 6px 0 0; }
+    body.fd-mode-page .list-box,
+    body.fd-mode-page .article { margin: 6px 0 0; padding: 10px; }
+    body.fd-mode-page .header.fd-header { margin: 6px 10px 0; }
+    body.fd-mode-page .index-nav { margin: 6px 10px 0; padding: 8px 10px 2px; }
+    .fd-searchbar { margin: 6px 10px 0; }
+    body .fd-quickbar { margin: 6px 10px 0; padding: 6px 10px; gap: 7px; }
+    /* 移动端内容板块单列堆叠，保持左右外缘与上方板块一致 */
+    body.fd-mode-page .fd-box-grid { grid-template-columns: 1fr; margin: 6px 0 0; gap: 10px; }
+    /* 页脚同步收窄沟槽，与上方板块严格对齐 */
+    body.fd-mode-page .footer { margin: 8px 10px 12px; }
+    body.fd-mode-page .lottery-official-links,
+    body.fd-mode-page .news-footer-links { margin: 8px 10px; }
+}
+
+/* ==========================================================================
+ | [2026-11-14 全宽对齐收口层] 全部内容页（fd-mode-page）所有板块撑满 640px
+ | --------------------------------------------------------------------------
+ | 产品决策：保留面包屑的「满宽 640px」，反过来让其它所有板块也去掉左右沟槽、
+ | 全部与面包屑同宽；不再把面包屑收口到 616px。
+ | 做法：只把 margin-left / margin-right 归零（保留上下间距与卡片内 padding），
+ |       所有顶层板块宽度 = html 的 max-width:640px 网格，左右外缘严格重合。
+ | 为什么用 html body.fd-mode-page 前缀：特异性 (0,2,2) 稳定压过本文件前段
+ |   的 body.fd-mode-page .xxx (0,2,1)、body .fd-quickbar (0,1,1)、
+ |   .fd-searchbar (0,1,0)，也压过下方 @media(max-width:600px) 的 10px 沟槽。
+ | 作用域：全站内容页 fd-mode-page（channel / plain / tool），首页不受影响。
+ | 置于文件末尾，保证级联顺序最后生效；本块幂等、可单独回滚。
+ | ========================================================================== */
+html body.fd-mode-page .header.fd-header,
+html body.fd-mode-page .fd-searchbar,
+html body.fd-mode-page .index-nav,
+html body.fd-mode-page .fd-quickbar,
+html body.fd-mode-page .fd-tagsbar,
+html body.fd-mode-page .nav.fd-quickbar,
+html body.fd-mode-page .fd-page,
+html body.fd-mode-page .footer,
+html body.fd-mode-page .lottery-official-links,
+html body.fd-mode-page .news-footer-links,
+html body.fd-mode-page .copyright {
+    margin-left: 0;
+    margin-right: 0;
+}
+/* 面包屑保持满宽：清除 legacy .header{max-width:640px} 上限，并锁定 border-box，
+   使 width:100% 精确等于 html 网格宽度，不再因 padding 溢出 12px。 */
+html body.fd-mode-page .header.fd-header {
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* 移动端（≤600px）同样全宽：此前 10px 沟槽一并归零，与桌面口径一致 */
+@media (max-width: 600px) {
+    html body.fd-mode-page .header.fd-header,
+    html body.fd-mode-page .fd-searchbar,
+    html body.fd-mode-page .index-nav,
+    html body.fd-mode-page .fd-quickbar,
+    html body.fd-mode-page .fd-tagsbar,
+    html body.fd-mode-page .nav.fd-quickbar,
+    html body.fd-mode-page .fd-page,
+    html body.fd-mode-page .footer,
+    html body.fd-mode-page .lottery-official-links,
+    html body.fd-mode-page .news-footer-links,
+    html body.fd-mode-page .copyright {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+/* == /2026-11-14 全宽对齐收口层 == */
+
+/* ==========================================================================
+ | 20. 其它板块页对齐「频道页基准」（2026-11-14）
+ | --------------------------------------------------------------------------
+ | 背景：§18 的骨架/白底卡片与 §19 的 640px 全宽对齐此前只作用于频道页，
+ |       开奖公告（plain）、走势图/工具（tool）、搜索/静态/会员页命中不了，
+ |       表现为「头身不同宽、卡片样式各异、页脚不对齐」。
+ | 做法：§18/§19 已统一改用 body.fd-mode-page（全站内容页基准），本块只补
+ |       plain/tool 页独有的顶层容器；不触碰 .zc-table / .fd-table 等数据表
+ |       内部，避免影响走势图宽表格的横向滚动与粘性列。
+ | 首页 fd-mode-index 不在作用域内，保持原有独立头部与轮播。
+ | ========================================================================== */
+
+/* ① 各板块主容器：与频道页内容卡片同 12px 内缘、8px 上间距，外缘由 §19 归零 */
+html body.fd-mode-page .lotteries-index-page,
+html body.fd-mode-page .lottery-list-page,
+html body.fd-mode-page .lottery-detail-page,
+html body.fd-mode-page .tools-index-page,
+html body.fd-mode-page .zc-page,
+html body.fd-mode-page .fd-404,
+html body.fd-mode-page .fd-member-page {
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+/* 搜索页遗留的空 .subnav 占位：频道页无此元素，统一收掉避免多出一条空白 */
+html body.fd-mode-page .subnav:empty { display: none; }
+
+/* ② tool 页启用频道页同款图标导航后，与下方彩种切换条形成清晰层次 */
+html body.fd-mode-tool .index-nav { margin-bottom: 2px; }
+html body.fd-mode-tool .lottery-top-nav.fd-quickbar { border-color: #ece8f3; }
+/* 当前彩种：品牌实心胶囊，与频道页 .index-nav li a.active 选中态一致 */
+html body.fd-mode-tool .lottery-top-nav .fd-chip.is-on,
+html body.fd-mode-tool .lottery-top-nav .fd-chip.on {
+    background: var(--fu-accent);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ③ 移动端沟槽与频道页 10px 口径一致 */
+@media (max-width: 600px) {
+    html body.fd-mode-page .lotteries-index-page,
+    html body.fd-mode-page .lottery-list-page,
+    html body.fd-mode-page .lottery-detail-page,
+    html body.fd-mode-page .tools-index-page,
+    html body.fd-mode-page .zc-page,
+    html body.fd-mode-page .fd-404,
+    html body.fd-mode-page .fd-member-page {
+        margin-top: 6px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+/* ④ 首页图标导航：补齐 8 个彩种走势图入口后共 16 项，改 4 列网格保持整齐
+   （legacy style.css:493 是 width:20% 的 5 列，16 项会在末行留一个孤项）。
+   仅作用于首页 fd-mode-index；频道页的 flex-wrap 胶囊流（§18）不受影响。 */
+html body.fd-mode-index .index-nav li { width: 25%; }
+
+/* == /20. 其它板块页对齐频道页基准 == */
+
+/* ==========================================================================
+ | 21. 走势图列表 / 详情页内容板块与面包屑满宽对齐（2026-11-16）
+ | --------------------------------------------------------------------------
+ | 现象：/zoushi/{code} 列表页与 /zoushi-chart/{code}/{chart} 详情页的白色
+ |       内容卡片（.zc-head / .zc-ctrl / .zc-echarts-panel / .zc-scroll 等）
+ |       比上方面包屑每边窄 12px，视觉上"头宽身窄"。
+ | 根因：§19 已把面包屑 .header.fd-header 锁定为满宽 640px；但 §20 又对
+ |       .zc-page 施加 padding-left/right:12px（移动端 10px），使卡片白底
+ |       退到 616px / 620px。zchart.css 的 .zc-page{padding:12px 12px 16px}
+ |       与 zchart-replica.css 的 [data-replica-skin="1"]{padding:0} 加载更晚，
+ |       但特异性只有 (0,1,0)/(0,2,0)，均被 §20 的 (0,2,2) 压过。
+ | 修复：把 .zc-page 的左右 padding 归零，卡片外缘即与面包屑严格重合；卡片
+ |       自身已有 13~16px 内部 padding，文字不会贴边。仅动左右，不碰上下
+ |       间距与宽表格的 overflow-x 滚动。
+ | 作用域：fd-mode-page 下的走势图列表页与全部详情皮肤（含 pl3/p5 复刻页），
+ |       开奖页 / 工具首页等其它 §20 容器不动，避免扩大改动面。
+ | 特异性沿用 html body.fd-mode-page .zc-page (0,2,2) 与 §20 相同，置于其后
+ | 即生效；幂等、可单独回滚。
+ | ========================================================================== */
+html body.fd-mode-page .zc-page {
+    padding-left: 0;
+    padding-right: 0;
+}
+@media (max-width: 600px) {
+    html body.fd-mode-page .zc-page {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+/* == /21. 走势图内容板块与面包屑满宽对齐 == */
+
+/* ==========================================================================
+ | 22. 开奖公告内容板块与面包屑满宽对齐（2026-11-17）
+ | --------------------------------------------------------------------------
+ | 现象：开奖公告首页(.lotteries-index-page)、某彩种历史列表(.lottery-list-page)、
+ |       开奖详情(.lottery-detail-page) 的白色内容板块，比上方面包屑每边窄
+ |       12px（移动端 10px），视觉上"头宽身窄"，宽度与面包屑不一致。
+ | 根因：与 §21 走势图页完全同源——§19 已把面包屑 .header.fd-header 锁定为
+ |       满宽（width:100% + margin 归零）；但 §20 第①②块又对开奖三页主容器
+ |       施加 padding-left/right:12px（移动端 10px），使内容卡片白底内缩。
+ |       §21 只修了 .zc-page，并明确"开奖页…不动，避免扩大改动面"。
+ | 修复：与 §21 一致，把开奖三页主容器的左右 padding 归零（桌面 + 移动端），
+ |       卡片外缘即与面包屑严格重合。仅动左右 padding，不碰 margin-top、
+ |       卡片内部 paddding 与 fd-lottery.css 的视觉规则（内缘仍有 16px 留白，
+ |       文字不贴边）。
+ | 作用域：仅开奖公告三页；工具首页 / 404 / 会员页等其它 §20 容器不动。
+ | 特异性沿用 html body.fd-mode-page .xxx (0,2,2) 与 §20 相同，置于其后即生效；
+ | 置于文件末尾保证级联最后生效，幂等、可单独回滚。
+ | ========================================================================== */
+html body.fd-mode-page .lotteries-index-page,
+html body.fd-mode-page .lottery-list-page,
+html body.fd-mode-page .lottery-detail-page {
+    padding-left: 0;
+    padding-right: 0;
+}
+@media (max-width: 600px) {
+    html body.fd-mode-page .lotteries-index-page,
+    html body.fd-mode-page .lottery-list-page,
+    html body.fd-mode-page .lottery-detail-page {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+/* == /22. 开奖公告内容板块与面包屑满宽对齐 == */

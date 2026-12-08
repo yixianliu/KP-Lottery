@@ -1,0 +1,30 @@
+<div class="m-hub m-hub--tool">
+    <header class="m-hub-hero">
+        <span class="m-hub-kicker">TOOL DIRECTORY</span>
+        <h1>{$hubTitle}</h1>
+        <p>{$hubSubtitle}</p>
+        <div class="m-hub-hero-foot"><b>08</b><span>个彩种</span><i aria-hidden="true"></i><span>选号 / 计算 / 分析</span></div>
+    </header>
+
+    {volist name="lotteries" id="lg" key="lgi"}
+    <section class="m-hub-card">
+        <div class="m-hub-card-head">
+            <span class="m-hub-ordinal" aria-hidden="true">{$lgi}</span>
+            <div class="m-hub-card-title">
+                <h2><a href="{$lg.url}" target="_self">{$lg.name}</a></h2>
+                <p>共 {$lg.count} 个工具入口</p>
+            </div>
+            <a class="m-hub-entry" href="{$lg.url}" target="_self">进入<i class="iconfont icon-jiantou" aria-hidden="true"></i></a>
+        </div>
+        <div class="m-hub-tools">
+            {volist name="lg.links" id="lk"}
+            <a href="{$lk.url}" target="_self">
+                <i class="iconfont {$lk.icon}" aria-hidden="true"></i>
+                <span class="m-hub-tool-name">{$lk.name}</span>
+                {if condition="$lk.desc"}<small>{$lk.desc}</small>{/if}
+            </a>
+            {/volist}
+        </div>
+    </section>
+    {/volist}
+</div>

@@ -1,0 +1,24 @@
+</div><!-- /.m-page -->
+
+<footer class="m-footer">
+    <div class="m-footer-brand">
+        {if condition="$siteLogoMode eq 'image'"}<img src="{$siteLogo}" alt="{$siteName}" class="m-footer-logo-img">{else /}<span>{$siteName}</span>{/if}
+        <span class="m-footer-slogan">聚合彩讯 · 预测字谜 · 走势资讯</span>
+    </div>
+    <div class="m-copyright">Copyright &copy; {$year} {$siteName} · 保留所有权利</div>
+</footer>
+
+<nav class="m-bottom-nav" aria-label="移动站底部导航">
+    <ul>
+        {volist name="bottomNav" id="bn" key="bnk"}
+        <li><a href="/m{$bn.url}" class="{if condition="$bn.on"}is-on{/if}"><i class="iconfont {$bn.icon}"></i><span>{$bn.name}</span></a></li>
+        {/volist}
+    </ul>
+</nav>
+
+<script src="{$staticRoot}/js/jquery.min.js?v=20261108a"></script>
+<script src="{$staticRoot}/js/common.js?v=20261108a"></script>
+<script src="{$staticRoot}/js/fd-nav-drawer.js?v=20261118a"></script>
+{volist name="extraJs" id="mJs"}<script src="{$mJs}"></script>{/volist}
+</body>
+</html>
